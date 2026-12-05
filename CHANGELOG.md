@@ -7,8 +7,11 @@ produces is a breaking change, and has never been made.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-06
+
 ### Added
 
+- French: every string in `STRINGS` (`STRINGS.fr`, in `src/strings-fr.data.ts`), the command line (`--lang fr`, or a French system), and the `<tane-picker>` element's buttons and group headings (`lang="fr"`). `languageOf` and `cliLanguage` read `fr-*` tags. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [1.3.1] - 2026-10-31
@@ -162,7 +165,8 @@ always gave.
 - React hooks `useDailySeed` and `useSeeded`, from `@johnmorrisdotca/tane/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/johnmorrisdotca/tane/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/tane/compare/v1.2.2...v1.3.0
 [1.2.1]: https://github.com/johnmorrisdotca/tane/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/johnmorrisdotca/tane/compare/v1.1.1...v1.2.0

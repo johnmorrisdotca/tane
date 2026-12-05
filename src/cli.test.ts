@@ -26,7 +26,7 @@ describe("the help and the version", () => {
   });
 
   it("help names every option the command line reads", () => {
-    for (const language of ["en", "ja"] as const) {
+    for (const language of ["en", "ja", "fr"] as const) {
       for (const option of [
         "--seed",
         "--count",
@@ -246,7 +246,7 @@ describe("what is refused", () => {
     wrong("--seed 1 --int 6..1", "--int takes two whole numbers, the lower first: 1..6");
     wrong("--seed 1 --int 1-6", "--int takes two whole numbers, the lower first: 1..6");
     wrong("--seed 1 --sample 0 a", "--sample takes a whole number from 1");
-    wrong("--lang fr", "--lang takes en or ja");
+    wrong("--lang de", "--lang takes en, ja or fr");
     wrong("--json --csv", "--json and --csv are one or the other");
     wrong("--seed 1 --shuffle --pick a", "--shuffle and --pick are one or the other");
     wrong("--seed 1 --today", "--seed and --today are one or the other");
@@ -274,7 +274,9 @@ describe("the language and the colour", () => {
     expect(cliLanguage("en", { LANG: "ja_JP.UTF-8" })).toBe("en");
     expect(cliLanguage(undefined, { LC_ALL: "ja_JP.UTF-8", LANG: "en_US.UTF-8" })).toBe("ja");
     expect(cliLanguage(undefined, { LANG: "C.UTF-8" }, "ja-JP")).toBe("ja");
-    expect(cliLanguage(undefined, { LANG: "POSIX" }, "fr-FR")).toBe("en");
+    expect(cliLanguage(undefined, { LANG: "POSIX" }, "de-DE")).toBe("en");
+    expect(cliLanguage(undefined, { LANG: "fr_CA.UTF-8" })).toBe("fr");
+    expect(run("--help --lang fr").out).toMatch(/^Utilisation : tane/);
     expect(run("--help", { env: { LANG: "ja_JP.UTF-8" } }).out).toMatch(/^使い方/);
   });
 

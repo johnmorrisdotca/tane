@@ -1,10 +1,12 @@
 /**
- * Every word Tane says to a person, in English and Japanese: the command
- * line's, and the seed explorer's on the demo page. One table, so that the two
- * languages are kept side by side and a test can hold them together.
+ * Every word Tane says to a person, in English, Japanese and French: the command
+ * line's, and the seed explorer's on the demo page. One table (the French in its
+ * own data file), so that the languages are kept side by side and a test can hold them together.
  * `{n}` and the other braces are filled in with `fillIn`; a table of your own
  * must keep them.
  */
+
+import { FR } from "./strings-fr.data.ts";
 
 /** The languages Tane speaks.
  *
@@ -16,7 +18,7 @@
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr";
 
 /** The names of the strings. Each is one line or one block of text.
  *
@@ -96,7 +98,7 @@ export type TaneStrings = {
   pageShuffled: string;
 };
 
-/** Every string, in both languages.
+/** Every string, in every language.
  *
  * @example
  * ```ts
@@ -135,7 +137,7 @@ Options:
       --stdin           read items from standard input, one to a line
   -j, --json            print JSON (format 1)
       --csv             print CSV
-      --lang <en|ja>    English or Japanese (default: your system's)
+      --lang <en|ja|fr> English, Japanese or French (default: your system's)
       --no-color        no colour (NO_COLOR is honoured too)
   -h, --help            this help
   -v, --version         the version
@@ -152,7 +154,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
     cliCountBad: "--count takes a whole number from 1 to {most}",
     cliSkipBad: "--skip takes a whole number from 0",
     cliIntBad: "--int takes two whole numbers, the lower first: 1..6",
-    cliLangBad: "--lang takes en or ja",
+    cliLangBad: "--lang takes en, ja or fr",
     cliZoneBad: "“{part}” is not a time zone this system knows",
     cliBoth: "--json and --csv are one or the other",
     cliOneJob: "{a} and {b} are one or the other",
@@ -243,7 +245,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
       --stdin            標準入力から項目を読みます（1行に1つ）
   -j, --json             JSON で出力します（形式 1）
       --csv              CSV で出力します
-      --lang <en|ja>     英語または日本語（既定はシステムの言語）
+      --lang <en|ja|fr>  英語、日本語、フランス語（既定はシステムの言語）
       --no-color         色を付けません（NO_COLOR にも従います）
   -h, --help             このヘルプ
   -v, --version          バージョン
@@ -259,7 +261,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
     cliCountBad: "--count は1〜{most}の整数です",
     cliSkipBad: "--skip は0以上の整数です",
     cliIntBad: "--int は整数2つを小さいほうから指定します: 1..6",
-    cliLangBad: "--lang は en か ja です",
+    cliLangBad: "--lang は en、ja、fr のどれかです",
     cliZoneBad: "「{part}」は、このシステムが知らないタイムゾーンです",
     cliBoth: "--json と --csv は同時に使えません",
     cliOneJob: "{a} と {b} は同時に使えません",
@@ -321,6 +323,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
     pageHere: "あなたのタイムゾーン",
     pageShuffled: "このシードの順番",
   },
+  fr: FR,
 };
 
 /** Put values into a string's braces: `fillIn("Seed {seed}", { seed: 42 })` is "Seed 42". A brace with no value is left as it is.
@@ -339,10 +342,10 @@ export function fillIn(template: string, values: Record<string, string | number>
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, English otherwise.
+/** The language a tag such as `ja-JP`, `fr-CA` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
  *
  * @param tag - The language tag to interpret.
- * @returns The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, English otherwise.
+ * @returns The language a tag such as `ja-JP`, `fr-CA` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
  * @example
  * ```ts
  * import { languageOf } from "@johnmorrisdotca/tane";
@@ -351,9 +354,6 @@ export function fillIn(template: string, values: Record<string, string | number>
  * ```
  */
 export function languageOf(tag: string | null | undefined): Language {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

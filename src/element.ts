@@ -3,7 +3,14 @@ import { sample, shuffled, weightedIndex } from "./draws.ts";
 import { embedDay } from "./embed-day.ts";
 import { mulberry32, type Random } from "./random.ts";
 import { seedFrom } from "./seeds.ts";
+import { languageOf } from "./strings.ts";
 
+/** The picker's own words: its button for each mode, and a group's heading. */
+const PICKER_WORDS = {
+  en: { pick: "Pick", shuffle: "Shuffle", groups: "Make groups", group: "Group {n}" },
+  ja: { pick: "選ぶ", shuffle: "シャッフル", groups: "グループ分け", group: "グループ{n}" },
+  fr: { pick: "Tirer au sort", shuffle: "Mélanger", groups: "Former des groupes", group: "Groupe {n}" },
+} as const;
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
   value === null ? fallback : !["off", "false", "no", "0"].includes(value.trim().toLowerCase());
@@ -393,19 +400,8 @@ export class TanePicker extends ElementBase {
       this.#root.append(this.#button, this.#output);
       this.replaceChildren(style, this.#root);
     }
-    const ja = (this.getAttribute("lang") ?? doc.documentElement.lang) === "ja";
-    this.#button!.textContent =
-      this.#mode === "pick"
-        ? ja
-          ? "選ぶ"
-          : "Pick"
-        : this.#mode === "shuffle"
-          ? ja
-            ? "シャッフル"
-            : "Shuffle"
-          : ja
-            ? "グループ分け"
-            : "Make groups";
+    const words = PICKER_WORDS[languageOf(this.getAttribute("lang") ?? doc.documentElement.lang)];
+    this.#button!.textContent = words[this.#mode];
     this.#button!.hidden = !isOn(this.getAttribute("controls"));
     this.#output!.replaceChildren();
     const list = (indices: readonly number[]): HTMLOListElement => {
@@ -420,7 +416,7 @@ export class TanePicker extends ElementBase {
     if (this.#result?.mode === "groups")
       this.#result.groups.forEach((group, at) => {
         const title = doc.createElement("h3");
-        title.textContent = ja ? `グループ${at + 1}` : `Group ${at + 1}`;
+        title.textContent = words.group.replace("{n}", String(at + 1));
         this.#output!.append(title, list(group));
       });
     else if (this.#result !== null) this.#output!.append(list(this.#result.indices));

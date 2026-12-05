@@ -14,7 +14,7 @@ Names that begin `cli` are the command line's; names that begin `page` are the s
 | `cliCountBad` | --count takes a whole number from 1 to {most} | --count は1〜{most}の整数です |
 | `cliSkipBad` | --skip takes a whole number from 0 | --skip は0以上の整数です |
 | `cliIntBad` | --int takes two whole numbers, the lower first: 1..6 | --int は整数2つを小さいほうから指定します: 1..6 |
-| `cliLangBad` | --lang takes en or ja | --lang は en か ja です |
+| `cliLangBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
 | `cliZoneBad` | “{part}” is not a time zone this system knows | 「{part}」は、このシステムが知らないタイムゾーンです |
 | `cliBoth` | --json and --csv are one or the other | --json と --csv は同時に使えません |
 | `cliOneJob` | {a} and {b} are one or the other | {a} と {b} は同時に使えません |
@@ -105,7 +105,7 @@ Options:
       --stdin           read items from standard input, one to a line
   -j, --json            print JSON (format 1)
       --csv             print CSV
-      --lang <en|ja>    English or Japanese (default: your system's)
+      --lang <en|ja|fr> English, Japanese or French (default: your system's)
       --no-color        no colour (NO_COLOR is honoured too)
   -h, --help            this help
   -v, --version         the version
@@ -149,7 +149,7 @@ and in Japanese:
       --stdin            標準入力から項目を読みます（1行に1つ）
   -j, --json             JSON で出力します（形式 1）
       --csv              CSV で出力します
-      --lang <en|ja>     英語または日本語（既定はシステムの言語）
+      --lang <en|ja|fr>  英語、日本語、フランス語（既定はシステムの言語）
       --no-color         色を付けません（NO_COLOR にも従います）
   -h, --help             このヘルプ
   -v, --version          バージョン

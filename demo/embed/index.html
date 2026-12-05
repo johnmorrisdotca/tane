@@ -3,7 +3,7 @@ import "../dist/element-define.js";
 import { parsePickerItems } from "../dist/element.js";
 import { embedDay } from "../dist/embed-day.js";
 const query=new URLSearchParams(location.search),picker=document.createElement("tane-picker");picker.setAttribute("size","medium");
-for(const[name,choices]of[["size",["small","medium","large"]],["theme",["auto","light","dark"]],["lang",["en","ja"]],["mode",["pick","shuffle","groups"]]])if(choices.includes(query.get(name)))picker.setAttribute(name,query.get(name));
+for(const[name,choices]of[["size",["small","medium","large"]],["theme",["auto","light","dark"]],["lang",["en","ja","fr"]],["mode",["pick","shuffle","groups"]]])if(choices.includes(query.get(name)))picker.setAttribute(name,query.get(name));
 const items=query.get("items");if(items!==null&&parsePickerItems(items)!==null)picker.setAttribute("items",items);
 for(const[name,min,max]of[["width",100,2000],["count",1,200],["group-count",1,20]]){const value=query.get(name);if(value!==null&&/^\d+$/.test(value)&&Number(value)>=min&&Number(value)<=max)picker.setAttribute(name,value);}
 const seed=query.get("seed");if(seed!==null&&seed.length<=200&&!/[\u0000-\u001f]/u.test(seed))picker.setAttribute("seed",seed);

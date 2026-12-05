@@ -3,7 +3,7 @@ import { int, pick, sample, shuffled } from "./draws.ts";
 import { deriveSeed } from "./random.ts";
 import { type CountedRandom, counted, fromText, SAVE_FORMAT, toCSV, toText } from "./save.ts";
 import { drawSeed, seedFrom } from "./seeds.ts";
-import { fillIn, type Language, STRINGS } from "./strings.ts";
+import { fillIn, type Language, languageOf, STRINGS } from "./strings.ts";
 import { VERSION } from "./version.ts";
 
 /**
@@ -70,12 +70,12 @@ export type CliResult = {
  */
 export const CLI_MAX_COUNT = 10_000;
 
-/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
  * @param flag - An explicit CLI language flag, when supplied.
  * @param env - Environment variables used to choose the CLI language.
  * @param locale - The host locale used when no explicit language is supplied.
- * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+ * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  * @example
  * ```ts
  * import { cliLanguage } from "@johnmorrisdotca/tane";
@@ -91,7 +91,7 @@ export function cliLanguage(
   const named = [flag, env.LC_ALL, env.LC_MESSAGES, env.LANG].find(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
-  return (named ?? locale ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  return languageOf(named ?? locale ?? "en");
 }
 
 const FLAGS_WITH_VALUES: Record<string, string> = {
@@ -193,7 +193,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `tane: ${message}\n${t.cliTryHelp}\n` });
   const failed = (message: string): CliResult => ({ code: 1, out: "", err: `tane: ${message}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message], { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.cliLangBad);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.cliLangBad);
   if (asked.flags.has("help")) return { code: 0, out: t.cliUsage, err: "" };
   if (asked.flags.has("version")) return { code: 0, out: `${VERSION}\n`, err: "" };
   const json = asked.flags.has("json");

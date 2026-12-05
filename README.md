@@ -11,7 +11,7 @@ A seedable random number generator with the draws a game needs: shuffle, pick, s
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tane/docs/api/main/index.html"><img alt="9.8 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-9.8%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tane/docs/api/main/index.html"><img alt="11.6 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.6%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tane#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -117,7 +117,8 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
   calendar arithmetic that daylight saving cannot fool.
 - **A command line.** `tane --seed 42 --shuffle a b c`, `tane --today`, with
   JSON and CSV. See [The command line](#the-command-line).
-- **English and Japanese**, for the command line and the explorer.
+- **English, Japanese and French**, for the command line, the explorer's
+  words and the `<tane-picker>` element.
 
 ### What's in it
 
@@ -652,7 +653,7 @@ toCSV({ seed: 42, draws: 0 }, 2);            // the CSV below
 ```json
 {
   "format": 1,
-  "generator": "tane 1.3.1",
+  "generator": "tane 1.4.0",
   "algorithm": "mulberry32",
   "seed": 42,
   "draws": 4,
@@ -717,7 +718,7 @@ Options:
       --stdin           read items from standard input, one to a line
   -j, --json            print JSON (format 1)
       --csv             print CSV
-      --lang <en|ja>    English or Japanese (default: your system's)
+      --lang <en|ja|fr> English, Japanese or French (default: your system's)
       --no-color        no colour (NO_COLOR is honoured too)
   -h, --help            this help
   -v, --version         the version
@@ -737,7 +738,7 @@ b
 $ tane --seed 42 --int 1..6 -n 5 --json
 {
   "format": 1,
-  "generator": "tane 1.3.1",
+  "generator": "tane 1.4.0",
   "seed": 42,
   "skipped": 0,
   "min": 1,
@@ -849,8 +850,8 @@ the two hooks.
 
 | Export | What it is |
 | --- | --- |
-| `STRINGS` | every string in English and Japanese: `STRINGS.ja.pageSeed` |
-| `type TaneStrings`, `type Language` | the table's shape; `"en"` or `"ja"` |
+| `STRINGS` | every string in English, Japanese and French: `STRINGS.fr.pageSeed` |
+| `type TaneStrings`, `type Language` | the table's shape; `"en"`, `"ja"` or `"fr"` |
 | `fillIn(template, values)` | fills a string's `{braces}` |
 | `languageOf(tag)` | `"ja"` for a tag that starts `ja`, `"en"` otherwise |
 | `runCli(args, surroundings?)` | the command line as a pure function |
@@ -941,12 +942,15 @@ engine, at phone size with touch.
 
 ## Languages
 
-English and Japanese, for the command line (`--lang`, or the system's) and
-the explorer, which has a chooser of its own, follows the browser's language
-on a first visit, and takes `?lang=ja` or `?lang=en` in the address.
-**Japanese: included; not yet reviewed by a native reader. Corrections
-welcome.** Every Japanese string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an
+English, Japanese and French for the command line (`--lang`, or the
+system's), `STRINGS` and the `<tane-picker>` element (`lang="fr"`). The demo
+page's chooser switches between English and Japanese, follows the browser's
+language on a first visit, and takes `?lang=ja` or `?lang=en` in the address;
+its builder and embed page also offer French.
+**Japanese and French: included; not yet reviewed by a native reader.
+Corrections welcome.** Every string is listed beside its English in
+[docs/strings-ja.md](./docs/strings-ja.md) and
+[docs/strings-fr.md](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/tane/issues/new?template=fix-a-translation.md)
 for fixing one.
 
@@ -986,6 +990,7 @@ src/
 ├── daily.ts    one seed a day, the same for everybody, in any time zone
 ├── save.ts     a stream's position written down and read back, as text, JSON or CSV
 ├── strings.ts  every word Tane says to a person, in English and Japanese
+├── strings-fr.data.ts  the same words in French
 ├── cli.ts      the command line as a pure function: arguments in, text and an exit code out
 ├── react.ts    the "/react" entry: hooks for today's seed and for a seeded stream
 └── version.ts  the version of this package, as package.json has it
@@ -1125,7 +1130,7 @@ public issue.
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.3.1, changes nothing a player sees.
+The latest release, 1.4.0, adds French to the command line, the words and the picker element.
 
 ## Licence
 
