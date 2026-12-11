@@ -11,6 +11,7 @@ produces is a breaking change, and has never been made.
 
 - An explicit seed of `1` now takes over from a host-supplied picker stream, and clearing the seed returns control to the host stream.
 - Improve muted text contrast across the demo and docs and keep the picker's dark button readable in WebKit.
+- Keep the seed explorer in place when switching between English and Japanese on a phone.
 
 ## [1.4.0] - 2026-12-06
 

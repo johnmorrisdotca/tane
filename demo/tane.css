@@ -172,8 +172,14 @@
 }
 
 /* Reserve the same navigation space in English and Japanese. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
+header nav a[data-say="pageDocs"],
+header nav a[data-say="pageApi"] {
   justify-content: center;
   flex: none;
+}
+header nav a[data-say="pageDocs"] {
+  inline-size: 8rem;
+}
+header nav a[data-say="pageApi"] {
+  inline-size: 7rem;
 }
