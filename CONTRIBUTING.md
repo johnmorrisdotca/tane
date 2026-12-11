@@ -97,11 +97,11 @@ lines of code are usually the whole bug report.
 ### Commands and rules
 
 ```sh
-pnpm check            # lint, types and tests: the same as CI
-pnpm test:demo        # the demo in real browsers: builds it, then taps it
+pnpm check            # lint, types, build, coverage, tarball and source size
+TANE_TEST_PORT=8876 pnpm test:demo  # Playwright interactions, screenshots and axe
 pnpm test:cli         # the command line, run as a child process
 pnpm test:package     # npm pack, install the tarball, import every entry, run the command
-pnpm test:frameworks  # React, Vue, Svelte, Angular and a plain page, built from the tarball
+TANE_TEST_PORT=8876 pnpm test:frameworks  # framework examples built from the tarball
 pnpm site             # builds the demo into ./site
 ```
 
@@ -133,9 +133,10 @@ pnpm site             # builds the demo into ./site
   that open the built demo in Chromium and WebKit, at a phone's width by touch
   and at a desktop's by mouse. After every flow they check that nothing is
   wider than the screen, nothing to tap is under 44px, and the page complained
-  of nothing. The first time, `pnpm exec playwright install chromium webkit`
-  fetches the browsers.
+  of nothing. Axe checks the main views, and Chromium compares screenshots in
+  the Linux x64 image used by CI. `pnpm exec playwright install chromium webkit`
+  fetches the browsers for local interaction and accessibility checks.
 
 ## Documentation site
 
-`pnpm docs:check` checks public examples and guide links. `pnpm docs:site` builds the bilingual reference and local search. Keep summaries, parameters, return/refusal meanings and standalone examples with public exports; browser examples use `ts no-run`. Update paired guides in `docs/guides/` and `docs/guides/ja/`, and mark new Japanese for review before release. The generator and shared tests remain unchanged pilot copies.
+`pnpm docs:check` checks public examples and guide links. `pnpm docs:site` builds the demo, bilingual reference and local search. Keep summaries, parameters, return/refusal meanings and standalone examples with public exports; browser examples use `ts no-run`. Update paired guides in `docs/guides/` and `docs/guides/ja/`, and mark new Japanese for review before release.

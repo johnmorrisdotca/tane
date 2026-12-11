@@ -5,7 +5,7 @@ test("the shared builder covers every picker option and writes all host formats"
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
-  await page.goto("http://tane.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .tn-picker li")).toHaveCount(1);
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
@@ -21,7 +21,7 @@ test("the shared builder covers every picker option and writes all host formats"
 });
 test("picks advance the native stream, preserve keyboard focus and reset to the first result", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tane.test/embed/?items=A%0AB%0AC%0AD&seed=42&size=small");
+  await page.goto("/embed/?items=A%0AB%0AC%0AD&seed=42&size=small");
   const picker = page.locator("tane-picker");
   await expect(picker.locator("li")).toHaveCount(1);
   const expected = await picker.evaluate(async () => {
@@ -36,7 +36,7 @@ test("picks advance the native stream, preserve keyboard focus and reset to the 
   expect(await picker.evaluate((element) => element.result.indices)).toEqual(expected[1]);
   await expect(button).toBeFocused();
   await picker.evaluate((element) => {
-    element.options = { onPick: () => {} };
+    element.options = { onPick: () => undefined };
     element.theme = "dark";
   });
   await page.keyboard.press("Enter");
@@ -47,7 +47,7 @@ test("picks advance the native stream, preserve keyboard focus and reset to the 
 test("groups are balanced, use the native shuffle and repeat for a UTC day", async ({ page }) => {
   await serve(page);
   const query = "?items=A%0AB%0AC%0AD%0AE&daily=2026-10-09&mode=groups&group-count=2&size=small";
-  await page.goto(`http://tane.test/embed/${query}`);
+  await page.goto(`/embed/${query}`);
   const picker = page.locator("tane-picker");
   await expect(picker.locator("li")).toHaveCount(5);
   const result = await picker.evaluate(async (element) => {
@@ -67,7 +67,7 @@ test("groups are balanced, use the native shuffle and repeat for a UTC day", asy
 });
 test("host names stay local, events compose with indices, and weights use the native picker", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tane.test/embed/");
+  await page.goto("/embed/");
   await expect(page.locator("li")).toHaveCount(1);
   const result = await page.evaluate(async () => {
     const { definePicker } = await import("../dist/element.js");
@@ -99,29 +99,31 @@ test("host names stay local, events compose with indices, and weights use the na
   expect(JSON.stringify(result.event)).not.toContain("Private");
   expect(result.selection).toEqual(["Private Bob"]);
 });
-test("copied group iframe forwards indices, fits later draws, and never reads storage", async ({ page }) => {
+test("copied group iframe forwards indices, fits later draws, and never reads storage", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://tane.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage li")).toHaveCount(1);
   await page.locator("#opt-items").fill("Alice\nBob\nCara\nDrew");
   await page.locator('[data-option="mode"] [data-value="groups"]').click();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/tane/", "http://tane.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/tane/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = new URL("/", baseURL);
+  article.hostname = "article.test";
+  await page.route(article.href, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator("li")).toHaveCount(4);
   await expect.poll(() => page.evaluate(() => globalThis.messages.some((m) => m.type === "tane-load"))).toBe(true);
   await page.frameLocator("iframe").getByRole("button", { name: "Make groups", exact: true }).click();
   const messages = await page.evaluate(() => globalThis.messages);
   for (const name of ["Alice", "Bob", "Cara", "Drew"]) expect(JSON.stringify(messages)).not.toContain(name);
-  const frame = page.frames().find((f) => f.url().includes("tane.test/embed/"));
+  const frame = page.frames().find((f) => f.url().startsWith(`${baseURL}/embed/`));
   expect(
     await frame.evaluate(
       () =>
@@ -134,7 +136,7 @@ test("copied group iframe forwards indices, fits later draws, and never reads st
 test("hostile item text stays text and malformed frame fields are ignored", async ({ page }) => {
   await serve(page);
   await page.goto(
-    `http://tane.test/embed/?items=${encodeURIComponent(JSON.stringify(['<img src=x onerror="bad">']))}&mode=bad&count=-1&group-count=999&daily=2026-02-30&width=Infinity&label=%3Cscript%3E`,
+    `/embed/?items=${encodeURIComponent(JSON.stringify(['<img src=x onerror="bad">']))}&mode=bad&count=-1&group-count=999&daily=2026-02-30&width=Infinity&label=%3Cscript%3E`,
   );
   await expect(page.locator("li")).toHaveText('<img src=x onerror="bad">');
   expect(await page.locator("img,script[src=x]").count()).toBe(0);
@@ -145,7 +147,7 @@ test("hostile item text stays text and malformed frame fields are ignored", asyn
 
 test("oversized seeds stop preview and copied code", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tane.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage li")).toHaveCount(1);
   await page.locator("#opt-seed").fill("x".repeat(201));
   await expect(page.locator("#bld-code")).toHaveText("");

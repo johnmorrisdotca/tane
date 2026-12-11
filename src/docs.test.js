@@ -495,7 +495,9 @@ describe("the family's look", () => {
 
   it("the README's theming table gives the stylesheets' own values", () => {
     const own = readFileSync("demo/tane.css", "utf8");
-    const light = css.slice(css.indexOf(":root {"), css.indexOf("@media (prefers-color-scheme: dark)"));
+    const light =
+      readFileSync("demo/contrast.css", "utf8") +
+      css.slice(css.indexOf(":root {"), css.indexOf("@media (prefers-color-scheme: dark)"));
     const dark = css.slice(css.indexOf("@media (prefers-color-scheme: dark)"), css.indexOf(':root[data-theme="dark"]'));
     const value = (block, name) => new RegExp(`${name}: ([^;]+);`).exec(block)?.[1];
     const lines = readme.slice(readme.indexOf("| Property | What it colours")).split("\n").slice(2);

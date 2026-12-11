@@ -40,7 +40,7 @@ test("the address says which language, over what the device remembers", async ({
   // The link keeps the language it was opened in.
   await type(page, at("seed"), "7");
   expect((await state(page)).address).toBe("?lang=ja&seed=7");
-  await page.goto("http://tane.test/?lang=en&seed=42");
+  await page.goto("/?lang=en&seed=42");
   await expect(page.locator(at("seed-number"))).toHaveText("42");
   s = await sound(page, errors);
   expect(s.lang).toBe("en");

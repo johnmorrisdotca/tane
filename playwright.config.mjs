@@ -1,7 +1,9 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the demo and runs them.
+import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+const port = process.env.TANE_TEST_PORT ?? "8876";
 
 export default defineConfig({
   testDir: "e2e",
@@ -9,7 +11,14 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US", timezoneId: "America/Toronto" },
+  snapshotPathTemplate: "{testDir}/screenshots/{projectName}/{arg}{ext}",
+  use: {
+    baseURL: `http://tane.test:${port}`,
+    colorScheme: "light",
+    reducedMotion: "reduce",
+    locale: "en-US",
+    timezoneId: "America/Toronto",
+  },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

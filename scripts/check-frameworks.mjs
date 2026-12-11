@@ -272,6 +272,7 @@ for (const [name, project] of Object.entries(projects)) {
 
 // Open each built page with the clock set to a moment, and read the order off it.
 const moment = new Date("2026-10-01T03:30:00Z");
+const origin = `http://check.test:${process.env.TANE_TEST_PORT ?? "8876"}`;
 const want = shuffled(mulberry32(dailySeed(moment)), NAMES);
 const types = {
   ".html": "text/html",
@@ -291,7 +292,7 @@ for (const [engine, launcher] of [
     const errors = [];
     tab.on("pageerror", (error) => errors.push(String(error)));
     await tab.clock.setFixedTime(moment);
-    await tab.route("http://check.test/**", (route) => {
+    await tab.route(`${origin}/**`, (route) => {
       let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
       if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -300,7 +301,7 @@ for (const [engine, launcher] of [
         contentType: types[extname(file)] ?? "application/octet-stream",
       });
     });
-    await tab.goto("http://check.test/");
+    await tab.goto(`${origin}/`);
     let got = [];
     try {
       await tab.waitForFunction((count) => document.querySelectorAll("ol li").length === count, NAMES.length, {

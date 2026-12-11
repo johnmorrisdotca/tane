@@ -7,16 +7,23 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".png": "image/png",
+  ".webp": "image/webp",
+};
 
 /** The moment every test runs at: 1 October 2026 in UTC, still 30 September in Toronto. */
 export const NOW = new Date("2026-10-01T03:30:00Z");
 
-/** Serve `site/` to a page at http://tane.test/. */
+/** Serve `site/` to a page at its configured base URL. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://tane.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -34,7 +41,7 @@ export async function open(page, query = "") {
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
   await page.clock.setFixedTime(NOW);
-  await page.goto(`http://tane.test/${query}`);
+  await page.goto(`/${query}`);
   await expect(page.locator('[data-testid="seed-number"]')).not.toBeEmpty();
   return errors;
 }

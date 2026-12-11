@@ -15,3 +15,18 @@ describe("the README's Architecture", () => {
     expect(named).toEqual(files);
   });
 });
+
+it("keeps TypeScript checking on and requires descriptions for expected errors", () => {
+  for (const path of readdirSync("src", { recursive: true }).filter((file) => /\.tsx?$/.test(file))) {
+    const source = readFileSync(`src/${path}`, "utf8");
+    const directives = source.matchAll(/^\s*(?:\/\/|\/\*|\*)\s*@ts-(nocheck|expect-error)\b([^\r\n]*)/gm);
+    for (const [, directive, comment] of directives) {
+      expect(directive, path).toBe("expect-error");
+      const explanation = comment
+        .replace(/\*\/\s*$/, "")
+        .trim()
+        .replace(/^:\s*/, "");
+      expect(explanation.length, path).toBeGreaterThanOrEqual(3);
+    }
+  }
+});

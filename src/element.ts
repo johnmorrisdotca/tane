@@ -11,6 +11,13 @@ const PICKER_WORDS = {
   ja: { pick: "選ぶ", shuffle: "シャッフル", groups: "グループ分け", group: "グループ{n}" },
   fr: { pick: "Tirer au sort", shuffle: "Mélanger", groups: "Former des groupes", group: "Groupe {n}" },
 } as const;
+const PICKER_STYLE = [
+  "[data-tane-embed] .tn-picker{font:18px/1.6 system-ui,sans-serif;color:light-dark(#1f2320,#ece8dc);background:light-dark(#fbf8f1,#1d201e);border:1px solid light-dark(#ddd6c6,#3a3d38);border-radius:12px;padding:16px;box-sizing:border-box;overflow-wrap:anywhere}",
+  "[data-tane-embed] .tn-picker button{min-width:44px;min-height:44px;font:inherit;padding:8px 16px;color:inherit;background:light-dark(#f4efe4,#30352e);border:1px solid light-dark(#6b6f68,#a09d93);border-radius:6px}",
+  "[data-tane-embed] .tn-picker ol{padding-left:1.5em}",
+  "[data-tane-embed] .tn-picker h3{font-size:1em;margin:12px 0}",
+  "[data-tane-embed] .tn-picker [hidden]{display:none}",
+].join("\n");
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
   value === null ? fallback : !["off", "false", "no", "0"].includes(value.trim().toLowerCase());
@@ -320,7 +327,12 @@ export class TanePicker extends ElementBase {
         !Number.isFinite(weights.reduce((sum, value) => sum + value, 0)))
     )
       throw new RangeError("Weights must be nonnegative finite numbers, one per item.");
-    const key = JSON.stringify([items, mode, count, groups, seed, day, weights]);
+    const hostStream =
+      this.#options.random !== undefined &&
+      this.#options.seed === undefined &&
+      !this.hasAttribute("seed") &&
+      day === null;
+    const key = JSON.stringify([items, mode, count, groups, seed, day, weights, hostStream]);
     if (key === this.#key) return false;
     this.#key = key;
     this.#items = items;
@@ -328,12 +340,8 @@ export class TanePicker extends ElementBase {
     this.#count = count;
     this.#groupCount = groups;
     this.#seed = seed;
-    this.#hostStream =
-      this.#options.random !== undefined &&
-      this.#options.seed === undefined &&
-      !this.hasAttribute("seed") &&
-      day === null;
-    this.#stream = this.#hostStream ? this.#options.random! : mulberry32(seed);
+    this.#hostStream = hostStream;
+    this.#stream = hostStream ? this.#options.random! : mulberry32(seed);
     return true;
   }
   #take(): void {
@@ -387,8 +395,7 @@ export class TanePicker extends ElementBase {
     const doc = this.ownerDocument;
     if (this.#root === null || this.#root.parentNode !== this) {
       const style = doc.createElement("style");
-      style.textContent =
-        "[data-tane-embed] .tn-picker{font:18px/1.6 system-ui,sans-serif;color:light-dark(#1f2320,#ece8dc);background:light-dark(#fbf8f1,#1d201e);border:1px solid light-dark(#ddd6c6,#3a3d38);border-radius:12px;padding:16px;box-sizing:border-box;overflow-wrap:anywhere}[data-tane-embed] .tn-picker button{min-width:44px;min-height:44px;font:inherit;padding:8px 16px}[data-tane-embed] .tn-picker ol{padding-left:1.5em}[data-tane-embed] .tn-picker h3{font-size:1em;margin:12px 0}[data-tane-embed] .tn-picker [hidden]{display:none}";
+      style.textContent = PICKER_STYLE;
       this.#root = doc.createElement("div");
       this.#root.className = "tn-picker";
       this.#button = doc.createElement("button");

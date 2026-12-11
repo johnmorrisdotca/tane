@@ -213,7 +213,7 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return { destroy: () => undefined };
     }
     const picker = globalThis.document.createElement("tane-picker");
     for (const [name, value] of attrs) picker.setAttribute(name, value);

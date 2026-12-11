@@ -874,17 +874,16 @@ Tane draws nothing: it has no component and no stylesheet, so there is nothing
 of its own to theme, and what you build with its numbers looks however your
 page looks.
 
-The demo page is themed, and is the worked example. It wears the family's
-one stylesheet, [`demo/family.css`](./demo/family.css), which is the same file
-byte for byte on every sibling's site (a test holds it to its hash), and a
-small one of its own, [`demo/tane.css`](./demo/tane.css). Every colour and
-size in both is a CSS custom property on `:root`, in light and in dark:
+The demo page uses the shared source stylesheet, [`demo/family.css`](./demo/family.css),
+and [`demo/tane.css`](./demo/tane.css). The site build adds
+[`demo/contrast.css`](./demo/contrast.css) to the shared stylesheet for better
+contrast in the light theme. These custom properties control light and dark styles.
 
 | Property | What it colours or sizes | Light | Dark |
 | --- | --- | --- | --- |
 | `--page` | the page behind everything | `#f4efe4` | `#141614` |
 | `--ink` | text, and a pressed button | `#1f2320` | `#ece8dc` |
-| `--muted` | notes and labels | `#6b6f68` | `#a09d93` |
+| `--muted` | notes and labels | `#686c65` | `#a09d93` |
 | `--rule` | borders and rules | `#ddd6c6` | `#3a3d38` |
 | `--surface` | panels, fields and buttons | `#fbf8f1` | `#1d201e` |
 | `--felt`, `--felt-deep` | the green the seed sits on | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
@@ -1098,16 +1097,28 @@ Tane is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, including the specification's test vectors
-pnpm test:cli          # the command line, as a child process
-pnpm test:package      # pack it, install the tarball, and use it as published
-pnpm test:demo         # the explorer in real browsers
-pnpm test:frameworks   # the README's React, Vue, Svelte and Angular examples, built from the packed tarball
-pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
+pnpm check               # lint, types, build, coverage, tarball and source size
+pnpm lint                # Biome lint and formatting check
+pnpm typecheck           # strict TypeScript, without emitting files
+pnpm test:coverage       # Vitest with V8 coverage and minimum thresholds
+TANE_TEST_PORT=8876 pnpm test:demo  # Playwright interactions, screenshots and axe
+pnpm test:cli            # the command line, as a child process
+pnpm test:package        # pack it, install the tarball, and use it as published
+TANE_TEST_PORT=8876 pnpm test:frameworks  # framework examples built from the packed tarball
+pnpm test:readme         # type-check and run the examples in this README
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
 
-The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
+Use pnpm 10.34.10. The Vitest thresholds in `vitest.config.ts` may only rise.
+The screenshot baselines in `e2e/screenshots/` are taken with the Linux x64
+Playwright image used by CI. When the layout changes, run the screenshot tests
+in that image with `--update-snapshots` and review the resulting images.
+The README pictures live separately in `docs/images`.
+
+`pnpm check` で Biome による静的検査と整形の確認、TypeScript の厳密な型検査、
+ビルド、Vitest のカバレッジ、配布パッケージの検査を実行します。カバレッジの下限は
+引き上げのみ可能です。`pnpm test:demo` では、Playwright で画面操作とスクリーンショットを
+検証し、axe でアクセシビリティを検査します。
 
 ## Contributing
 
@@ -1117,7 +1128,7 @@ values in the tests and the vectors in the specification.
 
 ```sh
 pnpm install
-pnpm check   # lint, types and tests
+pnpm check   # lint, types, build, coverage, tarball and source size
 pnpm site    # build the demo into ./site, then serve it
 ```
 

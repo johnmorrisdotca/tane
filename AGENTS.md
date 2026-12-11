@@ -1,3 +1,5 @@
 # Agents: tane
 
 - **Ports.** Only 8875 to 8899 (this repo's block): 8875 demo and dev server, 8876 browser tests, 8877 pictures, 8878 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Gate.** Use pnpm 10.34.10 and `pnpm install --frozen-lockfile`. Run `pnpm check` for Biome lint and formatting, strict TypeScript, the build, Vitest coverage, the installed tarball check and the source-size check. `pnpm lint`, `pnpm typecheck` and `pnpm test:coverage` run those checks separately. Vitest coverage thresholds in `vitest.config.ts` may only rise.
+- **Browser checks.** `TANE_TEST_PORT=8876 pnpm test:demo` runs the interactions, screenshot comparisons and axe scans in Playwright. Use the port assigned to your worktree when it differs. The four baselines in `e2e/screenshots/` use the Linux x64 Playwright image named in CI. Update the image and the Playwright version together.

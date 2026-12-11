@@ -46,7 +46,10 @@ ${body}      ${familyFooter({ id })}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["family.css", "tane.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["tane.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+const familyStyle = readFileSync("demo/family.css", "utf8");
+const contrast = readFileSync("demo/contrast.css", "utf8");
+writeFileSync("site/family.css", `${familyStyle.slice(familyStyle.indexOf("\n") + 1)}\n${contrast}`);
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("docs/spec-vectors.json", "site/spec-vectors.json");
 writeFileSync("site/index.html", page);

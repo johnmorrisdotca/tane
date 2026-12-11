@@ -7,6 +7,11 @@ produces is a breaking change, and has never been made.
 
 ## [Unreleased]
 
+### Fixed
+
+- An explicit seed of `1` now takes over from a host-supplied picker stream, and clearing the seed returns control to the host stream.
+- Improve muted text contrast across the demo and docs and keep the picker's dark button readable in WebKit.
+
 ## [1.4.0] - 2026-12-06
 
 ### Added

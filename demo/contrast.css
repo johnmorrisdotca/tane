@@ -1,0 +1,4 @@
+/* Bring muted light text above WCAG AA without editing the family source. */
+:root {
+  --muted: #686c65;
+}

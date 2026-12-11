@@ -4,7 +4,7 @@ import { serve, tap } from "./demo.mjs";
 for (const path of ["/", "/builder.html"]) {
   test(`the Docs link follows the selected language on ${path}`, async ({ page }) => {
     await serve(page);
-    await page.goto(`http://tane.test${path}?lang=ja`);
+    await page.goto(`${path}?lang=ja`);
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
@@ -12,7 +12,7 @@ for (const path of ["/", "/builder.html"]) {
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await tap(page, '[data-lang="ja"]');
     await tap(page, '[data-say="pageDocs"]');
-    await expect(page).toHaveURL("http://tane.test/docs/ja/index.html");
+    await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   });
 }

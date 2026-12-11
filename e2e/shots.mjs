@@ -11,6 +11,7 @@ const [folder = ".", name = "tane"] = process.argv.slice(2);
 const browser = await chromium.launch();
 async function shot({ width, height = 844, colorScheme, lang, path, fullPage = true }) {
   const context = await browser.newContext({
+    baseURL: `http://tane.test:${process.env.TANE_PICTURES_PORT ?? "8877"}`,
     viewport: { width, height },
     colorScheme,
     reducedMotion: "reduce",
@@ -21,7 +22,7 @@ async function shot({ width, height = 844, colorScheme, lang, path, fullPage = t
   const page = await context.newPage();
   await serve(page);
   await page.clock.setFixedTime(NOW);
-  await page.goto(`http://tane.test/?lang=${lang}&seed=table-7`);
+  await page.goto(`/?lang=${lang}&seed=table-7`);
   await page.locator('[data-testid="seed-number"]').waitFor();
   await page.screenshot({ path, fullPage, ...(path.endsWith(".jpg") ? { type: "jpeg", quality: 76 } : {}) });
   await context.close();
