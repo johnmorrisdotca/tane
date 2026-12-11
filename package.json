@@ -123,17 +123,18 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "biome check .",
-    "typecheck": "tsc -p tsconfig.check.json",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
     "test:cli": "pnpm build && node scripts/check-cli.mjs",
     "test:package": "pnpm build && node scripts/check-package.mjs",
     "family:readme": "node scripts/family-readme.mjs",
     "test:frameworks": "pnpm build && node scripts/check-frameworks.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:size",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:coverage && node scripts/check-package.mjs && pnpm check:size",
     "site": "pnpm build && node scripts/site.mjs",
     "docs:make": "node scripts/docs.mjs",
-    "prepublishOnly": "pnpm check && pnpm build",
+    "prepublishOnly": "pnpm check",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
     "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
     "docs:site": "pnpm build && node scripts/docs-site.mjs build",
@@ -154,6 +155,7 @@
     "@biomejs/biome": "2.6.4",
     "@playwright/test": "^1.63.0",
     "@types/react": "^19.0.0",
+    "@vitest/coverage-v8": "5.0.2",
     "esbuild": "^0.28.0",
     "marked": "^18.0.0",
     "pagefind": "^1.5.2",
@@ -164,7 +166,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.34.10",
   "bin": {
     "tane": "bin/tane.mjs"
   }
