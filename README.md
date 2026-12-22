@@ -275,6 +275,12 @@ shuffled(random, [1, 2, 3, 4, 5]);
 toText(random.position());               // "tane:1:42:4": seed 42, four draws in
 ```
 
+### 2. Plain HTML / HTML だけで使う
+
+See the [project guide](docs/guides/project-details.md) for a plain HTML example and details about types, packaging and runtime support.
+
+HTML だけで使う例や、型、パッケージの仕組み、対応する実行環境については、[プロジェクトガイド](docs/guides/project-details.md)を参照してください。
+
 ### 3. React
 
 ```tsx no-run
@@ -347,10 +353,6 @@ WebKit and checked against the order the seed must give, by
 `scripts/check-frameworks.mjs`, before a release names it.
 
 リリースに載せる前に、`scripts/check-frameworks.mjs` が5つの例をそれぞれ配布用の tarball からビルドし、Chromium と WebKit で開いて、シードで決まる順番どおりかを確かめます。
-
-See the [project guide](docs/guides/project-details.md) for a plain HTML example and details about types, packaging and runtime support.
-
-HTML だけで使う例や、型、パッケージの仕組み、対応する実行環境については、[プロジェクトガイド](docs/guides/project-details.md)を参照してください。
 
 ### Embed builder / 埋め込みビルダー
 
