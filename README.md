@@ -5,6 +5,9 @@
 <p align="center"><strong>Seeded random numbers: one seed, the same numbers everywhere.</strong><br>
 A seedable random number generator with the draws a game needs: shuffle, pick, sample, weighted choice, sub-streams, and a seed a day for daily puzzles. The same in every browser and on every server.</p>
 
+<p align="center" lang="ja"><strong>シード付きの乱数。同じシードなら、どこでも同じ数になります。</strong><br>
+ゲームで使う抽選を備えた、シードを指定できる乱数生成器です。シャッフル、選択、サンプリング、重み付きの選択、独立した乱数列、日替わりパズル用のシードが使えます。どのブラウザーでも、どのサーバーでも同じ結果になります。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/tane/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/tane/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tane"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/tane?color=2f5d4a"></a>
@@ -25,6 +28,7 @@ A seedable random number generator with the draws a game needs: shuffle, pick, s
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/hero-desk-light.webp" alt="The seed explorer on a desk, under the demo's header with its language chooser and cloth swatches: the words table-7 typed as a seed, the number they come to, its first five numbers with the state after each, a list of names shuffled in that seed's order, and the day's seed with the time left in it." width="720">
 </picture>
 <br><em>The seed explorer on a desk, with the seed table-7.</em>
+<br><em lang="ja">デスクトップで開いたシードエクスプローラーです。シードは table-7 です。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,6 +36,7 @@ A seedable random number generator with the draws a game needs: shuffle, pick, s
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/hero-phone-light.webp" alt="The seed explorer on a phone, in Japanese: the seed typed in a box, the number it comes to, and the first numbers of its stream." width="220">
 </picture>
 <br><em>The same on a phone, in Japanese, in the device's light or dark.</em>
+<br><em lang="ja">スマートフォンで日本語表示にした同じ画面です。端末のライト・ダーク設定に従います。</em>
 </td>
 </tr>
 </table>
@@ -39,14 +44,18 @@ A seedable random number generator with the draws a game needs: shuffle, pick, s
 A seeded pseudo-random number generator (PRNG) for JavaScript and TypeScript,
 with the everyday draws built on it and a seed for every day.
 
+JavaScript と TypeScript 向けの、シード付き疑似乱数生成器（PRNG）です。よく使う抽選と、日ごとのシードが用意されています。
+
 - **What is different.** The numbers are specified, not just implemented:
   [the specification](./docs/spec.md) says what every function computes and
   gives test vectors, so a seed replays the same in any version and in any
   port. And it is more than a generator: daily seeds by time zone, seeds kept
   aside in blocks, sub-streams by name, and a stream's position saved as one
   line of text.
+  <br>乱数の結果は[仕様](./docs/spec.md)で決まっています。各関数の計算方法とテストベクトルが記載されているため、どのバージョンや移植先でも、同じシードから同じ結果を再現できます。生成器に加え、タイムゾーンごとの日替わりシード、取り置きできるシードブロック、名前付きの独立した乱数列、テキスト1行での位置の保存が使えます。
 - **What it costs a project.** Nothing: no dependencies, and one import. A
   seeded shuffle is about 1 kB.
+  <br>依存パッケージはなく、インポート1つで使えます。シード付きのシャッフルは約1 kB です。
 
 ## In 30 seconds / 30秒で始める
 
@@ -66,63 +75,86 @@ dailySeed(new Date());                            // 20260930 on 30 September 20
 
 And from a terminal, on Linux, macOS or Windows:
 
+Linux、macOS、Windows のターミナルからも使えます。
+
 ```sh
 npx @johnmorrisdotca/tane --seed table-7 --shuffle a b c   # the same order for that seed
 ```
 
 Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca.github.io/tane/).
 
+インストールせずに、[エクスプローラーでシードを試す](https://johnmorrisdotca.github.io/tane/)こともできます。
+
 ## Who it is for / こんなときに
 
 - **Daily puzzles.** One puzzle for everybody today: `dailySeed(new Date())`
   is the date as a number, in UTC or by the midnight of any time zone.
+  <br>**日替わりパズル。** 今日の問題を全員で共有できます。`dailySeed(new Date())` は、UTC または指定したタイムゾーンの午前0時で区切った日付を数で返します。
 - **Games.** A deal, a map or a bag of tiles that a link can replay, a
   computer player whose coin flips can be reproduced, and a saved game that
   is its seed and its moves.
+  <br>**ゲーム。** カードの配り方、マップ、タイルの袋をリンクで再現できます。コンピューターのプレイヤーが行うコイン投げも再現でき、シードと手順を残せばゲームを保存できます。
 - **Procedural generation.** Parts that never disturb each other:
   `deriveSeed(seed, "terrain")` and `deriveSeed(seed, "loot")` are separate
   streams from one seed.
+  <br>**手続き型生成。** それぞれの部分が互いに影響しません。`deriveSeed(seed, "terrain")` と `deriveSeed(seed, "loot")` は、同じシードから別々の乱数列を作ります。
 - **Tests.** Random input that is the same on every run, and a failing case
   that is reported as one seed.
+  <br>**テスト。** 実行するたびに同じランダムな入力を使えます。失敗したケースはシード1つで報告できます。
 - **Teaching and simulation.** A classroom that all draws the same sample, and
   an experiment anybody can repeat.
+  <br>**教育とシミュレーション。** 授業で全員が同じサンプルを引けるほか、誰でも同じ実験を繰り返せます。
 
 **Not for secrets.** See [Not for secrets](#not-for-secrets).
+
+**秘密には使えません。** [秘密に使わない](#not-for-secrets--秘密に使わない)を参照してください。
 
 ## Features / 機能
 
 - **Bit-for-bit reproducible.** mulberry32 over 32-bit whole-number
   arithmetic, so the same seed gives the same numbers in every engine. Golden
   values are pinned in the tests and never move between versions.
+  <br>**ビット単位で同じ結果。** mulberry32 は32ビットの整数演算を使うので、同じシードならエンジンが違っても同じ数になります。テストの期待値は固定されており、バージョンが変わっても変わりません。
 - **Specified.** [docs/spec.md](./docs/spec.md) defines every function in
   words and gives test vectors, also as
   [JSON](./docs/spec-vectors.json), and the tests run a second implementation
   written from those words against the package.
+  <br>**仕様が明確。** [docs/spec.md](./docs/spec.md) にすべての関数の説明とテストベクトルがあり、ベクトルは [JSON](./docs/spec-vectors.json) でも提供しています。テストでは、その仕様をもとに書いた別の実装とパッケージの結果を照合します。
 - **The draws you need.** Whole numbers, floats, coin flips, pick, shuffle (in
   place or a copy), sampling without replacement, weighted choice and a normal
   distribution.
+  <br>**よく使う抽選。** 整数、小数、コイン投げ、選択、シャッフル（元の配列を変更する方法とコピーする方法）、重複なしのサンプリング、重み付きの選択、正規分布が使えます。
 - **Seeds from anything.** `seedFrom("table-7")` turns whatever a person typed
   into a seed; `hashSeed` is the hash under it.
+  <br>**入力からシードを作る。** `seedFrom("table-7")` は、入力された文字列をシードに変えます。その処理で使うハッシュは `hashSeed` です。
 - **Sub-streams.** `deriveSeed(seed, "deck")` and `deriveSeed(seed, "dice")`
   are unrelated streams from one seed, so adding a third part later never
   shifts the first two. `fork` splits a stream off another.
+  <br>**独立した乱数列。** `deriveSeed(seed, "deck")` と `deriveSeed(seed, "dice")` は、同じシードから作る互いに独立した乱数列です。あとから3つ目の部分を足しても、最初の2つは変わりません。`fork` は乱数列から別の乱数列を分けます。
 - **A position you can keep.** A stream's whole state is its seed and how many
   numbers have been drawn. `counted` keeps the count, `randomAt` picks a stream
   up at any draw in one step, and the position is written as text, JSON or CSV.
+  <br>**位置を保存できる。** 乱数列の状態は、シードと、これまでに数を引いた回数で決まります。`counted` は回数を数え、`randomAt` なら任意の位置からすぐに再開できます。位置はテキスト、JSON、CSV で書き出せます。
 - **Seeds that travel.** Seeds are whole numbers from 1 to 2³¹ − 1, safe in an
   address or JSON. Keep ranges aside as *seed blocks* (the daily puzzles, a
   weekly event) and draw fresh seeds that never land in one.
+  <br>**持ち運べるシード。** シードは1から2³¹ − 1までの整数で、アドレスや JSON に入れられます。日替わりパズルや毎週のイベント用に範囲を *シードブロック* として取り置きし、新しいシードをそこに含まれない範囲から引くことができます。
 - **One seed a day.** `dailySeed(date)` is the date as a number: 2026-09-30 is
   20260930. UTC by default, or the midnight of any IANA time zone, with
   calendar arithmetic that daylight saving cannot fool.
+  <br>**今日のシード。** `dailySeed(date)` は日付を数にします。2026-09-30 なら 20260930 です。既定では UTC を使い、指定すれば任意の IANA タイムゾーンの午前0時で切り替わります。暦に沿って計算するので、夏時間の影響を受けません。
 - **A command line.** `tane --seed 42 --shuffle a b c`, `tane --today`, with
   JSON and CSV. See [The command line](#the-command-line).
+  <br>**コマンドライン。** `tane --seed 42 --shuffle a b c` や `tane --today` を使え、JSON と CSV に対応しています。[コマンドライン](docs/guides/command-line.md#the-command-line--コマンドライン)を参照してください。
 - **English, Japanese and French**, for the command line, the explorer's
   words and the `<tane-picker>` element.
+  <br>コマンドライン、エクスプローラーの表示文、`<tane-picker>` 要素は、**英語、日本語、フランス語**に対応しています。
 
 ### What's in it / 機能を画面で見る
 
 Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/tane/), the demo that runs the package, taken with `pnpm screenshots:readme`, in light and dark. The seed is `table-7` and the page's clock is fixed, so the same pictures come again.
+
+各画像は、パッケージを実際に動かすデモの[シードエクスプローラー](https://johnmorrisdotca.github.io/tane/)の一部です。`pnpm screenshots:readme` でライトとダークの両方を撮っています。シードを `table-7` にし、ページの時計を固定しているので、同じ画像を再現できます。
 
 <table>
 <tr>
@@ -132,6 +164,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/numbers-desk-light.webp" alt="A table of the first five numbers of the seed table-7, each between 0 and 1 with its draw number and the generator's state after it, and a Ten more button." width="400">
 </picture>
 <br><em><strong>A stream</strong>: the first numbers of a seed, and the state after each.</em>
+<br><em lang="ja"><strong>乱数列</strong>。シードから出る最初の数と、1回引くごとの状態です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -139,6 +172,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/shuffle-desk-light.webp" alt="A box of names typed by the reader and the same names listed as chips in the order the seed shuffles them, with the one it picks named below." width="400">
 </picture>
 <br><em><strong>A shuffle</strong>: the same order for the same seed, everywhere.</em>
+<br><em lang="ja"><strong>シャッフル</strong>。同じシードなら、どこでも同じ順番になります。</em>
 </td>
 </tr>
 <tr>
@@ -148,6 +182,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/today-utc-desk-light.webp" alt="A card headed Today's seed with the number 20261001 in large green type, the code that makes it and the time left until it changes." width="400">
 </picture>
 <br><em><strong>A seed a day</strong>: the date as a number, the same worldwide.</em>
+<br><em lang="ja"><strong>今日のシード</strong>。日付をそのまま数にしたもので、世界共通です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -155,6 +190,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/today-in-a-zone-desk-light.webp" alt="A card headed Today's seed where you are, by midnight in a named zone, with the number 20261001, the code dailySeed(new Date(), UTC) and the time left in the day. Here the page was taken in UTC." width="400">
 </picture>
 <br><em><strong>By a place's midnight</strong>: a day that turns over with the reader's own.</em>
+<br><em lang="ja"><strong>地域の午前0時で切り替え</strong>。その人の地域で日付が変わる時刻に切り替わります。</em>
 </td>
 </tr>
 <tr>
@@ -164,6 +200,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/parts-desk-light.webp" alt="A row of dice chips showing rolls drawn from sub-streams named deck, dice and others of one seed, each unrelated to the others." width="400">
 </picture>
 <br><em><strong>Parts</strong>: sub-streams of one seed that never disturb each other.</em>
+<br><em lang="ja"><strong>部分</strong>。1つのシードから作る、互いに影響しない乱数列です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -171,6 +208,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/keep-as-json-desk-light.webp" alt="A panel with tabs Text, JSON and CSV, the JSON tab chosen, showing a stream's position as a small JSON object with its format, generator, algorithm, seed, draws and state, and a Copy button." width="400">
 </picture>
 <br><em><strong>A position kept</strong> as text, JSON or CSV, and read back without trust.</em>
+<br><em lang="ja"><strong>位置の保存</strong>。テキスト、JSON、CSV で書き出し、読み込むときは内容を確かめます。</em>
 </td>
 </tr>
 </table>
@@ -204,6 +242,8 @@ yarn add @johnmorrisdotca/tane
 
 A page with no bundler imports it from a CDN as an ES module, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、CDN から ES モジュールとして読み込みます。メジャーバージョンを指定しておくと、使っている機能が変わるリリースに切り替える時期を自分で決められます。
+
 ```html
 <script type="module">
   import { dailySeed, mulberry32, shuffled } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tane@1/dist/index.js";
@@ -214,6 +254,8 @@ Tane is plain functions over plain numbers. It has no interface of its own, so
 every framework uses it the same way: make something from a seed, and show it.
 The example below is the same small thing each time: a list in today's order,
 the same for everybody who opens the page today.
+
+Tane は数値を扱う関数の集まりです。独自の画面はないため、どのフレームワークでも、シードから結果を作って表示するという使い方は同じです。以下の例はどれも、今日ページを開いた人全員に同じ順番でリストを表示します。
 
 ### 1. The API alone / API だけで使う
 
@@ -232,22 +274,6 @@ const random = counted(seed);            // a stream that knows where it is
 shuffled(random, [1, 2, 3, 4, 5]);
 toText(random.position());               // "tane:1:42:4": seed 42, four draws in
 ```
-
-### 2. Plain HTML / HTML だけで使う
-
-```html
-<ol id="order"></ol>
-<script type="module">
-  import { dailySeed, mulberry32, shuffled } from "./node_modules/@johnmorrisdotca/tane/dist/index.js";
-
-  const order = shuffled(mulberry32(dailySeed(new Date())), ["Ada", "Grace", "Alan", "Edsger"]);
-  document.getElementById("order").append(...order.map((name) => Object.assign(document.createElement("li"), { textContent: name })));
-</script>
-```
-
-No bundler is needed: `dist/index.js` is an ES module that imports nothing
-outside the package, so a `<script type="module">` reads it as it is, from
-wherever you serve it.
 
 ### 3. React
 
@@ -270,6 +296,8 @@ export function TodaysOrder({ names }: { names: string[] }) {
 makes its value from a fresh stream whenever the seed changes, so the result
 depends on the seed alone and never on how often the component rendered. In
 Next.js, use them from a client component (`"use client"`).
+
+`useDailySeed` は、そのタイムゾーンの次の午前0時に1回、再描画します。`useSeeded` は、シードが変わるたびに新しい乱数列から値を作ります。結果はシードだけで決まり、コンポーネントを何回描画しても変わりません。Next.js ではクライアントコンポーネント（`"use client"`）から使ってください。
 
 ### 4. Vue
 
@@ -318,29 +346,17 @@ Each of the five is built from the packed tarball, opened in Chromium and
 WebKit and checked against the order the seed must give, by
 `scripts/check-frameworks.mjs`, before a release names it.
 
-### What a developer gets / 開発に役立つ点
+リリースに載せる前に、`scripts/check-frameworks.mjs` が5つの例をそれぞれ配布用の tarball からビルドし、Chromium と WebKit で開いて、シードで決まる順番どおりかを確かめます。
 
-- **Typed results.** TypeScript types for everything, with a doc comment on
-  every export.
-- **A drop-in for `Math.random`.** A stream is `() => number` in [0, 1), so
-  anything written against `Math.random` takes a seeded stream unchanged, and
-  every draw here takes `Math.random` too.
-- **Draw counts you can rely on.** Every function says how many numbers it
-  takes from the stream, because a caller's next number depends on it.
-- **No dependencies**, ES modules, a `default` export condition for tools that
-  resolve from CommonJS, and `sideEffects: false`, so a bundler drops what you
-  do not import.
-- **Sizes.** A stream, a shuffle, a whole number and today's seed are about
-  1.3 kB minified (0.7 kB gzipped) once a bundler has shaken the rest out.
-  Everything, with the command line's words in two languages, is about 28 kB
-  (10 kB gzipped).
-- **Where it runs.** Every current browser, Node 22 or later, Deno and Bun.
+See the [project guide](docs/guides/project-details.md) for a plain HTML example and details about types, packaging and runtime support.
 
-The cookbook, with the output of each example, is under [Examples](#examples).
+HTML だけで使う例や、型、パッケージの仕組み、対応する実行環境については、[プロジェクトガイド](docs/guides/project-details.md)を参照してください。
 
 ### Embed builder / 埋め込みビルダー
 
 [Build a seeded picker](https://johnmorrisdotca.github.io/tane/builder.html), preview picks, shuffles or balanced groups and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup link includes the item list; the embed saves nothing.
+
+[シード付きピッカーを作り](https://johnmorrisdotca.github.io/tane/builder.html)、選択、シャッフル、人数をそろえたグループ分けをプレビューできます。要素、iframe、モジュール、React 19、Vue、Svelte、Angular、HTML、URL のコードをコピーできます。設定リンクには項目のリストが入り、埋め込み先では何も保存しません。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tane@1/dist/element-define.js"></script>
@@ -348,6 +364,8 @@ The cookbook, with the output of each example, is under [Examples](#examples).
 ```
 
 Attributes reflect to properties. `items` accepts one item per line or a JSON string array; `mode` is pick/shuffle/groups, `count` sets the sample size and `group-count` sets balanced groups. A UTC `daily` date takes priority over the seed. The first draw appears on mounting; the button advances the native stream. `result` contains only item indices, while `selection` gives item text locally. Native events and frame messages carry indices, with no item names. `pick()` advances and `reset()` restarts the seed. See [the embed guide](docs/embeds.md) for host options and display settings.
+
+属性の値はプロパティに反映されます。`items` には1行に1項目を並べたテキストか、JSON の文字列配列を指定できます。`mode` は `pick`、`shuffle`、`groups` のいずれかで、`count` は選ぶ件数、`group-count` は人数をそろえたグループの数です。`daily` に UTC の日付を指定するとシードより優先されます。最初の抽選結果は要素が組み込まれたときに表示され、ボタンを押すと要素の乱数列が進みます。`result` には項目のインデックスだけが入り、`selection` ではその場で項目の文字列を取得できます。要素のイベントとフレームのメッセージにはインデックスだけが入り、項目名は含まれません。`pick()` は乱数列を進め、`reset()` はシードの最初に戻します。埋め込み先で使えるオプションや表示の設定は[埋め込みガイド](docs/embeds.md)を参照してください。
 
 ## Examples / 使用例
 
@@ -442,19 +460,15 @@ The second prints today's order by Tokyo's midnight, so its output is not fixed 
 | Guide / ガイド | What it covers / 内容 |
 | --- | --- |
 | [Getting started / はじめに](docs/guides/getting-started.md) | Install Tane and replay a sequence from a seed.<br>Tane をインストールし、シードから同じ乱数列を再現します。 |
-| [Shuffle and pick / シャッフルと選択](docs/guides/shuffle-and-pick.md) | Shuffle, pick and sample items.<br>項目のシャッフル、選択、サンプリングを扱います。 |
-| [Sub-streams / 独立した乱数列](docs/guides/sub-streams.md) | Give each part of a game its own stream.<br>ゲームの部分ごとに独立した乱数列を作ります。 |
-| [Daily seeds / 日替わりのシード](docs/guides/daily-seeds.md) | Make puzzles that change at midnight.<br>午前0時に切り替わるパズルを作ります。 |
-| [Seed ranges / シードの範囲](docs/guides/seed-ranges.md) | Set aside seed blocks and draw from the seeds outside them.<br>シードブロックを取り置きし、その外からシードを選びます。 |
-| [Save and resume / 保存と再開](docs/guides/save-and-resume.md) | Save a stream's position and pick up where it left off.<br>乱数列の位置を保存し、その続きから再開します。 |
-| [Embeds and hooks / 埋め込みとフック](docs/guides/embed-and-hooks.md) | Use the picker element and the React hooks.<br>ピッカー要素と React のフックを使います。 |
 | [More examples / その他の使用例](docs/guides/more-examples.md) | See a standalone page, raffles, reserved seeds, normal draws, command-line calls from code and custom colours.<br>単独で動くページ、当選者選び、シードの取り置き、正規分布の乱数、コードからのコマンド実行、配色の変更を紹介します。 |
 | [Streams and draws / 乱数列と抽選](docs/guides/stream-reference.md) | Look up stream operations, draw counts, seed blocks, calendar arithmetic and saved formats.<br>乱数列の操作、抽選回数、シードブロック、暦に沿った計算、保存形式を確認できます。 |
 | [Command-line reference / コマンドラインのリファレンス](docs/guides/command-line.md) | Find options and examples for the command line.<br>コマンドラインのオプションと使用例を確認できます。 |
 | [API summary / API の概要](docs/guides/api-summary.md) | See the exports by module.<br>モジュールごとのエクスポートを確認できます。 |
-| [Engine design / エンジンの設計](docs/guides/engine-design.md) | Read how the generator is specified and tested.<br>乱数生成器の仕様と検証方法を確認できます。 |
-| [Troubleshooting / 困ったとき](docs/guides/troubleshooting.md) | Check why results differ or a saved position fails to load.<br>結果が異なる場合や保存した位置を読み込めない場合の原因を調べます。 |
-| [Upgrading / アップグレード](docs/guides/upgrading.md) | Check what stays stable when you upgrade.<br>アップグレードしても変わらない点を確認できます。 |
+| [Project details / プロジェクトで使うときの詳細](docs/guides/project-details.md) | Read about plain HTML, developer features, theming and the source tree.<br>HTML だけで使う例、開発に役立つ点、見た目の設定、ソースの構成を確認できます。 |
+
+Find the other guides, including Japanese editions, on the [documentation site](https://johnmorrisdotca.github.io/tane/docs/).
+
+日本語版を含むその他のガイドは、[ドキュメントサイト](https://johnmorrisdotca.github.io/tane/docs/)で確認できます。
 
 ## Not for secrets / 秘密に使わない
 
@@ -471,40 +485,15 @@ order of a 52-card deck: a seeded shuffle reaches at most 2³² of them.
 
 The [documentation](https://johnmorrisdotca.github.io/tane/docs/) includes bilingual guides, local search and public signatures, parameters, return values and checked examples, built from the source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tane/api.html) keeps the existing export anchors.
 
+See the [API summary](docs/guides/api-summary.md) for the exports by module.
+
+モジュールごとのエクスポートは、[API の概要](docs/guides/api-summary.md)を参照してください。
+
 ## Theming / 見た目の設定
 
-Tane draws nothing: it has no component and no stylesheet, so there is nothing
-of its own to theme, and what you build with its numbers looks however your
-page looks.
+See [Theming in the project guide](docs/guides/project-details.md#theming--見た目の設定) for the explorer's custom properties and their light and dark values.
 
-The demo page uses the shared source stylesheet, [`demo/family.css`](./demo/family.css),
-and [`demo/tane.css`](./demo/tane.css). The site build adds
-[`demo/contrast.css`](./demo/contrast.css) to the shared stylesheet for better
-contrast in the light theme. These custom properties control light and dark styles.
-
-| Property | What it colours or sizes | Light | Dark |
-| --- | --- | --- | --- |
-| `--page` | the page behind everything | `#f4efe4` | `#141614` |
-| `--ink` | text, and a pressed button | `#1f2320` | `#ece8dc` |
-| `--muted` | notes and labels | `#686c65` | `#a09d93` |
-| `--rule` | borders and rules | `#ddd6c6` | `#3a3d38` |
-| `--surface` | panels, fields and buttons | `#fbf8f1` | `#1d201e` |
-| `--felt`, `--felt-deep` | the green the seed sits on | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
-| `--felt-ink` | text on the felt | `#f3efe4` | the same |
-| `--accent`, `--accent-ink` | the selected tab, the focus ring | `#b5452c`, `#fff` | the same |
-| `--good`, `--bad` | today's seed; a refusal | `#2f7a4f`, `#b5452c` | the same |
-| `--gold`, `--gold-ink` | a badge | `#e0b43b`, `#1f2320` | the same |
-| `--radius` | the corners of panels | `16px` | |
-| `--font`, `--mono` | the type: the system's own, and its monospace | | |
-| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing | `11rem`, `7.25rem` | |
-
-The page follows the device's light or dark setting; `data-theme="light"` or
-`"dark"` on `<html>` forces one. To give a copy of the explorer another look,
-set the properties after the two stylesheets:
-
-```css
-:root { --felt: #23405a; --felt-deep: #162a3c; --accent: #d4a017; --radius: 8px; }
-```
+エクスプローラーのカスタムプロパティと、ライト・ダークそれぞれの値は、[プロジェクトガイドの見た目の設定](docs/guides/project-details.md#theming--見た目の設定)を参照してください。
 
 ## Limits / 制限
 
@@ -575,33 +564,9 @@ Ideas and requests are welcome in the issues.
 
 ## Architecture / コードの構成
 
-The generator, the draws and the seed handling are plain functions with no
-DOM and no dependencies, so every number is the same on every device. The
-command line is one pure function too, and the React hooks are the only part
-that needs a framework.
+See [Architecture in the project guide](docs/guides/project-details.md#architecture--コードの構成) for the source tree and the roles of the package, command line and demo.
 
-```text
-src/
-├── element.ts                   # seeded picker and group-maker element
-├── element-define.ts            # default tag registration
-├── embed-day.ts                 # shared UTC embed date validation
-├── index.ts    the main entry: everything below, and the command line's function, in one import
-├── random.ts   the seeded generator (mulberry32), and the ways to start and split one
-├── draws.ts    what a game draws from a stream: whole numbers, picks, shuffles, samples
-├── seeds.ts    seeds as plain numbers people pass around, and the blocks kept aside for daily and weekly seeds
-├── daily.ts    one seed a day, the same for everybody, in any time zone
-├── save.ts     a stream's position written down and read back, as text, JSON or CSV
-├── strings.ts  every word Tane says to a person, in English and Japanese
-├── strings-fr.data.ts  the same words in French
-├── cli.ts      the command line as a pure function: arguments in, text and an exit code out
-├── react.ts    the "/react" entry: hooks for today's seed and for a seeded stream
-└── version.ts  the version of this package, as package.json has it
-```
-
-Tests sit beside the code they test (`*.test.ts`), and `src/docs.test.js` runs
-the README's examples. `bin/` is the few lines that hand the command line the
-real process, `scripts/` builds the demo and checks the package as npm packs
-it, and `demo/` is the page published on GitHub Pages.
+ソースの構成と、パッケージ、コマンドライン、デモそれぞれの役割は、[プロジェクトガイドのコードの構成](docs/guides/project-details.md#architecture--コードの構成)を参照してください。
 
 ## The name / 名前について
 

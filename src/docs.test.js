@@ -48,8 +48,12 @@ const {
 } = tane;
 
 const readme = readFileSync("README.md", "utf8");
+const streamGuide = readFileSync("docs/guides/stream-reference.md", "utf8");
+const cliGuide = readFileSync("docs/guides/command-line.md", "utf8");
+const api = readFileSync("docs/guides/api-summary.md", "utf8");
+const projectGuide = readFileSync("docs/guides/project-details.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.replace(/\\\|/g, "|").trim();
+const cell = (text) => text.split("<br>", 1)[0].replace(/\\\|/g, "|").trim();
 
 /** The rows of the table under a heading: each row's cells. */
 function table(heading, doc = readme) {
@@ -70,7 +74,9 @@ function table(heading, doc = readme) {
 }
 
 /** A line of a README example: the code, and what its comment says it comes to. */
-const says = (code, comment) => expect(readme, code).toContain(`${code}${comment === undefined ? "" : comment}`);
+const exampleLinesIn = (doc) => (code, comment) => expect(doc, code).toContain(`${code}${comment === undefined ? "" : comment}`);
+
+const says = exampleLinesIn(readme);
 
 describe("the README in 30 seconds", () => {
   it("the seeded lines come to what they say", () => {
@@ -109,7 +115,9 @@ describe("the README on the API alone", () => {
   });
 });
 
-describe("the README on streams, draws and parts", () => {
+describe("the guide on streams, draws and parts", () => {
+  const says = exampleLinesIn(streamGuide);
+
   it("streams", () => {
     const random = mulberry32(42);
     says("random();                     // 0.6011037519201636");
@@ -142,7 +150,7 @@ describe("the README on streams, draws and parts", () => {
   });
 
   it("every draw in the table takes the draws it says", () => {
-    const rows = table("## Draws");
+    const rows = table("## Draws", streamGuide);
     expect(rows.map((row) => row[0].match(/`(\w+)\(/)[1])).toEqual([
       "below",
       "int",
@@ -197,7 +205,9 @@ describe("the README on streams, draws and parts", () => {
   });
 });
 
-describe("the README on seeds and days", () => {
+describe("the guide on seeds and days", () => {
+  const says = exampleLinesIn(streamGuide);
+
   const DAILY = { from: 1_000_000_000, size: 100_000_000 };
 
   it("seeds that travel", () => {
@@ -237,7 +247,9 @@ describe("the README on seeds and days", () => {
   });
 });
 
-describe("the README on export and import", () => {
+describe("the guide on export and import", () => {
+  const says = exampleLinesIn(streamGuide);
+
   it("the three forms, and back", () => {
     const random = counted(42);
     shuffled(random, [1, 2, 3, 4, 5]);
@@ -248,30 +260,27 @@ describe("the README on export and import", () => {
     expect(toText(kept)).toBe("tane:1:42:4");
     expect(fromText("tane:1:42:4")).toEqual(kept);
     expect(fromJSON(toJSON(kept))).toEqual(kept);
-    expect(readme).toContain(`\`\`\`json\n${toJSON(kept)}\`\`\``);
+    expect(streamGuide).toContain(`\`\`\`json\n${toJSON(kept)}\`\`\``);
     says("randomAt(kept.seed, kept.draws)();           // 0.17481389874592423: the fifth number, in one step");
     expect(randomAt(kept.seed, kept.draws)()).toBe(0.17481389874592423);
-    expect(readme).toContain(`\`\`\`text\n${toCSV({ seed: 42, draws: 0 }, 2).replaceAll("\r\n", "\n")}\`\`\``);
+    expect(streamGuide).toContain(`\`\`\`text\n${toCSV({ seed: 42, draws: 0 }, 2).replaceAll("\r\n", "\n")}\`\`\``);
   });
 
   it("the table names every field the JSON has, in order", () => {
-    const rows = table(
-      "**Nothing read is trusted.**",
-      readme
-        .slice(readme.indexOf("| Field of the JSON") - 1)
-        .replace("| Field of the JSON", "**Nothing read is trusted.**\n| Field of the JSON"),
-    ).map((row) => row[0].replaceAll("`", ""));
+    const rows = table("## Export and import", streamGuide).map((row) => row[0].replaceAll("`", ""));
     expect(rows).toEqual(Object.keys(JSON.parse(toJSON({ seed: 1, draws: 0 }))));
   });
 });
 
-describe("the README on the command line", () => {
+describe("the command-line guide", () => {
+  const says = exampleLinesIn(cliGuide);
+
   it("prints the help as it is", () => {
-    expect(readme).toContain(`\`\`\`text\n${STRINGS.en.cliUsage}\`\`\``);
+    expect(cliGuide).toContain(`\`\`\`text\n${STRINGS.en.cliUsage}\`\`\``);
   });
 
   it("the runs it shows come out as shown", () => {
-    expect(readme).toContain("$ tane --seed 42 --shuffle a b c\nc\na\nb\n");
+    expect(cliGuide).toContain("$ tane --seed 42 --shuffle a b c\nc\na\nb\n");
     expect(runCli(["--seed", "42", "--shuffle", "a", "b", "c"]).out).toBe("c\na\nb\n");
     const data = JSON.parse(runCli(["--seed", "42", "--int", "1..6", "-n", "5", "--json"]).out);
     expect(data).toEqual({
@@ -284,7 +293,7 @@ describe("the README on the command line", () => {
       integers: [4, 3, 6, 5, 2],
       position: "tane:1:42:5",
     });
-    expect(readme).toContain(
+    expect(cliGuide).toContain(
       `"generator": "tane ${VERSION}",\n  "seed": 42,\n  "skipped": 0,\n  "min": 1,\n  "max": 6,\n  "integers": [4, 3, 6, 5, 2],\n  "position": "tane:1:42:5"`,
     );
     says('runCli(["--seed", "42", "--pick", "a", "b", "c"]);   // { code: 0, out: "b\\n", err: "" }');
@@ -292,9 +301,7 @@ describe("the README on the command line", () => {
   });
 });
 
-describe("the README's reference", () => {
-  const api = readme.slice(readme.indexOf("## API"), readme.indexOf("## Theming"));
-
+describe("the API summary and README limits", () => {
   it("names every export, and nothing that is not one", () => {
     const source = readdirSync("src")
       .filter((name) => name.endsWith(".ts") && !name.includes(".test."))
@@ -347,7 +354,7 @@ describe("the version", () => {
   it("is package.json's, and the changelog has it", () => {
     expect(VERSION).toBe(pkg.version);
     expect(readFileSync("CHANGELOG.md", "utf8")).toContain(`## [${VERSION}]`);
-    expect(readme).toContain(`"generator": "tane ${VERSION}"`);
+    expect(streamGuide).toContain(`"generator": "tane ${VERSION}"`);
   });
 });
 
@@ -440,11 +447,11 @@ for (const [code, name] of [
   });
 }
 
-describe("the README's framework examples", () => {
+describe("the framework examples", () => {
   const proof = readFileSync("scripts/check-frameworks.mjs", "utf8").replaceAll("\\`", "`");
   // A fence may carry a flag after its language (`tsx no-run`, `ts no-check`): the block is the same block.
-  const blocks = (language) =>
-    [...readme.matchAll(new RegExp(`\`\`\`${language}[^\\n]*\\n([\\s\\S]*?)\`\`\``, "g"))].map((m) => m[1]);
+  const blocks = (language, doc = readme) =>
+    [...doc.matchAll(new RegExp(`\`\`\`${language}[^\\n]*\\n([\\s\\S]*?)\`\`\``, "g"))].map((m) => m[1]);
 
   it("the Vue, Svelte and Angular components are the ones the framework check builds, to the letter", () => {
     const [vue] = blocks("vue");
@@ -464,7 +471,7 @@ describe("the README's framework examples", () => {
   });
 
   it("the plain page's script is the one opened", () => {
-    const html = blocks("html").find(
+    const html = blocks("html", projectGuide).find(
       (block) => block.includes('<ol id="order"></ol>') && block.includes("./node_modules/"),
     );
     const script = html.slice(html.indexOf("<script"), html.indexOf("</script>"));
@@ -493,21 +500,21 @@ describe("the family's look", () => {
     );
   });
 
-  it("the README's theming table gives the stylesheets' own values", () => {
+  it("the project guide's theming table gives the stylesheets' own values", () => {
     const own = readFileSync("demo/tane.css", "utf8");
     const light =
       readFileSync("demo/contrast.css", "utf8") +
       css.slice(css.indexOf(":root {"), css.indexOf("@media (prefers-color-scheme: dark)"));
     const dark = css.slice(css.indexOf("@media (prefers-color-scheme: dark)"), css.indexOf(':root[data-theme="dark"]'));
     const value = (block, name) => new RegExp(`${name}: ([^;]+);`).exec(block)?.[1];
-    const lines = readme.slice(readme.indexOf("| Property | What it colours")).split("\n").slice(2);
+    const lines = projectGuide.slice(projectGuide.indexOf("| Property / ")).split("\n").slice(2);
     let seen = 0;
     for (const line of lines) {
       if (!line.startsWith("|")) break;
       const [names, , lightCell, darkCell] = line
         .split("|")
         .slice(1, -1)
-        .map((text) => text.trim());
+        .map(cell);
       const properties = [...names.matchAll(/`(--[\w-]+)`/g)].map((m) => m[1]);
       const lights = [...lightCell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
       const darks = [...darkCell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
