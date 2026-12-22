@@ -1,0 +1,178 @@
+---
+title: Streams and draws / 乱数列と抽選
+section: explanation
+description: Work with streams, draws, named parts, seed blocks, calendar dates and saved positions. / 乱数列と抽選、名前を付けた部分、シードブロック、日付、位置の保存を扱います。
+---
+
+## Streams / 乱数列
+
+```ts
+import { fork, hashSeed, mulberry32, seedFrom, step } from "@johnmorrisdotca/tane";
+
+const random = mulberry32(42);
+random();                     // 0.6011037519201636
+random();                     // 0.44829055899754167
+
+hashSeed("room-7");           // 948657874: any text as a seed
+seedFrom("42");               // 42: digits are the number itself
+seedFrom("table");            // 115308040: anything else is hashed
+
+const first = step(42);       // one draw as a pure function
+first.value;                  // 0.6011037519201636, the same as mulberry32(42)()
+first.state;                  // 1831565855: keep it, and step(first.state) is the next draw
+
+const side = fork(random);    // a stream of its own, for one draw from `random`
+```
+
+`mulberry32(seed)` reads the seed as an unsigned 32-bit integer, so any whole
+number works, and 2³² + 1 is the same seed as 1. `seededRandom` is the same
+function under a plainer name.
+
+## Draws / 抽選
+
+Every draw takes the stream first, so it runs on `Math.random` too.
+
+| Function | Returns | Draws |
+| --- | --- | --- |
+| `below(random, n)` | a whole number from 0 up to, not including, `n` | 1 |
+| `int(random, min, max)` | a whole number from `min` to `max`, both included | 1 |
+| `float(random, min, max)` | a number from `min` up to, not including, `max` | 1 |
+| `chance(random, p)` | `true` with probability `p` | 1 |
+| `pick(random, items)` | one item | 1 |
+| `shuffle(random, array)` | the same array, shuffled in place (Fisher–Yates) | length − 1 |
+| `shuffled(random, items)` | a shuffled copy | length − 1 |
+| `sample(random, items, count)` | `count` different items, in the order drawn | `count` |
+| `distinctBelow(random, count, limit)` | `count` different whole numbers below `limit`, drawing again on a repeat | varies |
+| `weightedIndex(random, weights)` | an index chosen in proportion to its weight | 1, or 0 when the weights sum to nothing |
+| `weightedPick(random, items, weights)` | the item at that index | the same |
+| `normal(random, mean = 0, spread = 1)` | a normally distributed number (Box–Muller) | 2 |
+
+`below`, `int`, `pick` and `weightedPick` throw a `RangeError` for a range or
+a list with nothing in it, rather than returning `NaN` or `undefined`.
+
+```ts
+import { below, chance, float, mulberry32 } from "@johnmorrisdotca/tane";
+
+below(mulberry32(42), 10);      // 6
+float(mulberry32(42), 0, 10);   // 6.011037519201636
+chance(mulberry32(42), 0.5);    // false: the draw was 0.601…
+```
+
+## Parts that never disturb each other / 互いに影響しない部分
+
+```ts
+import { deriveSeed } from "@johnmorrisdotca/tane";
+
+deriveSeed(42, "deck");        // 3104557420
+deriveSeed(42, "dice");        // 217474656
+deriveSeed(42, "round", 3);    // round 3's seed: labels are read in order
+```
+
+Give each part of a game its own stream and the deck stays the deck however
+many dice are rolled. A label may be text or a whole number; the number 3 and
+the text "3" are different parts.
+
+## Seeds that travel / 持ち運べるシード
+
+```ts
+import { checkBlocks, drawSeed, freshSeed, inBlock, isSeed, mulberry32, SEED_MOST } from "@johnmorrisdotca/tane";
+
+SEED_MOST;                          // 2147483647: the largest seed, 2³¹ − 1
+isSeed(Number("20260930"));         // true: a whole number from 1 to SEED_MOST
+isSeed(Number("abc"));              // false
+
+const DAILY = { from: 1_000_000_000, size: 100_000_000 };
+freshSeed({ reserved: [DAILY] });   // a new seed, never one a day is played at
+drawSeed(mulberry32(42));           // 1290860478: the same, from a stream of your own
+inBlock(1_020_261_003, DAILY);      // true
+checkBlocks([DAILY]);               // the blocks sorted; throws if two overlap
+```
+
+`drawSeed` spreads one draw over the seeds that are left and steps it over
+each reserved block, so every free seed is equally likely and no draw is
+wasted.
+
+| Option of `drawSeed` and `freshSeed` | Means | Unless said |
+| --- | --- | --- |
+| `most` | the largest seed to draw | `SEED_MOST` |
+| `reserved` | blocks a drawn seed never lands in; they must not overlap | none |
+
+## A seed a day / 今日のシード
+
+```ts
+import { addDays, dailySeed, dayKey, dayOfSeed, daySeed, daysBetween, isDayKey, nextDayStart } from "@johnmorrisdotca/tane";
+
+const at = new Date("2026-10-01T03:30:00Z");
+dayKey(at);                                  // "2026-10-01"
+dailySeed(at);                               // 20261001
+dailySeed(at, "America/Toronto");            // 20260930: still the evening before there
+nextDayStart(at, "America/Toronto");         // 2026-10-01T04:00:00.000Z: when that seed changes
+
+isDayKey("2026-02-30");                      // false: not a real date
+addDays("2026-02-27", 3);                    // "2026-03-02"
+daysBetween("2026-01-01", "2026-12-31");     // 364
+
+const DAILY = { from: 1_000_000_000, size: 100_000_000 };
+daySeed("2026-10-03", DAILY);                // 1020261003: a day's seed inside a block kept for it
+dayOfSeed(1_020_261_003, DAILY);             // "2026-10-03", or null for a seed that names no day
+```
+
+A day is `YYYY-MM-DD`. The day is UTC unless a zone is named, which is what
+makes a daily puzzle one puzzle worldwide; name an IANA zone for one that
+turns at a place's own midnight. Days are counted on the calendar, never by
+adding 24 hours to a local time, so a day that gains or loses an hour to
+daylight saving is still one day.
+
+## Export and import / 書き出しと読み込み
+
+A stream's position is its seed and how many numbers have been drawn from it.
+That is all there is to keep, and it is written three ways.
+
+```ts
+import { counted, fromJSON, fromText, randomAt, shuffled, toCSV, toJSON, toText } from "@johnmorrisdotca/tane";
+
+const random = counted(42);
+shuffled(random, [1, 2, 3, 4, 5]);           // four draws
+const kept = random.position();              // { seed: 42, draws: 4 }
+
+toText(kept);                                // "tane:1:42:4": one line to paste
+fromText("tane:1:42:4");                     // { seed: 42, draws: 4 }
+
+toJSON(kept);                                // the JSON below
+fromJSON(toJSON(kept));                      // { seed: 42, draws: 4 }
+
+randomAt(kept.seed, kept.draws)();           // 0.17481389874592423: the fifth number, in one step
+toCSV({ seed: 42, draws: 0 }, 2);            // the CSV below
+```
+
+```json
+{
+  "format": 1,
+  "generator": "tane 1.4.0",
+  "algorithm": "mulberry32",
+  "seed": 42,
+  "draws": 4,
+  "state": 3031295998
+}
+```
+
+```text
+draw,value,state
+1,0.6011037519201636,1831565855
+2,0.44829055899754167,3663131668
+```
+
+| Field of the JSON | Holds |
+| --- | --- |
+| `format` | 1. It goes up only when a reader of the old shape would be wrong about the new one |
+| `generator` | what wrote it, for people |
+| `algorithm` | `"mulberry32"` |
+| `seed` | the seed, as an unsigned 32-bit integer |
+| `draws` | how many numbers have been drawn |
+| `state` | the generator's state at that position, as a check |
+
+**Nothing read is trusted.** `fromJSON` and `fromText` give back a position or
+`null`: the seed and the draws must be whole numbers in range, the state must
+be the one they come to, and a later format is refused rather than guessed at.
+The CSV ends its lines CRLF, as RFC 4180 has it, and is for a spreadsheet; it
+is not read back.

@@ -48,7 +48,7 @@ with the everyday draws built on it and a seed for every day.
 - **What it costs a project.** Nothing: no dependencies, and one import. A
   seeded shuffle is about 1 kB.
 
-## In 30 seconds
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/tane    # or pnpm add, or yarn add
@@ -72,7 +72,7 @@ npx @johnmorrisdotca/tane --seed table-7 --shuffle a b c   # the same order for 
 
 Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca.github.io/tane/).
 
-## Who it is for
+## Who it is for / こんなときに
 
 - **Daily puzzles.** One puzzle for everybody today: `dailySeed(new Date())`
   is the date as a number, in UTC or by the midnight of any time zone.
@@ -89,7 +89,7 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
 
 **Not for secrets.** See [Not for secrets](#not-for-secrets).
 
-## Features
+## Features / 機能
 
 - **Bit-for-bit reproducible.** mulberry32 over 32-bit whole-number
   arithmetic, so the same seed gives the same numbers in every engine. Golden
@@ -120,7 +120,7 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
 - **English, Japanese and French**, for the command line, the explorer's
   words and the `<tane-picker>` element.
 
-### What's in it
+### What's in it / 機能を画面で見る
 
 Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/tane/), the demo that runs the package, taken with `pnpm screenshots:readme`, in light and dark. The seed is `table-7` and the page's clock is fixed, so the same pictures come again.
 
@@ -175,9 +175,9 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストール
 
 ```sh
 npm install random@npm:@johnmorrisdotca/tane
@@ -188,7 +188,7 @@ import { seededRandom } from "random";
 console.log(seededRandom(42)());
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/tane
@@ -215,7 +215,7 @@ every framework uses it the same way: make something from a seed, and show it.
 The example below is the same small thing each time: a list in today's order,
 the same for everybody who opens the page today.
 
-### 1. The API alone
+### 1. The API alone / API だけで使う
 
 ```ts
 import { counted, deriveSeed, int, mulberry32, sample, shuffled, toText, weightedPick } from "@johnmorrisdotca/tane";
@@ -233,7 +233,7 @@ shuffled(random, [1, 2, 3, 4, 5]);
 toText(random.position());               // "tane:1:42:4": seed 42, four draws in
 ```
 
-### 2. Plain HTML
+### 2. Plain HTML / HTML だけで使う
 
 ```html
 <ol id="order"></ol>
@@ -318,7 +318,7 @@ Each of the five is built from the packed tarball, opened in Chromium and
 WebKit and checked against the order the seed must give, by
 `scripts/check-frameworks.mjs`, before a release names it.
 
-### What a developer gets
+### What a developer gets / 開発に役立つ点
 
 - **Typed results.** TypeScript types for everything, with a doc comment on
   every export.
@@ -338,7 +338,7 @@ WebKit and checked against the order the seed must give, by
 
 The cookbook, with the output of each example, is under [Examples](#examples).
 
-### Embed builder
+### Embed builder / 埋め込みビルダー
 
 [Build a seeded picker](https://johnmorrisdotca.github.io/tane/builder.html), preview picks, shuffles or balanced groups and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. The setup link includes the item list; the embed saves nothing.
 
@@ -349,29 +349,11 @@ The cookbook, with the output of each example, is under [Examples](#examples).
 
 Attributes reflect to properties. `items` accepts one item per line or a JSON string array; `mode` is pick/shuffle/groups, `count` sets the sample size and `group-count` sets balanced groups. A UTC `daily` date takes priority over the seed. The first draw appears on mounting; the button advances the native stream. `result` contains only item indices, while `selection` gives item text locally. Native events and frame messages carry indices, with no item names. `pick()` advances and `reset()` restarts the seed. See [the embed guide](docs/embeds.md) for host options and display settings.
 
-## Examples
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. Tane is plain functions over plain numbers: nothing here needs a browser or a network.
 
-### A page with nothing else
-
-Save this as a file and open it: the order of the list is the day's, the same for everybody who opens the page today. Reload it and nothing changes; open it tomorrow and it does:
-
-```html
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Today's order</title>
-<ol id="order"></ol>
-<script type="module">
-  import { dailySeed, mulberry32, shuffled } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tane@1/dist/index.js";
-
-  const order = shuffled(mulberry32(dailySeed(new Date())), ["Ada", "Grace", "Alan", "Edsger"]);
-  document.getElementById("order").append(...order.map((name) => Object.assign(document.createElement("li"), { textContent: name })));
-</script>
-```
-
-### The same seed, the same numbers
+### The same seed, the same numbers / 同じシードなら同じ数
 
 A stream is a function you call like `Math.random`. The same seed gives the same numbers in every browser and on every server, and the numbers are specified (see [docs/spec.md](docs/spec.md)), so a port in another language agrees:
 
@@ -384,7 +366,7 @@ console.log(a(), a());                   // → 0.6011037519201636 0.44829055899
 console.log(b() === 0.6011037519201636); // → true
 ```
 
-### Deal a hand, and roll the dice
+### Deal a hand, and roll the dice / カードを配ってダイスを振る
 
 Give each part of a game its own stream with `deriveSeed`, and the deck stays the deck however many dice are rolled, and however many parts are added later:
 
@@ -397,19 +379,7 @@ console.log(deck);                                              // → [ 'Q', 'K
 console.log([1, 2, 3].map(() => int(dice, 1, 6)));              // → [ 6, 6, 5 ]
 ```
 
-### Choose a winner, and a raffle
-
-`pick` takes one item, `sample` takes several with none twice, in the order drawn:
-
-```ts
-import { mulberry32, pick, sample } from "@johnmorrisdotca/tane";
-
-const names = ["Ann", "Bo", "Cy", "Di", "Ed"];
-console.log(sample(mulberry32(5), names, 3));                    // → [ 'Di', 'Ed', 'Cy' ]
-console.log(pick(mulberry32(5), names));                         // → Di
-```
-
-### A loot table
+### A loot table / アイテムの出現率
 
 `weightedPick` chooses in proportion to a weight. Over a thousand draws from one seed the shares come close to 70, 25 and 5 percent, and come to exactly the same counts on every machine:
 
@@ -422,7 +392,7 @@ for (let draw = 0; draw < 1000; draw += 1) found[weightedPick(random, ["common",
 console.log(found);                                              // → { common: 725, rare: 227, epic: 48 }
 ```
 
-### The puzzle of the day, worldwide
+### The puzzle of the day, worldwide / 世界共通の日替わりパズル
 
 `dailySeed(date)` is the date as a number, in UTC unless a zone is named. Everybody who plays today plays the same puzzle, and a seed that is a date names its day:
 
@@ -435,20 +405,7 @@ console.log(pick(mulberry32(dailySeed(at)), ["red", "green", "blue", "gold"])); 
 console.log(dailySeed(new Date("2026-10-06T03:30:00Z"), "America/Toronto"));       // → 20261005
 ```
 
-### Seeds that never meet a day
-
-Keep a range of seeds aside as a block for the daily puzzles, and draw fresh seeds that never land in it; a seed in the block names its day:
-
-```ts
-import { dayOfSeed, daySeed, freshSeed, inBlock } from "@johnmorrisdotca/tane";
-
-const DAILY = { from: 1_000_000_000, size: 100_000_000 };
-const seed = daySeed("2026-10-06", DAILY);
-console.log(seed, dayOfSeed(seed, DAILY));                       // → 1020261006 2026-10-06
-console.log(inBlock(freshSeed({ reserved: [DAILY] }), DAILY));   // → false
-```
-
-### Save a game and carry on
+### Save a game and carry on / ゲームを保存して再開する
 
 A stream's whole state is its seed and how many numbers have been drawn, so a saved game is one line of text, and a stream can be picked up at any draw in one step:
 
@@ -462,18 +419,7 @@ console.log(saved, fromText(saved));                             // → tane:1:4
 console.log(randomAt(42, 7)() === random());                     // → true: the eighth number, in one step
 ```
 
-### Numbers that are not flat
-
-`normal` draws from a bell curve (Box–Muller, two draws a number), for a height, a score or a wobble:
-
-```ts
-import { mulberry32, normal } from "@johnmorrisdotca/tane";
-
-const random = mulberry32(3);
-console.log([1, 2, 3].map(() => Math.round(normal(random, 100, 15))));   // → [ 112, 117, 89 ]
-```
-
-### From a terminal
+### From a terminal / ターミナルから使う
 
 ```sh
 npx @johnmorrisdotca/tane --seed 42 --shuffle a b c
@@ -491,278 +437,26 @@ npx @johnmorrisdotca/tane --today --zone Asia/Tokyo --shuffle a b c
 
 The second prints today's order by Tokyo's midnight, so its output is not fixed here. `--json` and `--csv` print the numbers in a format a script can read; the whole command line is under [The command line](#the-command-line).
 
-### The command line from code
+## Guides / ガイド
 
-The whole command line is one pure function, `runCli`, which gives back what to print and the exit code, so a test or a server can use it without a child process:
-
-```ts
-import { runCli } from "@johnmorrisdotca/tane";
-
-console.log(runCli(["--seed", "42", "--shuffle", "a", "b", "c"]));   // → { code: 0, out: 'c\na\nb\n', err: '' }
-```
-
-### A look of your own
-
-The explorer's colours are CSS variables, and the table under [Theming](#theming) lists them with their light and dark values:
-
-```css
-:root { --page: #fbf8f1; --accent: #b5452c; }
-```
-
-## Streams
-
-```ts
-import { fork, hashSeed, mulberry32, seedFrom, step } from "@johnmorrisdotca/tane";
-
-const random = mulberry32(42);
-random();                     // 0.6011037519201636
-random();                     // 0.44829055899754167
-
-hashSeed("room-7");           // 948657874: any text as a seed
-seedFrom("42");               // 42: digits are the number itself
-seedFrom("table");            // 115308040: anything else is hashed
-
-const first = step(42);       // one draw as a pure function
-first.value;                  // 0.6011037519201636, the same as mulberry32(42)()
-first.state;                  // 1831565855: keep it, and step(first.state) is the next draw
-
-const side = fork(random);    // a stream of its own, for one draw from `random`
-```
-
-`mulberry32(seed)` reads the seed as an unsigned 32-bit integer, so any whole
-number works, and 2³² + 1 is the same seed as 1. `seededRandom` is the same
-function under a plainer name.
-
-## Draws
-
-Every draw takes the stream first, so it runs on `Math.random` too.
-
-| Function | Returns | Draws |
-| --- | --- | --- |
-| `below(random, n)` | a whole number from 0 up to, not including, `n` | 1 |
-| `int(random, min, max)` | a whole number from `min` to `max`, both included | 1 |
-| `float(random, min, max)` | a number from `min` up to, not including, `max` | 1 |
-| `chance(random, p)` | `true` with probability `p` | 1 |
-| `pick(random, items)` | one item | 1 |
-| `shuffle(random, array)` | the same array, shuffled in place (Fisher–Yates) | length − 1 |
-| `shuffled(random, items)` | a shuffled copy | length − 1 |
-| `sample(random, items, count)` | `count` different items, in the order drawn | `count` |
-| `distinctBelow(random, count, limit)` | `count` different whole numbers below `limit`, drawing again on a repeat | varies |
-| `weightedIndex(random, weights)` | an index chosen in proportion to its weight | 1, or 0 when the weights sum to nothing |
-| `weightedPick(random, items, weights)` | the item at that index | the same |
-| `normal(random, mean = 0, spread = 1)` | a normally distributed number (Box–Muller) | 2 |
-
-`below`, `int`, `pick` and `weightedPick` throw a `RangeError` for a range or
-a list with nothing in it, rather than returning `NaN` or `undefined`.
-
-```ts
-import { below, chance, float, mulberry32 } from "@johnmorrisdotca/tane";
-
-below(mulberry32(42), 10);      // 6
-float(mulberry32(42), 0, 10);   // 6.011037519201636
-chance(mulberry32(42), 0.5);    // false: the draw was 0.601…
-```
-
-## Parts that never disturb each other
-
-```ts
-import { deriveSeed } from "@johnmorrisdotca/tane";
-
-deriveSeed(42, "deck");        // 3104557420
-deriveSeed(42, "dice");        // 217474656
-deriveSeed(42, "round", 3);    // round 3's seed: labels are read in order
-```
-
-Give each part of a game its own stream and the deck stays the deck however
-many dice are rolled. A label may be text or a whole number; the number 3 and
-the text "3" are different parts.
-
-## Seeds that travel
-
-```ts
-import { checkBlocks, drawSeed, freshSeed, inBlock, isSeed, mulberry32, SEED_MOST } from "@johnmorrisdotca/tane";
-
-SEED_MOST;                          // 2147483647: the largest seed, 2³¹ − 1
-isSeed(Number("20260930"));         // true: a whole number from 1 to SEED_MOST
-isSeed(Number("abc"));              // false
-
-const DAILY = { from: 1_000_000_000, size: 100_000_000 };
-freshSeed({ reserved: [DAILY] });   // a new seed, never one a day is played at
-drawSeed(mulberry32(42));           // 1290860478: the same, from a stream of your own
-inBlock(1_020_261_003, DAILY);      // true
-checkBlocks([DAILY]);               // the blocks sorted; throws if two overlap
-```
-
-`drawSeed` spreads one draw over the seeds that are left and steps it over
-each reserved block, so every free seed is equally likely and no draw is
-wasted.
-
-| Option of `drawSeed` and `freshSeed` | Means | Unless said |
-| --- | --- | --- |
-| `most` | the largest seed to draw | `SEED_MOST` |
-| `reserved` | blocks a drawn seed never lands in; they must not overlap | none |
-
-## A seed a day
-
-```ts
-import { addDays, dailySeed, dayKey, dayOfSeed, daySeed, daysBetween, isDayKey, nextDayStart } from "@johnmorrisdotca/tane";
-
-const at = new Date("2026-10-01T03:30:00Z");
-dayKey(at);                                  // "2026-10-01"
-dailySeed(at);                               // 20261001
-dailySeed(at, "America/Toronto");            // 20260930: still the evening before there
-nextDayStart(at, "America/Toronto");         // 2026-10-01T04:00:00.000Z: when that seed changes
-
-isDayKey("2026-02-30");                      // false: not a real date
-addDays("2026-02-27", 3);                    // "2026-03-02"
-daysBetween("2026-01-01", "2026-12-31");     // 364
-
-const DAILY = { from: 1_000_000_000, size: 100_000_000 };
-daySeed("2026-10-03", DAILY);                // 1020261003: a day's seed inside a block kept for it
-dayOfSeed(1_020_261_003, DAILY);             // "2026-10-03", or null for a seed that names no day
-```
-
-A day is `YYYY-MM-DD`. The day is UTC unless a zone is named, which is what
-makes a daily puzzle one puzzle worldwide; name an IANA zone for one that
-turns at a place's own midnight. Days are counted on the calendar, never by
-adding 24 hours to a local time, so a day that gains or loses an hour to
-daylight saving is still one day.
-
-## Export and import
-
-A stream's position is its seed and how many numbers have been drawn from it.
-That is all there is to keep, and it is written three ways.
-
-```ts
-import { counted, fromJSON, fromText, randomAt, shuffled, toCSV, toJSON, toText } from "@johnmorrisdotca/tane";
-
-const random = counted(42);
-shuffled(random, [1, 2, 3, 4, 5]);           // four draws
-const kept = random.position();              // { seed: 42, draws: 4 }
-
-toText(kept);                                // "tane:1:42:4": one line to paste
-fromText("tane:1:42:4");                     // { seed: 42, draws: 4 }
-
-toJSON(kept);                                // the JSON below
-fromJSON(toJSON(kept));                      // { seed: 42, draws: 4 }
-
-randomAt(kept.seed, kept.draws)();           // 0.17481389874592423: the fifth number, in one step
-toCSV({ seed: 42, draws: 0 }, 2);            // the CSV below
-```
-
-```json
-{
-  "format": 1,
-  "generator": "tane 1.4.0",
-  "algorithm": "mulberry32",
-  "seed": 42,
-  "draws": 4,
-  "state": 3031295998
-}
-```
-
-```text
-draw,value,state
-1,0.6011037519201636,1831565855
-2,0.44829055899754167,3663131668
-```
-
-| Field of the JSON | Holds |
+| Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| `format` | 1. It goes up only when a reader of the old shape would be wrong about the new one |
-| `generator` | what wrote it, for people |
-| `algorithm` | `"mulberry32"` |
-| `seed` | the seed, as an unsigned 32-bit integer |
-| `draws` | how many numbers have been drawn |
-| `state` | the generator's state at that position, as a check |
+| [Getting started / はじめに](docs/guides/getting-started.md) | Install Tane and replay a sequence from a seed.<br>Tane をインストールし、シードから同じ乱数列を再現します。 |
+| [Shuffle and pick / シャッフルと選択](docs/guides/shuffle-and-pick.md) | Shuffle, pick and sample items.<br>項目のシャッフル、選択、サンプリングを扱います。 |
+| [Sub-streams / 独立した乱数列](docs/guides/sub-streams.md) | Give each part of a game its own stream.<br>ゲームの部分ごとに独立した乱数列を作ります。 |
+| [Daily seeds / 日替わりのシード](docs/guides/daily-seeds.md) | Make puzzles that change at midnight.<br>午前0時に切り替わるパズルを作ります。 |
+| [Seed ranges / シードの範囲](docs/guides/seed-ranges.md) | Set aside seed blocks and draw from the seeds outside them.<br>シードブロックを取り置きし、その外からシードを選びます。 |
+| [Save and resume / 保存と再開](docs/guides/save-and-resume.md) | Save a stream's position and pick up where it left off.<br>乱数列の位置を保存し、その続きから再開します。 |
+| [Embeds and hooks / 埋め込みとフック](docs/guides/embed-and-hooks.md) | Use the picker element and the React hooks.<br>ピッカー要素と React のフックを使います。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | See a standalone page, raffles, reserved seeds, normal draws, command-line calls from code and custom colours.<br>単独で動くページ、当選者選び、シードの取り置き、正規分布の乱数、コードからのコマンド実行、配色の変更を紹介します。 |
+| [Streams and draws / 乱数列と抽選](docs/guides/stream-reference.md) | Look up stream operations, draw counts, seed blocks, calendar arithmetic and saved formats.<br>乱数列の操作、抽選回数、シードブロック、暦に沿った計算、保存形式を確認できます。 |
+| [Command-line reference / コマンドラインのリファレンス](docs/guides/command-line.md) | Find options and examples for the command line.<br>コマンドラインのオプションと使用例を確認できます。 |
+| [API summary / API の概要](docs/guides/api-summary.md) | See the exports by module.<br>モジュールごとのエクスポートを確認できます。 |
+| [Engine design / エンジンの設計](docs/guides/engine-design.md) | Read how the generator is specified and tested.<br>乱数生成器の仕様と検証方法を確認できます。 |
+| [Troubleshooting / 困ったとき](docs/guides/troubleshooting.md) | Check why results differ or a saved position fails to load.<br>結果が異なる場合や保存した位置を読み込めない場合の原因を調べます。 |
+| [Upgrading / アップグレード](docs/guides/upgrading.md) | Check what stays stable when you upgrade.<br>アップグレードしても変わらない点を確認できます。 |
 
-**Nothing read is trusted.** `fromJSON` and `fromText` give back a position or
-`null`: the seed and the draws must be whole numbers in range, the state must
-be the one they come to, and a later format is refused rather than guessed at.
-The CSV ends its lines CRLF, as RFC 4180 has it, and is for a spreadsheet; it
-is not read back.
-
-## The command line
-
-```sh
-npm install -g @johnmorrisdotca/tane    # then `tane`, or use npx with nothing installed
-```
-
-```text
-Usage: tane [options]
-
-Seeded random numbers: one seed, the same numbers on every machine.
-
-  tane --seed table --count 10       the first ten numbers of a seed
-  tane --seed 42 --int 1..6 -n 5     five whole numbers from 1 to 6
-  tane --seed 42 --shuffle a b c     the same order for the same seed
-  tane --seed 42 --pick a b c        one of them
-  tane --seed 42 --sample 2 a b c    two of them, none twice
-  tane --seed 42 --derive deck       the seed of a part named "deck"
-  tane --today                       today's seed, the same worldwide
-  tane --today --zone Asia/Tokyo     today's seed by one place's midnight
-  tane --today --shuffle a b c       today's order, the same for everybody
-
-Options:
-  -s, --seed <seed>     a whole number, or any text (hashed to a number)
-  -n, --count <n>       how many numbers (1 to 10000; 5 unless said)
-      --skip <n>        start after n draws
-      --int <min..max>  whole numbers from min to max, both included
-      --shuffle         the items in a seeded order
-      --pick            one of the items (with --count, that many picks)
-      --sample <n>      n of the items, none twice
-      --derive <label>  the seed of a labelled part (may be given twice)
-      --today           today's seed and the day; with a job, the seed it uses
-      --zone <zone>     an IANA time zone for --today (UTC unless said)
-      --at <position>   carry on from a position: tane:1:42:7
-      --stdin           read items from standard input, one to a line
-  -j, --json            print JSON (format 1)
-      --csv             print CSV
-      --lang <en|ja|fr> English, Japanese or French (default: your system's)
-      --no-color        no colour (NO_COLOR is honoured too)
-  -h, --help            this help
-  -v, --version         the version
-
-Items are the other arguments, separated by spaces or commas. With no seed,
-one is drawn and named on standard error, so that the run can be repeated.
-With nothing asked for, prints today's seed. Not for secrets: the numbers can
-be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
-2 the command was wrong.
-```
-
-```sh
-$ tane --seed 42 --shuffle a b c
-c
-a
-b
-$ tane --seed 42 --int 1..6 -n 5 --json
-{
-  "format": 1,
-  "generator": "tane 1.4.0",
-  "seed": 42,
-  "skipped": 0,
-  "min": 1,
-  "max": 6,
-  "integers": [4, 3, 6, 5, 2],
-  "position": "tane:1:42:5"
-}
-$ ls | tane --today --shuffle --stdin      # today's order of the files here
-```
-
-(The JSON is printed two spaces deep, one value to a line; the list is on one
-line here to save room.) The language follows `--lang`, then `LC_ALL`,
-`LC_MESSAGES` and `LANG`, then the system's. Output is plain when piped. It is
-run as a child process on Linux, macOS and Windows in CI.
-
-From code, the whole command line is one pure function:
-
-```ts
-import { runCli } from "@johnmorrisdotca/tane";
-
-runCli(["--seed", "42", "--pick", "a", "b", "c"]);   // { code: 0, out: "b\n", err: "" }
-```
-
-## Not for secrets
+## Not for secrets / 秘密に使わない
 
 mulberry32 is a fast statistical generator, not a cryptographic one: its whole
 state is 32 bits and can be recovered from a few outputs. Use
@@ -777,98 +471,7 @@ order of a 52-card deck: a seeded shuffle reaches at most 2³² of them.
 
 The [documentation](https://johnmorrisdotca.github.io/tane/docs/) includes bilingual guides, local search and public signatures, parameters, return values and checked examples, built from the source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tane/api.html) keeps the existing export anchors.
 
-The optional browser entry `@johnmorrisdotca/tane/element` adds `TanePicker`, `definePicker`, `parsePickerItems` and `TANE_EMBED_OPTION_KEYS`, with the types `TanePickerMode`, `TanePickDetail` and `TanePickerOptions`. `@johnmorrisdotca/tane/element/define` registers the custom tag and reexports the element entry.
-
-Every export, by module. All of it comes from `@johnmorrisdotca/tane`, except
-the two hooks.
-
-### Stream calls
-
-| Export | What it is |
-| --- | --- |
-| `type Random` | `() => number`: a number in [0, 1), like `Math.random` |
-| `type Step` | `{ value, state }`: one draw and the state after it |
-| `mulberry32(seed)` | a seeded stream |
-| `seededRandom(seed)` | the same function, under a plainer name |
-| `step(state)` | one draw as a pure function: `{ value, state }` |
-| `hashSeed(text)` | an unsigned 32-bit seed from any text |
-| `deriveSeed(seed, ...labels)` | the seed of a labelled part |
-| `fork(random)` | a new stream split off another, for one draw |
-
-### Draw calls
-
-`below`, `int`, `float`, `chance`, `pick`, `shuffle`, `shuffled`, `sample`,
-`distinctBelow`, `weightedIndex`, `weightedPick`, `normal`: see
-[Draws](#draws).
-
-### Seeds
-
-| Export | What it is |
-| --- | --- |
-| `SEED_MOST` | 2147483647, the largest seed that travels |
-| `type SeedBlock` | `{ from, size }`: seeds from `from` up to, not including, `from + size` |
-| `type DrawSeedOptions` | `{ most?, reserved? }` |
-| `isSeed(value, most?)` | whether a value read from outside is a whole number from 1 to `most` |
-| `seedFrom(input)` | a seed from a number, its digits, or any text |
-| `inBlock(seed, block)` | whether a seed falls inside a block |
-| `checkBlocks(blocks, most?)` | the blocks sorted and checked; throws on a fault |
-| `drawSeed(random, options?)` | a seed drawn from a stream, skipping reserved blocks: one draw |
-| `freshSeed(options?)` | the same, from `Math.random` |
-
-### Days
-
-| Export | What it is |
-| --- | --- |
-| `type DayKey` | a date written `YYYY-MM-DD` |
-| `dayKey(at, timeZone?)` | the day a moment falls on |
-| `dailySeed(at, timeZone?)` | that day as a number |
-| `isDayKey(text)` | whether a text is a real date written that way |
-| `addDays(day, by)` | the day so many days on, or back |
-| `daysBetween(from, to)` | how many days `to` is after `from` |
-| `nextDayStart(at, timeZone?)` | the moment the day next turns |
-| `daySeed(day, block)` | a day's seed inside a block kept for it |
-| `dayOfSeed(seed, block)` | the day such a seed names, or `null` |
-
-### Keeping a stream
-
-| Export | What it is |
-| --- | --- |
-| `SAVE_FORMAT` | 1 |
-| `type StreamPosition` | `{ seed, draws }` |
-| `type SavedStream` | the object `toJSON` writes |
-| `type CountedRandom` | a `Random` with `seed`, `draws` and `position()` |
-| `counted(seed, draws?)` | a stream that counts its draws |
-| `randomAt(seed, draws?)` | a stream that starts so many draws in |
-| `stateAt(seed, draws?)` | the generator's state at that position |
-| `savedStream(position)` | the position as the object `toJSON` writes |
-| `toJSON(position)`, `fromJSON(text)` | JSON, and back, or `null` |
-| `toText(position)`, `fromText(text)` | one line of text, and back, or `null` |
-| `toCSV(position, count)` | the next `count` draws as CSV |
-| `CSV_COLUMNS`, `MAX_CSV_ROWS` | the CSV's columns, and the most rows at once |
-
-### Words and the command line
-
-| Export | What it is |
-| --- | --- |
-| `STRINGS` | every string in English, Japanese and French: `STRINGS.fr.pageSeed` |
-| `type TaneStrings`, `type Language` | the table's shape; `"en"`, `"ja"` or `"fr"` |
-| `fillIn(template, values)` | fills a string's `{braces}` |
-| `languageOf(tag)` | `"ja"` for a tag that starts `ja`, `"en"` otherwise |
-| `runCli(args, surroundings?)` | the command line as a pure function |
-| `cliLanguage(flag, env, locale?)` | the language the command line would speak |
-| `type CliSurroundings`, `type CliResult` | what it is run in, and what it comes to |
-| `CLI_MAX_COUNT` | 10000 |
-| `VERSION` | this package's version |
-
-### React (`@johnmorrisdotca/tane/react`)
-
-| Export | What it is |
-| --- | --- |
-| `useDailySeed(timeZone?)` | `{ day, seed }` for today, changing at midnight on its own |
-| `useSeeded(seed, make)` | what `make(random)` made from a fresh stream, made again only when the seed changes |
-| `type DailySeed` | `{ day, seed }` |
-
-## Theming
+## Theming / 見た目の設定
 
 Tane draws nothing: it has no component and no stylesheet, so there is nothing
 of its own to theme, and what you build with its numbers looks however your
@@ -903,7 +506,7 @@ set the properties after the two stylesheets:
 :root { --felt: #23405a; --felt-deep: #162a3c; --accent: #d4a017; --radius: 8px; }
 ```
 
-## Limits
+## Limits / 制限
 
 All of these are exported constants or stated in the doc comments, and each
 is refused by name.
@@ -919,7 +522,7 @@ is refused by name.
 | Draws in a position | up to 2⁵³ − 1 | |
 | Days | the years 0000 to 9999, on the Gregorian calendar | |
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
 Tane draws nothing and plays no sound, so the package has nothing to see, hear
 or focus: what you build with its numbers is as accessible as you make it.
@@ -932,14 +535,14 @@ position down are a tab list that says which is selected, a paste field says
 when what was pasted cannot be read, and a refusal is a status message.
 `src/docs.test.js` checks these against the page's source.
 
-## Browser and runtime support
+## Browser and runtime support / 対応ブラウザーと実行環境
 
 Every current browser, Node 22 or later, Deno and Bun. It needs ES2020 and
 `Math.imul`. Time zones other than UTC use `Intl.DateTimeFormat`, which every
 one of those has. The demo is tested in Chromium and in WebKit, Safari's
 engine, at phone size with touch.
 
-## Languages
+## Languages / 対応言語
 
 English, Japanese and French for the command line (`--lang`, or the
 system's), `STRINGS` and the `<tane-picker>` element (`lang="fr"`). The demo
@@ -953,7 +556,7 @@ Corrections welcome.** Every string is listed beside its English in
 [issue template](https://github.com/johnmorrisdotca/tane/issues/new?template=fix-a-translation.md)
 for fixing one.
 
-## Roadmap
+## Roadmap / 今後の予定
 
 - Generators with more state (sfc32, xoshiro128**) behind the same `Random`
   type, for simulations that draw billions of numbers. They would be new
@@ -970,7 +573,7 @@ host application.
 
 Ideas and requests are welcome in the issues.
 
-## Architecture
+## Architecture / コードの構成
 
 The generator, the draws and the seed handling are plain functions with no
 DOM and no dependencies, so every number is the same on every device. The
@@ -1000,7 +603,7 @@ the README's examples. `bin/` is the few lines that hand the command line the
 real process, `scripts/` builds the demo and checks the package as npm packs
 it, and `demo/` is the page published on GitHub Pages.
 
-## The name
+## The name / 名前について
 
 *Tane* (種, たね) is the Japanese word for a seed, the kind you plant. Say it
 in two even beats: ta-ne, "tah-neh".
@@ -1010,7 +613,7 @@ The same word is used for the secret behind a conjuring trick: *tane-akashi*
 randomness has nothing up its sleeve: give it the seed and anybody can see
 exactly how the cards came to fall as they did.
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 開発のきっかけと利用先
 
 Tane was built for [Itsutsu](https://itsutsu.com), a site for board games,
 puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is
@@ -1018,7 +621,7 @@ Japanese for "five", after five in a row, the game the site began with. Every
 deal, every daily puzzle and every computer player's coin flip there comes
 from these functions, exactly as published here.
 
-### Used by
+### Used by / 利用しているプロジェクト
 
 - [Itsutsu](https://itsutsu.com), for its daily puzzles, its deals and its
   computer players.
@@ -1027,7 +630,7 @@ That is the whole list so far. Using Tane in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/tane/issues/new?template=add-my-project.md)
 issue and we will add you.
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Tane is one of thirty-two packages, each made for the same site, each at
@@ -1093,7 +696,7 @@ Tane is one of thirty-two packages, each made for the same site, each at
 **This package is Tane.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -1120,7 +723,7 @@ The README pictures live separately in `docs/images`.
 引き上げのみ可能です。`pnpm test:demo` では、Playwright で画面操作とスクリーンショットを
 検証し、axe でアクセシビリティを検査します。
 
-## Contributing
+## Contributing / 開発への参加
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). The one rule that matters most: a
 seed's numbers never change, so every change is checked against the golden
@@ -1137,13 +740,13 @@ the generator or a parser run for very long, or text that gets out of the
 explorer into the page, is for the [security policy](./SECURITY.md), not a
 public issue.
 
-## Changes
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
 The latest release, 1.4.0, adds French to the command line, the words and the picker element.
 
-## Licence
+## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. mulberry32 is by Tommy Ettinger and in the
 public domain.
