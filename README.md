@@ -371,9 +371,13 @@ Attributes reflect to properties. `items` accepts one item per line or a JSON st
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. Tane is plain functions over plain numbers: nothing here needs a browser or a network.
 
+実行できる TypeScript と JavaScript のコードはすべて、`pnpm test:readme` でビルド済みのパッケージに対して型を確認し、実行しています。`// →` のあとは実際の出力です。Tane は数値を扱う関数の集まりで、ここではブラウザーもネットワークも必要ありません。
+
 ### The same seed, the same numbers / 同じシードなら同じ数
 
 A stream is a function you call like `Math.random`. The same seed gives the same numbers in every browser and on every server, and the numbers are specified (see [docs/spec.md](docs/spec.md)), so a port in another language agrees:
+
+乱数列は `Math.random` と同じように呼び出す関数です。同じシードなら、どのブラウザーでも、どのサーバーでも同じ数になります。出る数は[仕様](docs/spec.md)で決まっているので、別の言語に移植しても一致します。
 
 ```ts
 import { mulberry32, seedFrom } from "@johnmorrisdotca/tane";
@@ -388,6 +392,8 @@ console.log(b() === 0.6011037519201636); // → true
 
 Give each part of a game its own stream with `deriveSeed`, and the deck stays the deck however many dice are rolled, and however many parts are added later:
 
+ゲームの部分ごとに `deriveSeed` で乱数列を分けます。ダイスを何回振っても、あとから部分をいくつ増やしても、カードの並びは変わりません。
+
 ```ts
 import { deriveSeed, int, mulberry32, shuffled } from "@johnmorrisdotca/tane";
 
@@ -400,6 +406,8 @@ console.log([1, 2, 3].map(() => int(dice, 1, 6)));              // → [ 6, 6, 5
 ### A loot table / アイテムの出現率
 
 `weightedPick` chooses in proportion to a weight. Over a thousand draws from one seed the shares come close to 70, 25 and 5 percent, and come to exactly the same counts on every machine:
+
+`weightedPick` は重みに比例した確率で選びます。同じシードから1,000回引くと、割合は70％、25％、5％に近づき、それぞれの回数はどの環境でも一致します。
 
 ```ts
 import { mulberry32, weightedPick } from "@johnmorrisdotca/tane";
@@ -414,6 +422,8 @@ console.log(found);                                              // → { common
 
 `dailySeed(date)` is the date as a number, in UTC unless a zone is named. Everybody who plays today plays the same puzzle, and a seed that is a date names its day:
 
+`dailySeed(date)` は日付を数にします。タイムゾーンを指定しなければ UTC を使います。今日遊ぶ人は全員同じパズルを解き、日付をもとにしたシードからは、その日付がわかります。
+
 ```ts
 import { dailySeed, dayKey, mulberry32, pick } from "@johnmorrisdotca/tane";
 
@@ -426,6 +436,8 @@ console.log(dailySeed(new Date("2026-10-06T03:30:00Z"), "America/Toronto"));    
 ### Save a game and carry on / ゲームを保存して再開する
 
 A stream's whole state is its seed and how many numbers have been drawn, so a saved game is one line of text, and a stream can be picked up at any draw in one step:
+
+乱数列の状態はシードと、数を引いた回数で決まります。そのためゲームをテキスト1行で保存し、乱数列の任意の位置から1ステップで再開できます。
 
 ```ts
 import { counted, fromText, randomAt, toText } from "@johnmorrisdotca/tane";
@@ -455,6 +467,8 @@ npx @johnmorrisdotca/tane --today --zone Asia/Tokyo --shuffle a b c
 
 The second prints today's order by Tokyo's midnight, so its output is not fixed here. `--json` and `--csv` print the numbers in a format a script can read; the whole command line is under [The command line](#the-command-line).
 
+2つ目の例は東京の午前0時を基準にした今日の順番を表示するので、ここでは出力が決まりません。`--json` と `--csv` は、スクリプトで読み取れる形式で数を出力します。詳しくは[コマンドライン](docs/guides/command-line.md#the-command-line--コマンドライン)を参照してください。
+
 ## Guides / ガイド
 
 | Guide / ガイド | What it covers / 内容 |
@@ -477,13 +491,19 @@ state is 32 bits and can be recovered from a few outputs. Use
 `crypto.getRandomValues` for passwords, tokens, invite codes, or a game where a
 player could profit from predicting the next card.
 
+mulberry32 は統計用途の高速な生成器で、暗号用途には使えません。状態の全体が32ビットで、数回の出力から復元できます。パスワード、トークン、招待コード、次のカードを予測するとプレイヤーが有利になるゲームには `crypto.getRandomValues` を使ってください。
+
 Its 2³² seeds are also all the streams there are. That is plenty for a daily
 puzzle or a deal, and too few to draw from at random for, say, every possible
 order of a 52-card deck: a seeded shuffle reaches at most 2³² of them.
 
+乱数列の数はシードの数と同じ2³²通りです。日替わりパズルやカードを配るには十分ですが、たとえば52枚のカードの並べ方すべてから無作為に選ぶには足りません。シード付きのシャッフルで出せるのは最大2³²通りです。
+
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/tane/docs/) includes bilingual guides, local search and public signatures, parameters, return values and checked examples, built from the source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tane/api.html) keeps the existing export anchors.
+
+[ドキュメント](https://johnmorrisdotca.github.io/tane/docs/)には、英語と日本語のガイド、サイト内検索、公開 API のシグネチャ、引数、戻り値、検証済みの使用例があります。`pnpm docs:site` でソースから生成します。[API 一覧](https://johnmorrisdotca.github.io/tane/api.html)では、エクスポートへの既存のアンカーが使えます。
 
 See the [API summary](docs/guides/api-summary.md) for the exports by module.
 
@@ -500,22 +520,26 @@ See [Theming in the project guide](docs/guides/project-details.md#theming--見�
 All of these are exported constants or stated in the doc comments, and each
 is refused by name.
 
-| Limit | Value | Constant |
+これらの制限はすべて、エクスポートされた定数か、ドキュメントコメントに明記されています。制限に外れる場合は、どの制限に当たったかを示します。
+
+| Limit / 制限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
-| A generator's seed | any whole number, read modulo 2³² | |
-| A seed that travels | 1 to 2,147,483,647 | `SEED_MOST` |
-| The stream's period | 4,294,967,296 draws, then it repeats | |
-| Text `seedFrom` reads as a number | 1 to 10 digits, up to 4,294,967,295 | |
-| Rows of CSV at once | 100,000 | `MAX_CSV_ROWS` |
-| Numbers from one run of the command line | 10,000 | `CLI_MAX_COUNT` |
-| Draws in a position | up to 2⁵³ − 1 | |
-| Days | the years 0000 to 9999, on the Gregorian calendar | |
+| A generator's seed<br>生成器のシード | any whole number, read modulo 2³²<br>任意の整数を2³²で割った余りとして読み取ります | |
+| A seed that travels<br>持ち運べるシード | 1 to 2,147,483,647 | `SEED_MOST` |
+| The stream's period<br>乱数列の周期 | 4,294,967,296 draws, then it repeats<br>4,294,967,296回引くと繰り返します | |
+| Text `seedFrom` reads as a number<br>`seedFrom` が数として読む文字列 | 1 to 10 digits, up to 4,294,967,295<br>1〜10桁で、最大4,294,967,295です | |
+| Rows of CSV at once<br>一度に出力する CSV の行数 | 100,000 | `MAX_CSV_ROWS` |
+| Numbers from one run of the command line<br>コマンドラインで一度に出す数の個数 | 10,000 | `CLI_MAX_COUNT` |
+| Draws in a position<br>位置として保存できる抽選回数 | up to 2⁵³ − 1<br>最大2⁵³ − 1回です | |
+| Days<br>日付 | the years 0000 to 9999, on the Gregorian calendar<br>グレゴリオ暦で0000年から9999年までです | |
 
 ## Accessibility / アクセシビリティ
 
 Tane draws nothing and plays no sound, so the package has nothing to see, hear
 or focus: what you build with its numbers is as accessible as you make it.
 Its command line prints plain text, in English or Japanese.
+
+Tane 自体は何も表示せず、音も鳴らさないので、見たり聞いたりフォーカスを当てたりする対象はありません。アクセシビリティは、Tane の数値を使って作る側で決まります。コマンドラインは英語または日本語でプレーンテキストを出力します。
 
 The demo page, the explorer, is the worked example. Each of its sections is a
 labelled region, the seed and the numbers it comes to are in a polite live
@@ -524,12 +548,16 @@ position down are a tab list that says which is selected, a paste field says
 when what was pasted cannot be read, and a refusal is a status message.
 `src/docs.test.js` checks these against the page's source.
 
+デモのエクスプローラーで実装例を確認できます。各セクションにはラベルがあり、シードとそこから出る数は `aria-live="polite"` の領域にあるため、変わるとスクリーンリーダーが読み上げます。位置を保存する3つの形式はタブの一覧になっていて、選択中のタブがわかります。貼り付けた内容が読めなければ入力欄で知らせ、受け付けられない場合はステータスメッセージが出ます。`src/docs.test.js` はページのソースをもとにこれらを確認します。
+
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
 Every current browser, Node 22 or later, Deno and Bun. It needs ES2020 and
 `Math.imul`. Time zones other than UTC use `Intl.DateTimeFormat`, which every
 one of those has. The demo is tested in Chromium and in WebKit, Safari's
 engine, at phone size with touch.
+
+現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。ES2020 と `Math.imul` が必要です。UTC 以外のタイムゾーンには、これらの環境がすべて備えている `Intl.DateTimeFormat` を使います。デモは Chromium と、Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使ってテストしています。
 
 ## Languages / 対応言語
 
@@ -545,22 +573,15 @@ Corrections welcome.** Every string is listed beside its English in
 [issue template](https://github.com/johnmorrisdotca/tane/issues/new?template=fix-a-translation.md)
 for fixing one.
 
+コマンドライン（`--lang` またはシステムの設定）、`STRINGS`、`<tane-picker>` 要素（`lang="fr"`）は、英語、日本語、フランス語に対応しています。デモページの切り替えでは英語と日本語を選べます。初回はブラウザーの言語に従い、アドレスに `?lang=ja` や `?lang=en` も指定できます。ビルダーと埋め込みページではフランス語も選べます。
+
+**日本語とフランス語を収録しています。母語話者による確認はこれからです。修正を歓迎します。** [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) に、英語と対にした表示文の一覧があります。修正には[専用の課題テンプレート](https://github.com/johnmorrisdotca/tane/issues/new?template=fix-a-translation.md)を使えます。
+
 ## Roadmap / 今後の予定
 
-- Generators with more state (sfc32, xoshiro128**) behind the same `Random`
-  type, for simulations that draw billions of numbers. They would be new
-  functions; `mulberry32` stays as it is.
-- Weighted sampling from a table built once (the alias method), for heavy use.
-- Weekly and monthly seeds beside the daily one.
-- The vectors run against the family's other copies in their own CI.
+See the [roadmap in the project guide](docs/guides/project-details.md#roadmap--今後の予定) for planned and out-of-scope features.
 
-Left out on purpose: cryptographic randomness, which the platform already
-has; named distributions beyond the normal (exponential, Poisson and the
-rest), which statistics libraries do well. The native picker provides ready-to-use
-selection and grouping controls; broader game and puzzle screens belong to the
-host application.
-
-Ideas and requests are welcome in the issues.
+予定している機能と対象外の機能は、[プロジェクトガイドの今後の予定](docs/guides/project-details.md#roadmap--今後の予定)を参照してください。
 
 ## Architecture / コードの構成
 
@@ -573,10 +594,14 @@ See [Architecture in the project guide](docs/guides/project-details.md#architect
 *Tane* (種, たね) is the Japanese word for a seed, the kind you plant. Say it
 in two even beats: ta-ne, "tah-neh".
 
+*Tane*（種、たね）は、植物を植えるときの「種」を表す日本語です。「た・ね」と、同じ長さの2拍で発音します。
+
 The same word is used for the secret behind a conjuring trick: *tane-akashi*
 (種明かし) is showing how the trick was done. That suits a package whose
 randomness has nothing up its sleeve: give it the seed and anybody can see
 exactly how the cards came to fall as they did.
+
+手品の仕掛けにも同じ「種」という言葉を使います。*tane-akashi*（種明かし）は、どうやったかを見せることです。シードがあれば、どうしてカードがその順番になったかを誰でも確かめられる、このパッケージの乱数に合った名前です。
 
 ## Where it comes from, and where it is used / 開発のきっかけと利用先
 
@@ -586,14 +611,19 @@ Japanese for "five", after five in a row, the game the site began with. Every
 deal, every daily puzzle and every computer player's coin flip there comes
 from these functions, exactly as published here.
 
+Tane は、ボードゲーム、パズル、カードゲーム、ダイスゲームを自分のペースで遊べるサイト [Itsutsu](https://itsutsu.com) のために作られました。*Itsutsu*（五つ）は日本語で「5つ」を意味し、サイトで最初に公開した五目並べにちなんでいます。そこでのカードの配り方、日替わりパズル、コンピューターのプレイヤーのコイン投げには、すべてここに公開している関数がそのまま使われています。
+
 ### Used by / 利用しているプロジェクト
 
 - [Itsutsu](https://itsutsu.com), for its daily puzzles, its deals and its
   computer players.
+  <br>[Itsutsu](https://itsutsu.com) では、日替わりパズル、カードの配り方、コンピューターのプレイヤーに使っています。
 
 That is the whole list so far. Using Tane in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/tane/issues/new?template=add-my-project.md)
 issue and we will add you.
+
+今のところ、一覧はこれだけです。Tane を使ったプロジェクトがあれば、[*Add my project*](https://github.com/johnmorrisdotca/tane/issues/new?template=add-my-project.md) の課題を作成してください。一覧に追加します。
 
 ### The family / 関連パッケージ
 
@@ -683,6 +713,10 @@ Playwright image used by CI. When the layout changes, run the screenshot tests
 in that image with `--update-snapshots` and review the resulting images.
 The README pictures live separately in `docs/images`.
 
+`pnpm` 10.34.10 を使います。`vitest.config.ts` のしきい値は引き上げのみ可能です。`e2e/screenshots/` の基準画像は、CI で使う Linux x64 のブラウザーテスト用イメージで撮っています。レイアウトを変えたら、そのイメージでスクリーンショットのテストに `--update-snapshots` を付けて実行し、できた画像を確認してください。README 用の画像は別に `docs/images` にあります。
+
+The main check runs lint and formatting checks, strict TypeScript checks, the build, coverage and the package check. Coverage thresholds may only rise. The browser checks exercise interactions and screenshots and scan for accessibility issues.
+
 `pnpm check` で Biome による静的検査と整形の確認、TypeScript の厳密な型検査、
 ビルド、Vitest のカバレッジ、配布パッケージの検査を実行します。カバレッジの下限は
 引き上げのみ可能です。`pnpm test:demo` では、Playwright で画面操作とスクリーンショットを
@@ -693,6 +727,8 @@ The README pictures live separately in `docs/images`.
 See [CONTRIBUTING.md](./CONTRIBUTING.md). The one rule that matters most: a
 seed's numbers never change, so every change is checked against the golden
 values in the tests and the vectors in the specification.
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。何より大切なルールは、同じシードから出る数を変えないことです。変更のたびに、テストの固定した期待値と仕様のテストベクトルに照らして確認します。
 
 ```sh
 pnpm install
@@ -705,13 +741,22 @@ the generator or a parser run for very long, or text that gets out of the
 explorer into the page, is for the [security policy](./SECURITY.md), not a
 public issue.
 
+[行動規範](./CODE_OF_CONDUCT.md)に従ってください。生成器やパーサーが長時間動き続ける入力や、エクスプローラーからページに漏れるテキストについては、公開の課題ではなく[セキュリティポリシー](./SECURITY.md)に従って報告してください。
+
 ## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+[CHANGELOG.md](./CHANGELOG.md) を参照してください。
+
 The latest release, 1.4.0, adds French to the command line, the words and the picker element.
+
+最新リリースの 1.4.0 では、コマンドライン、表示文、ピッカー要素にフランス語が加わりました。
 
 ## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. mulberry32 is by Tommy Ettinger and in the
 public domain.
+
+
+ライセンスは [MIT](./LICENSE) です。著作権者と、パブリックドメインの mulberry32 の作者は上記のとおりです。

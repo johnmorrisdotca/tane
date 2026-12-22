@@ -8,6 +8,8 @@ description: Use Tane from HTML, pick winners, reserve seeds, generate normally 
 
 Save this as a file and open it: the order of the list is the day's, the same for everybody who opens the page today. Reload it and nothing changes; open it tomorrow and it does:
 
+以下をファイルに保存して開くと、今日このページを開いた全員に同じ順番のリストが表示されます。読み込み直しても変わりませんが、明日開くと順番が変わります。
+
 ```html
 <!doctype html>
 <meta charset="utf-8">
@@ -26,6 +28,8 @@ Save this as a file and open it: the order of the list is the day's, the same fo
 
 `pick` takes one item, `sample` takes several with none twice, in the order drawn:
 
+`pick` は項目を1つ選びます。`sample` は複数の項目を重複なしで選び、引いた順に返します。
+
 ```ts
 import { mulberry32, pick, sample } from "@johnmorrisdotca/tane";
 
@@ -37,6 +41,8 @@ console.log(pick(mulberry32(5), names));                         // → Di
 ## Seeds that never meet a day / 日替わり用と重ならないシード
 
 Keep a range of seeds aside as a block for the daily puzzles, and draw fresh seeds that never land in it; a seed in the block names its day:
+
+日替わりパズル用にシードの範囲をブロックとして取り置きし、それ以外から新しいシードを引きます。ブロック内のシードからは対応する日付がわかります。
 
 ```ts
 import { dayOfSeed, daySeed, freshSeed, inBlock } from "@johnmorrisdotca/tane";
@@ -51,6 +57,8 @@ console.log(inBlock(freshSeed({ reserved: [DAILY] }), DAILY));   // → false
 
 `normal` draws from a bell curve (Box–Muller, two draws a number), for a height, a score or a wobble:
 
+`normal` は、釣り鐘形の分布から乱数を引きます（Box–Muller 法で、値1つにつき2回抽選します）。高さや点数、値を少し揺らすときに使えます。
+
 ```ts
 import { mulberry32, normal } from "@johnmorrisdotca/tane";
 
@@ -62,6 +70,8 @@ console.log([1, 2, 3].map(() => Math.round(normal(random, 100, 15))));   // → 
 
 The whole command line is one pure function, `runCli`, which gives back what to print and the exit code, so a test or a server can use it without a child process:
 
+コマンドライン全体は、表示する内容と終了コードを返す純粋関数 `runCli` で動きます。テストやサーバーから子プロセスを立ち上げずに使えます。
+
 ```ts
 import { runCli } from "@johnmorrisdotca/tane";
 
@@ -71,6 +81,8 @@ console.log(runCli(["--seed", "42", "--shuffle", "a", "b", "c"]));   // → { co
 ## A look of your own / 見た目を変える
 
 The explorer's colours are CSS variables, and the table under [Theming](#theming) lists them with their light and dark values:
+
+エクスプローラーの色は CSS 変数で変えられます。[見た目の設定](https://github.com/johnmorrisdotca/tane/blob/main/docs/guides/project-details.md#theming--見た目の設定)の表に、ライトとダークそれぞれの値があります。
 
 ```css
 :root { --page: #fbf8f1; --accent: #b5452c; }

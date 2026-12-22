@@ -76,7 +76,11 @@ line here to save room.) The language follows `--lang`, then `LC_ALL`,
 `LC_MESSAGES` and `LANG`, then the system's. Output is plain when piped. It is
 run as a child process on Linux, macOS and Windows in CI.
 
+（JSON は空白2つで字下げし、値を1行ずつ出力します。ここでは場所を取らないようにリストを1行にしています。）言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システムの設定の順で決まります。パイプに渡すとプレーンテキストで出力します。CI では Linux、macOS、Windows で子プロセスとして実行しています。
+
 From code, the whole command line is one pure function:
+
+コードから使う場合、コマンドライン全体を1つの純粋関数として呼び出せます。
 
 ```ts
 import { runCli } from "@johnmorrisdotca/tane";

@@ -28,27 +28,33 @@ const side = fork(random);    // a stream of its own, for one draw from `random`
 number works, and 2³² + 1 is the same seed as 1. `seededRandom` is the same
 function under a plainer name.
 
+`mulberry32(seed)` はシードを符号なし32ビット整数として読み取るので、どの整数でも使えます。2³² + 1 は 1 と同じシードです。`seededRandom` は同じ関数につけた、よりわかりやすい名前です。
+
 ## Draws / 抽選
 
 Every draw takes the stream first, so it runs on `Math.random` too.
 
-| Function | Returns | Draws |
+どの抽選関数も最初に乱数列を受け取るので、`Math.random` も渡せます。
+
+| Function / 関数 | Returns / 戻り値 | Draws / 抽選回数 |
 | --- | --- | --- |
-| `below(random, n)` | a whole number from 0 up to, not including, `n` | 1 |
-| `int(random, min, max)` | a whole number from `min` to `max`, both included | 1 |
-| `float(random, min, max)` | a number from `min` up to, not including, `max` | 1 |
-| `chance(random, p)` | `true` with probability `p` | 1 |
-| `pick(random, items)` | one item | 1 |
-| `shuffle(random, array)` | the same array, shuffled in place (Fisher–Yates) | length − 1 |
-| `shuffled(random, items)` | a shuffled copy | length − 1 |
-| `sample(random, items, count)` | `count` different items, in the order drawn | `count` |
-| `distinctBelow(random, count, limit)` | `count` different whole numbers below `limit`, drawing again on a repeat | varies |
-| `weightedIndex(random, weights)` | an index chosen in proportion to its weight | 1, or 0 when the weights sum to nothing |
-| `weightedPick(random, items, weights)` | the item at that index | the same |
-| `normal(random, mean = 0, spread = 1)` | a normally distributed number (Box–Muller) | 2 |
+| `below(random, n)` | a whole number from 0 up to, not including, `n`<br>0以上 `n` 未満の整数 | 1 |
+| `int(random, min, max)` | a whole number from `min` to `max`, both included<br>`min` 以上 `max` 以下の整数 | 1 |
+| `float(random, min, max)` | a number from `min` up to, not including, `max`<br>`min` 以上 `max` 未満の数 | 1 |
+| `chance(random, p)` | `true` with probability `p`<br>確率 `p` で `true` | 1 |
+| `pick(random, items)` | one item<br>項目1つ | 1 |
+| `shuffle(random, array)` | the same array, shuffled in place (Fisher–Yates)<br>その場でシャッフルした元の配列（Fisher–Yates 法） | length − 1 |
+| `shuffled(random, items)` | a shuffled copy<br>シャッフルしたコピー | length − 1 |
+| `sample(random, items, count)` | `count` different items, in the order drawn<br>重複しない `count` 個の項目を引いた順に並べたもの | `count` |
+| `distinctBelow(random, count, limit)` | `count` different whole numbers below `limit`, drawing again on a repeat<br>`limit` 未満の重複しない整数を `count` 個。重複したら引き直します | varies<br>場合による |
+| `weightedIndex(random, weights)` | an index chosen in proportion to its weight<br>重みに比例した確率で選んだインデックス | 1, or 0 when the weights sum to nothing<br>1回。重みの合計が0なら0回 |
+| `weightedPick(random, items, weights)` | the item at that index<br>そのインデックスの項目 | the same<br>同じ |
+| `normal(random, mean = 0, spread = 1)` | a normally distributed number (Box–Muller)<br>正規分布に従う数（Box–Muller 法） | 2 |
 
 `below`, `int`, `pick` and `weightedPick` throw a `RangeError` for a range or
 a list with nothing in it, rather than returning `NaN` or `undefined`.
+
+`below`、`int`、`pick`、`weightedPick` では、範囲やリストが空の場合、`NaN` や `undefined` を返さずに `RangeError` を投げます。
 
 ```ts
 import { below, chance, float, mulberry32 } from "@johnmorrisdotca/tane";
@@ -72,6 +78,8 @@ Give each part of a game its own stream and the deck stays the deck however
 many dice are rolled. A label may be text or a whole number; the number 3 and
 the text "3" are different parts.
 
+ゲームの部分ごとに乱数列を分ければ、ダイスを何回振ってもカードの並びは変わりません。ラベルには文字列か整数を使えます。数値の 3 と文字列の "3" は別の部分になります。
+
 ## Seeds that travel / 持ち運べるシード
 
 ```ts
@@ -92,10 +100,12 @@ checkBlocks([DAILY]);               // the blocks sorted; throws if two overlap
 each reserved block, so every free seed is equally likely and no draw is
 wasted.
 
-| Option of `drawSeed` and `freshSeed` | Means | Unless said |
+`drawSeed` は1回の抽選を使って、取り置きしたブロックを飛ばし、残りのシードから選びます。残りのどのシードも同じ確率で選ばれ、抽選をやり直す必要はありません。
+
+| Option of `drawSeed` and `freshSeed` / オプション | Means / 意味 | Unless said / 既定値 |
 | --- | --- | --- |
-| `most` | the largest seed to draw | `SEED_MOST` |
-| `reserved` | blocks a drawn seed never lands in; they must not overlap | none |
+| `most` | the largest seed to draw<br>抽選で選べる最大のシード | `SEED_MOST` |
+| `reserved` | blocks a drawn seed never lands in; they must not overlap<br>抽選から除外するブロック。互いに重なってはいけません | none<br>なし |
 
 ## A seed a day / 今日のシード
 
@@ -123,10 +133,14 @@ turns at a place's own midnight. Days are counted on the calendar, never by
 adding 24 hours to a local time, so a day that gains or loses an hour to
 daylight saving is still one day.
 
+日付は `YYYY-MM-DD` で表します。タイムゾーンを指定しない場合は UTC なので、日替わりパズルは世界共通になります。その地域の午前0時に切り替えるには、IANA タイムゾーンを指定してください。現地時刻に24時間を足すのではなく、暦に沿って日数を数えるので、夏時間で1時間増減する日も1日として扱います。
+
 ## Export and import / 書き出しと読み込み
 
 A stream's position is its seed and how many numbers have been drawn from it.
 That is all there is to keep, and it is written three ways.
+
+乱数列の位置は、シードと、そこから数を引いた回数です。保存に必要なのはこの2つだけで、3つの形式で書き出せます。
 
 ```ts
 import { counted, fromJSON, fromText, randomAt, shuffled, toCSV, toJSON, toText } from "@johnmorrisdotca/tane";
@@ -162,17 +176,20 @@ draw,value,state
 2,0.44829055899754167,3663131668
 ```
 
-| Field of the JSON | Holds |
+| Field of the JSON / JSON のフィールド | Holds / 内容 |
 | --- | --- |
-| `format` | 1. It goes up only when a reader of the old shape would be wrong about the new one |
-| `generator` | what wrote it, for people |
+| `format` | 1. It goes up only when a reader of the old shape would be wrong about the new one<br>1。古い形式の読み込み処理で新しい形式を正しく読めなくなる場合に限り増えます |
+| `generator` | what wrote it, for people<br>何が書き出したかを人が確認するための情報 |
 | `algorithm` | `"mulberry32"` |
-| `seed` | the seed, as an unsigned 32-bit integer |
-| `draws` | how many numbers have been drawn |
-| `state` | the generator's state at that position, as a check |
+| `seed` | the seed, as an unsigned 32-bit integer<br>符号なし32ビット整数のシード |
+| `draws` | how many numbers have been drawn<br>数を引いた回数 |
+| `state` | the generator's state at that position, as a check<br>検証に使う、その位置での生成器の状態 |
 
 **Nothing read is trusted.** `fromJSON` and `fromText` give back a position or
 `null`: the seed and the draws must be whole numbers in range, the state must
 be the one they come to, and a later format is refused rather than guessed at.
 The CSV ends its lines CRLF, as RFC 4180 has it, and is for a spreadsheet; it
 is not read back.
+
+
+**読み込んだ値は検証します。** `fromJSON` と `fromText` は位置か `null` を返します。シードと抽選回数は範囲内の整数で、状態はその2つから求まる値と一致する必要があります。より新しい形式は、推測で読み込まずに拒否します。CSV は RFC 4180 に沿って改行に CRLF を使います。表計算用の書き出し形式で、読み込みには対応していません。
