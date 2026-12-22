@@ -144,6 +144,7 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
   const repositoryPath = /github\.com[/:]([^/]+\/[^/#]+?)(?:\.git)?$/.exec(String(repositoryUrl ?? ""))?.[1] ?? `johnmorrisdotca/${repo}`;
   const prefix = `https://raw.githubusercontent.com/${repositoryPath}/main/docs/images/`;
   const all = headings(readme);
+  const englishTitle = ({ title }) => title.split(" / ", 1)[0];
 
   if (readme.length > BUDGET_README) fault(`The README is ${readme.length.toLocaleString("en-US")} characters; npm shows only the first 65,536 and cuts the rest off, so the budget is ${BUDGET_README.toLocaleString("en-US")}. Move reference material to a file under docs/ and link it.`);
 
@@ -164,9 +165,9 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
   const twos = all.filter((heading) => heading.level === 2);
   let from = 0;
   for (const [name, pattern] of REQUIRED_SECTIONS) {
-    const at = twos.findIndex((heading, index) => index >= from && pattern.test(heading.title));
+    const at = twos.findIndex((heading, index) => index >= from && pattern.test(englishTitle(heading)));
     if (at < 0) {
-      fault(twos.some((heading) => pattern.test(heading.title)) ? `"## ${name}" is out of order: it comes after a section it must come before.` : `There is no "## ${name}" section.`);
+      fault(twos.some((heading) => pattern.test(englishTitle(heading))) ? `"## ${name}" is out of order: it comes after a section it must come before.` : `There is no "## ${name}" section.`);
       continue;
     }
     from = at + 1;
@@ -174,11 +175,11 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
     if (body.length < 40) fault(`"## ${twos[at].title}" is empty or nearly: say something, even "nothing here uses a network".`);
   }
   for (const [parent, pattern] of REQUIRED_SUBSECTIONS) {
-    const at = all.findIndex((heading) => heading.level === 2 && REQUIRED_SECTIONS.find(([name]) => name === parent)?.[1].test(heading.title));
+    const at = all.findIndex((heading) => heading.level === 2 && REQUIRED_SECTIONS.find(([name]) => name === parent)?.[1].test(englishTitle(heading)));
     if (at < 0) continue;
     const end = all.slice(at + 1).findIndex((heading) => heading.level <= 2);
     const inside = all.slice(at + 1, end < 0 ? undefined : at + 1 + end).filter((heading) => heading.level === 3);
-    if (!inside.some((heading) => pattern.test(heading.title))) fault(`"## ${all[at].title}" has no "### ${pattern.source.replace(/^\^|\$$/g, "").replace(/\\/g, "")}" under it.`);
+    if (!inside.some((heading) => pattern.test(englishTitle(heading)))) fault(`"## ${all[at].title}" has no "### ${pattern.source.replace(/^\^|\$$/g, "").replace(/\\/g, "")}" under it.`);
   }
   // Headings: unique, sentence-like, no skipped levels.
   const seen = new Map();
@@ -203,7 +204,7 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
     else if (!LANGUAGES.has(language)) fault(`Line ${block.line}: "${language}" is not a language the standard lists (${[...LANGUAGES].join(", ")}).`);
     for (const flag of flags) if (!FENCE_FLAGS.has(flag)) fault(`Line ${block.line}: "${flag}" is not a fence flag (no-run, no-check).`);
   }
-  const examplesAt = all.findIndex((heading) => heading.level === 2 && heading.title === "Examples");
+  const examplesAt = all.findIndex((heading) => heading.level === 2 && englishTitle(heading) === "Examples");
   if (examplesAt >= 0) {
     const text = sectionText(readme, all, examplesAt);
     const count = parts(text).filter((part) => part.type === "code").length;
@@ -311,7 +312,7 @@ export function lintReadme({ readme, pkg, pictures, minSubjects = MIN_SUBJECTS, 
 
   // The API section and the full reference.
   const api = apiUrl ?? `${(pkg.homepage ?? `https://johnmorrisdotca.github.io/${repo}/`).replace(/\/?$/, "/")}api.html`;
-  const apiAt = all.findIndex((heading) => heading.level === 2 && heading.title === "API");
+  const apiAt = all.findIndex((heading) => heading.level === 2 && englishTitle(heading) === "API");
   if (apiAt >= 0 && !sectionText(readme, all, apiAt).includes(api)) fault(`"## API" does not link the full reference (${api}).`);
 
   // Version pins in CDN addresses are the package's major.

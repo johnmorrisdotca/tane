@@ -15,7 +15,7 @@ The same seed and recipe must produce the same sequence on every supported host.
 
 ## Statistical work, not secrets
 
-The generator is deliberately small and predictable. It supports reproducible games, fixtures and daily puzzles; it is not a cryptographic source. The existing README’s [Not for secrets](../../README.md#not-for-secrets) section retains the full limitations.
+The generator is deliberately small and predictable. It supports reproducible games, fixtures and daily puzzles; it is not a cryptographic source. The existing README’s [Not for secrets](../../README.md#not-for-secrets--秘密に使わない) section retains the full limitations.
 
 ## Pure engine and presentation
 

@@ -7,6 +7,10 @@ produces is a breaking change, and has never been made.
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese, with the longer reference and examples moved into guides under `docs/guides/`, and the package keywords are trimmed.
+
 ### Fixed
 
 - An explicit seed of `1` now takes over from a host-supplied picker stream, and clearing the seed returns control to the host stream.
