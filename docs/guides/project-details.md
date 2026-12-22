@@ -26,25 +26,31 @@ wherever you serve it.
 
 - **Typed results.** TypeScript types for everything, with a doc comment on
   every export.
-  <br>**型が付いています。** すべてに TypeScript の型があり、各エクスポートにドキュメントコメントが付いています。
+
+  **型が付いています。** すべてに TypeScript の型があり、各エクスポートにドキュメントコメントが付いています。
 - **A drop-in for `Math.random`.** A stream is `() => number` in [0, 1), so
   anything written against `Math.random` takes a seeded stream unchanged, and
   every draw here takes `Math.random` too.
-  <br>**`Math.random` の代わりに使えます。** 乱数列は0以上1未満の数を返す `() => number` です。`Math.random` を受け取るコードにはシード付きの乱数列をそのまま渡せます。ここの抽選関数にも `Math.random` を渡せます。
+
+  **`Math.random` の代わりに使えます。** 乱数列は0以上1未満の数を返す `() => number` です。`Math.random` を受け取るコードにはシード付きの乱数列をそのまま渡せます。ここの抽選関数にも `Math.random` を渡せます。
 - **Draw counts you can rely on.** Every function says how many numbers it
   takes from the stream, because a caller's next number depends on it.
-  <br>**抽選回数が決まっています。** 次に出る数はそれまでに何回引いたかで決まるので、それぞれの関数が乱数列から何回引くかを明記しています。
+
+  **抽選回数が決まっています。** 次に出る数はそれまでに何回引いたかで決まるので、それぞれの関数が乱数列から何回引くかを明記しています。
 - **No dependencies**, ES modules, a `default` export condition for tools that
   resolve from CommonJS, and `sideEffects: false`, so a bundler drops what you
   do not import.
-  <br>**依存パッケージはありません。** ES モジュールで、CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
+
+  **依存パッケージはありません。** ES モジュールで、CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
 - **Sizes.** A stream, a shuffle, a whole number and today's seed are about
   1.3 kB minified (0.7 kB gzipped) once a bundler has shaken the rest out.
   Everything, with the command line's words in two languages, is about 28 kB
   (10 kB gzipped).
-  <br>**サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの2言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
+
+  **サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの2言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
 - **Where it runs.** Every current browser, Node 22 or later, Deno and Bun.
-  <br>**動作環境。** 現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。
+
+  **動作環境。** 現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。
 
 The cookbook, with the output of each example, is under [Examples](../../README.md#examples--使用例).
 
@@ -67,19 +73,19 @@ contrast in the light theme. These custom properties control light and dark styl
 
 | Property / プロパティ | What it colours or sizes / 色や大きさを変える箇所 | Light / ライト | Dark / ダーク |
 | --- | --- | --- | --- |
-| `--page` | the page behind everything<br>ページ全体の背景 | `#f4efe4` | `#141614` |
-| `--ink` | text, and a pressed button<br>文字と押されたボタン | `#1f2320` | `#ece8dc` |
-| `--muted` | notes and labels<br>補足とラベル | `#686c65` | `#a09d93` |
-| `--rule` | borders and rules<br>枠線と区切り線 | `#ddd6c6` | `#3a3d38` |
-| `--surface` | panels, fields and buttons<br>パネル、入力欄、ボタン | `#fbf8f1` | `#1d201e` |
-| `--felt`, `--felt-deep` | the green the seed sits on<br>シードを表示する緑の背景 | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
-| `--felt-ink` | text on the felt<br>フェルト地の上の文字 | `#f3efe4` | the same<br>同じ |
-| `--accent`, `--accent-ink` | the selected tab, the focus ring<br>選択中のタブ、フォーカスの枠 | `#b5452c`, `#fff` | the same<br>同じ |
-| `--good`, `--bad` | today's seed; a refusal<br>今日のシードと、入力を受け付けられない場合の表示 | `#2f7a4f`, `#b5452c` | the same<br>同じ |
-| `--gold`, `--gold-ink` | a badge<br>バッジ | `#e0b43b`, `#1f2320` | the same<br>同じ |
-| `--radius` | the corners of panels<br>パネルの角 | `16px` | |
-| `--font`, `--mono` | the type: the system's own, and its monospace<br>書体。システムの標準書体と等幅書体 | | |
-| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing<br>言語を切り替えても配置がずれないように、ヘッダーの文章のために確保するスペース | `11rem`, `7.25rem` | |
+| `--page` | the page behind everything / ページ全体の背景 | `#f4efe4` | `#141614` |
+| `--ink` | text, and a pressed button / 文字と押されたボタン | `#1f2320` | `#ece8dc` |
+| `--muted` | notes and labels / 補足とラベル | `#686c65` | `#a09d93` |
+| `--rule` | borders and rules / 枠線と区切り線 | `#ddd6c6` | `#3a3d38` |
+| `--surface` | panels, fields and buttons / パネル、入力欄、ボタン | `#fbf8f1` | `#1d201e` |
+| `--felt`, `--felt-deep` | the green the seed sits on / シードを表示する緑の背景 | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
+| `--felt-ink` | text on the felt / フェルト地の上の文字 | `#f3efe4` | the same / 同じ |
+| `--accent`, `--accent-ink` | the selected tab, the focus ring / 選択中のタブ、フォーカスの枠 | `#b5452c`, `#fff` | the same / 同じ |
+| `--good`, `--bad` | today's seed; a refusal / 今日のシードと、入力を受け付けられない場合の表示 | `#2f7a4f`, `#b5452c` | the same / 同じ |
+| `--gold`, `--gold-ink` | a badge / バッジ | `#e0b43b`, `#1f2320` | the same / 同じ |
+| `--radius` | the corners of panels / パネルの角 | `16px` | |
+| `--font`, `--mono` | the type: the system's own, and its monospace / 書体。システムの標準書体と等幅書体 | | |
+| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing / 言語を切り替えても配置がずれないように、ヘッダーの文章のために確保するスペース | `11rem`, `7.25rem` | |
 
 The page follows the device's light or dark setting; `data-theme="light"` or
 `"dark"` on `<html>` forces one. To give a copy of the explorer another look,
@@ -96,13 +102,17 @@ set the properties after the two stylesheets:
 - Generators with more state (sfc32, xoshiro128**) behind the same `Random`
   type, for simulations that draw billions of numbers. They would be new
   functions; `mulberry32` stays as it is.
-  <br>数十億個の数を引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
+
+  数十億個の数を引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
 - Weighted sampling from a table built once (the alias method), for heavy use.
-  <br>頻繁に使う場合に備え、1回だけ作ったテーブルから重み付きでサンプリングします（エイリアス法）。
+
+  頻繁に使う場合に備え、1回だけ作ったテーブルから重み付きでサンプリングします（エイリアス法）。
 - Weekly and monthly seeds beside the daily one.
-  <br>日替わりに加え、週替わりと月替わりのシードも扱います。
+
+  日替わりに加え、週替わりと月替わりのシードも扱います。
 - The vectors run against the family's other copies in their own CI.
-  <br>関連パッケージの別実装でも、それぞれの CI でテストベクトルを検証します。
+
+  関連パッケージの別実装でも、それぞれの CI でテストベクトルを検証します。
 
 Left out on purpose: cryptographic randomness, which the platform already
 has; named distributions beyond the normal (exponential, Poisson and the
