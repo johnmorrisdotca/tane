@@ -23,4 +23,4 @@ useSeeded follows its seed, not arbitrary captured values. Give the component a 
 
 ## Is this suitable for secrets?
 
-Use the [existing limitations](../../README.md#not-for-secrets). Predictability is the feature needed for reproducible fixtures and puzzles; the generator does not provide cryptographic unpredictability.
+Use the [existing limitations](../../README.md#not-for-secrets--秘密に使わない). Predictability is the feature needed for reproducible fixtures and puzzles; the generator does not provide cryptographic unpredictability.

@@ -46,7 +46,7 @@ wherever you serve it.
 - **Where it runs.** Every current browser, Node 22 or later, Deno and Bun.
   <br>**動作環境。** 現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。
 
-The cookbook, with the output of each example, is under [Examples](#examples).
+The cookbook, with the output of each example, is under [Examples](../../README.md#examples--使用例).
 
 各例の出力がわかるレシピ集は、[使用例](../../README.md#examples--使用例)にあります。
 
@@ -58,9 +58,9 @@ page looks.
 
 Tane 自体は何も描画しません。コンポーネントやスタイルシートがないため、Tane 独自の外観設定はありません。その乱数で作るものの見た目は、ページ側で決まります。
 
-The demo page uses the shared source stylesheet, [`demo/family.css`](./demo/family.css),
-and [`demo/tane.css`](./demo/tane.css). The site build adds
-[`demo/contrast.css`](./demo/contrast.css) to the shared stylesheet for better
+The demo page uses the shared source stylesheet, [`demo/family.css`](../../demo/family.css),
+and [`demo/tane.css`](../../demo/tane.css). The site build adds
+[`demo/contrast.css`](../../demo/contrast.css) to the shared stylesheet for better
 contrast in the light theme. These custom properties control light and dark styles.
 
 デモページは共通のスタイルシート [`demo/family.css`](../../demo/family.css) と、[`demo/tane.css`](../../demo/tane.css) を使います。サイトのビルドでは、ライトテーマのコントラストを高めるために [`demo/contrast.css`](../../demo/contrast.css) を共通のスタイルシートに加えます。次のカスタムプロパティで、ライトとダークの見た目を調整できます。

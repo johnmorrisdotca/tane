@@ -105,7 +105,7 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
   an experiment anybody can repeat.
   <br>**教育とシミュレーション。** 授業で全員が同じサンプルを引けるほか、誰でも同じ実験を繰り返せます。
 
-**Not for secrets.** See [Not for secrets](#not-for-secrets).
+**Not for secrets.** See [Not for secrets](#not-for-secrets--秘密に使わない).
 
 **秘密には使えません。** [秘密に使わない](#not-for-secrets--秘密に使わない)を参照してください。
 
@@ -144,7 +144,7 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
   calendar arithmetic that daylight saving cannot fool.
   <br>**今日のシード。** `dailySeed(date)` は日付を数にします。2026-09-30 なら 20260930 です。既定では UTC を使い、指定すれば任意の IANA タイムゾーンの午前0時で切り替わります。暦に沿って計算するので、夏時間の影響を受けません。
 - **A command line.** `tane --seed 42 --shuffle a b c`, `tane --today`, with
-  JSON and CSV. See [The command line](#the-command-line).
+  JSON and CSV. See [The command line](docs/guides/command-line.md#the-command-line--コマンドライン).
   <br>**コマンドライン。** `tane --seed 42 --shuffle a b c` や `tane --today` を使え、JSON と CSV に対応しています。[コマンドライン](docs/guides/command-line.md#the-command-line--コマンドライン)を参照してください。
 - **English, Japanese and French**, for the command line, the explorer's
   words and the `<tane-picker>` element.
@@ -403,21 +403,6 @@ console.log(deck);                                              // → [ 'Q', 'K
 console.log([1, 2, 3].map(() => int(dice, 1, 6)));              // → [ 6, 6, 5 ]
 ```
 
-### A loot table / アイテムの出現率
-
-`weightedPick` chooses in proportion to a weight. Over a thousand draws from one seed the shares come close to 70, 25 and 5 percent, and come to exactly the same counts on every machine:
-
-`weightedPick` は重みに比例した確率で選びます。同じシードから1,000回引くと、割合は70％、25％、5％に近づき、それぞれの回数はどの環境でも一致します。
-
-```ts
-import { mulberry32, weightedPick } from "@johnmorrisdotca/tane";
-
-const random = mulberry32(11);
-const found = { common: 0, rare: 0, epic: 0 };
-for (let draw = 0; draw < 1000; draw += 1) found[weightedPick(random, ["common", "rare", "epic"] as const, [70, 25, 5])] += 1;
-console.log(found);                                              // → { common: 725, rare: 227, epic: 48 }
-```
-
 ### The puzzle of the day, worldwide / 世界共通の日替わりパズル
 
 `dailySeed(date)` is the date as a number, in UTC unless a zone is named. Everybody who plays today plays the same puzzle, and a seed that is a date names its day:
@@ -465,7 +450,7 @@ b
 npx @johnmorrisdotca/tane --today --zone Asia/Tokyo --shuffle a b c
 ```
 
-The second prints today's order by Tokyo's midnight, so its output is not fixed here. `--json` and `--csv` print the numbers in a format a script can read; the whole command line is under [The command line](#the-command-line).
+The second prints today's order by Tokyo's midnight, so its output is not fixed here. `--json` and `--csv` print the numbers in a format a script can read; the whole command line is under [The command line](docs/guides/command-line.md#the-command-line--コマンドライン).
 
 2つ目の例は東京の午前0時を基準にした今日の順番を表示するので、ここでは出力が決まりません。`--json` と `--csv` は、スクリプトで読み取れる形式で数を出力します。詳しくは[コマンドライン](docs/guides/command-line.md#the-command-line--コマンドライン)を参照してください。
 
@@ -474,11 +459,11 @@ The second prints today's order by Tokyo's midnight, so its output is not fixed 
 | Guide / ガイド | What it covers / 内容 |
 | --- | --- |
 | [Getting started / はじめに](docs/guides/getting-started.md) | Install Tane and replay a sequence from a seed.<br>Tane をインストールし、シードから同じ乱数列を再現します。 |
-| [More examples / その他の使用例](docs/guides/more-examples.md) | See a standalone page, raffles, reserved seeds, normal draws, command-line calls from code and custom colours.<br>単独で動くページ、当選者選び、シードの取り置き、正規分布の乱数、コードからのコマンド実行、配色の変更を紹介します。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | See a standalone page, raffles, loot tables, reserved seeds, normal draws, command-line calls from code and custom colours.<br>単独で動くページ、当選者選び、アイテムの出現率、シードの取り置き、正規分布の乱数、コードからのコマンド実行、配色の変更を紹介します。 |
 | [Streams and draws / 乱数列と抽選](docs/guides/stream-reference.md) | Look up stream operations, draw counts, seed blocks, calendar arithmetic and saved formats.<br>乱数列の操作、抽選回数、シードブロック、暦に沿った計算、保存形式を確認できます。 |
 | [Command-line reference / コマンドラインのリファレンス](docs/guides/command-line.md) | Find options and examples for the command line.<br>コマンドラインのオプションと使用例を確認できます。 |
 | [API summary / API の概要](docs/guides/api-summary.md) | See the exports by module.<br>モジュールごとのエクスポートを確認できます。 |
-| [Project details / プロジェクトで使うときの詳細](docs/guides/project-details.md) | Read about plain HTML, developer features, theming and the source tree.<br>HTML だけで使う例、開発に役立つ点、見た目の設定、ソースの構成を確認できます。 |
+| [Project details / プロジェクトで使うときの詳細](docs/guides/project-details.md) | Read about plain HTML, developer features, theming, the roadmap and the source tree.<br>HTML だけで使う例、開発に役立つ点、見た目の設定、今後の予定、ソースの構成を確認できます。 |
 
 Find the other guides, including Japanese editions, on the [documentation site](https://johnmorrisdotca.github.io/tane/docs/).
 
@@ -588,6 +573,8 @@ See the [roadmap in the project guide](docs/guides/project-details.md#roadmap--�
 See [Architecture in the project guide](docs/guides/project-details.md#architecture--コードの構成) for the source tree and the roles of the package, command line and demo.
 
 ソースの構成と、パッケージ、コマンドライン、デモそれぞれの役割は、[プロジェクトガイドのコードの構成](docs/guides/project-details.md#architecture--コードの構成)を参照してください。
+
+<a name="the-name"></a>
 
 ## The name / 名前について
 

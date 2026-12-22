@@ -1,7 +1,7 @@
 ---
 title: More examples / その他の使用例
 section: how-to
-description: Use Tane from HTML, pick winners, reserve seeds, generate normally distributed numbers, call the command line from code and change the demo's colours. / HTML から使う方法、当選者の選び方、シードの取り置き、正規分布の乱数、コードからのコマンド実行、デモの配色変更を紹介します。
+description: Use Tane from HTML, pick winners, build loot tables, reserve seeds, generate normally distributed numbers, call the command line from code and change the demo's colours. / HTML から使う方法、当選者の選び方、アイテムの出現率、シードの取り置き、正規分布の乱数、コードからのコマンド実行、デモの配色変更を紹介します。
 ---
 
 ## A page with nothing else / これだけで動くページ
@@ -36,6 +36,21 @@ import { mulberry32, pick, sample } from "@johnmorrisdotca/tane";
 const names = ["Ann", "Bo", "Cy", "Di", "Ed"];
 console.log(sample(mulberry32(5), names, 3));                    // → [ 'Di', 'Ed', 'Cy' ]
 console.log(pick(mulberry32(5), names));                         // → Di
+```
+
+## A loot table / アイテムの出現率
+
+`weightedPick` chooses in proportion to a weight. Over a thousand draws from one seed the shares come close to 70, 25 and 5 percent, and come to exactly the same counts on every machine:
+
+`weightedPick` は重みに比例した確率で選びます。同じシードから1,000回引くと、割合は70％、25％、5％に近づき、それぞれの回数はどの環境でも一致します。
+
+```ts
+import { mulberry32, weightedPick } from "@johnmorrisdotca/tane";
+
+const random = mulberry32(11);
+const found = { common: 0, rare: 0, epic: 0 };
+for (let draw = 0; draw < 1000; draw += 1) found[weightedPick(random, ["common", "rare", "epic"] as const, [70, 25, 5])] += 1;
+console.log(found);                                              // → { common: 725, rare: 227, epic: 48 }
 ```
 
 ## Seeds that never meet a day / 日替わり用と重ならないシード
@@ -80,7 +95,7 @@ console.log(runCli(["--seed", "42", "--shuffle", "a", "b", "c"]));   // → { co
 
 ## A look of your own / 見た目を変える
 
-The explorer's colours are CSS variables, and the table under [Theming](#theming) lists them with their light and dark values:
+The explorer's colours are CSS variables, and the table under [Theming](https://github.com/johnmorrisdotca/tane/blob/main/docs/guides/project-details.md#theming--見た目の設定) lists them with their light and dark values:
 
 エクスプローラーの色は CSS 変数で変えられます。[見た目の設定](https://github.com/johnmorrisdotca/tane/blob/main/docs/guides/project-details.md#theming--見た目の設定)の表に、ライトとダークそれぞれの値があります。
 
