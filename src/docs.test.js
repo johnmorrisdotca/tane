@@ -53,7 +53,11 @@ const cliGuide = readFileSync("docs/guides/command-line.md", "utf8");
 const api = readFileSync("docs/guides/api-summary.md", "utf8");
 const projectGuide = readFileSync("docs/guides/project-details.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.split(/<br>| \/ /, 1)[0].replace(/\\\|/g, "|").trim();
+const cell = (text) =>
+  text
+    .split(/<br>| \/ /, 1)[0]
+    .replace(/\\\|/g, "|")
+    .trim();
 
 /** The rows of the table under a heading: each row's cells. */
 function table(heading, doc = readme) {
@@ -74,7 +78,8 @@ function table(heading, doc = readme) {
 }
 
 /** A line of a README example: the code, and what its comment says it comes to. */
-const exampleLinesIn = (doc) => (code, comment) => expect(doc, code).toContain(`${code}${comment === undefined ? "" : comment}`);
+const exampleLinesIn = (doc) => (code, comment) =>
+  expect(doc, code).toContain(`${code}${comment === undefined ? "" : comment}`);
 
 const says = exampleLinesIn(readme);
 
@@ -511,10 +516,7 @@ describe("the family's look", () => {
     let seen = 0;
     for (const line of lines) {
       if (!line.startsWith("|")) break;
-      const [names, , lightCell, darkCell] = line
-        .split("|")
-        .slice(1, -1)
-        .map(cell);
+      const [names, , lightCell, darkCell] = line.split("|").slice(1, -1).map(cell);
       const properties = [...names.matchAll(/`(--[\w-]+)`/g)].map((m) => m[1]);
       const lights = [...lightCell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
       const darks = [...darkCell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
