@@ -88,7 +88,7 @@ the two hooks.
 | `STRINGS` | every string in English, Japanese and French: `STRINGS.fr.pageSeed`<br>英語、日本語、フランス語のすべての表示文。例は `STRINGS.fr.pageSeed` |
 | `type TaneStrings`, `type Language` | the table's shape; `"en"`, `"ja"` or `"fr"`<br>表示文の表の形と、`"en"`、`"ja"`、`"fr"` のいずれかを表す型 |
 | `fillIn(template, values)` | fills a string's `{braces}`<br>文字列内の `{braces}` に値を入れる |
-| `languageOf(tag)` | `"ja"` for a tag that starts `ja`, `"en"` otherwise<br>`ja` で始まるタグなら `"ja"`、それ以外なら `"en"` |
+| `languageOf(tag)` | `"ja"` for a tag that starts `ja`, `"fr"` for one that starts `fr`, `"en"` otherwise<br>`ja` で始まるタグなら `"ja"`、`fr` で始まるタグなら `"fr"`、それ以外なら `"en"` |
 | `runCli(args, surroundings?)` | the command line as a pure function<br>コマンドラインを純粋関数として実行する |
 | `cliLanguage(flag, env, locale?)` | the language the command line would speak<br>コマンドラインが使う言語 |
 | `type CliSurroundings`, `type CliResult` | what it is run in, and what it comes to<br>コマンドラインを実行する環境と、その実行結果 |

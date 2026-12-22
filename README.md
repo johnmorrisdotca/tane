@@ -52,10 +52,10 @@ JavaScript と TypeScript 向けの、シード付き疑似乱数生成器（PRN
   port. And it is more than a generator: daily seeds by time zone, seeds kept
   aside in blocks, sub-streams by name, and a stream's position saved as one
   line of text.
-  <br>乱数の結果は[仕様](./docs/spec.md)で決まっています。各関数の計算方法とテストベクトルが記載されているため、どのバージョンや移植先でも、同じシードから同じ結果を再現できます。生成器に加え、タイムゾーンごとの日替わりシード、取り置きできるシードブロック、名前付きの独立した乱数列、テキスト1行での位置の保存が使えます。
+  <br>**ほかと違うところ。** 乱数の結果は[仕様](./docs/spec.md)で決まっています。各関数の計算方法とテストベクトルが記載されているため、どのバージョンや移植先でも、同じシードから同じ結果を再現できます。生成器に加え、タイムゾーンごとの日替わりシード、取り置きできるシードブロック、名前付きの独立した乱数列、テキスト1行での位置の保存が使えます。
 - **What it costs a project.** Nothing: no dependencies, and one import. A
   seeded shuffle is about 1 kB.
-  <br>依存パッケージはなく、インポート1つで使えます。シード付きのシャッフルは約1 kB です。
+  <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。シード付きのシャッフルは約1 kB です。
 
 ## In 30 seconds / 30秒で始める
 
@@ -114,7 +114,7 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
 - **Bit-for-bit reproducible.** mulberry32 over 32-bit whole-number
   arithmetic, so the same seed gives the same numbers in every engine. Golden
   values are pinned in the tests and never move between versions.
-  <br>**ビット単位で同じ結果。** mulberry32 は32ビットの整数演算を使うので、同じシードならエンジンが違っても同じ数になります。テストの期待値は固定されており、バージョンが変わっても変わりません。
+  <br>**ビット単位で同じ結果。** mulberry32 は32ビットの整数演算を使うので、同じシードなら JavaScript エンジンが違っても同じ数になります。テストの期待値は固定されており、バージョンが変わっても変わりません。
 - **Specified.** [docs/spec.md](./docs/spec.md) defines every function in
   words and gives test vectors, also as
   [JSON](./docs/spec-vectors.json), and the tests run a second implementation
@@ -200,7 +200,7 @@ Each picture is a part of [the seed explorer](https://johnmorrisdotca.github.io/
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tane/main/docs/images/parts-desk-light.webp" alt="A row of dice chips showing rolls drawn from sub-streams named deck, dice and others of one seed, each unrelated to the others." width="400">
 </picture>
 <br><em><strong>Parts</strong>: sub-streams of one seed that never disturb each other.</em>
-<br><em lang="ja"><strong>部分</strong>。1つのシードから作る、互いに影響しない乱数列です。</em>
+<br><em lang="ja"><strong>部分ごとの乱数列</strong>。1つのシードから作りますが、互いに影響しません。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -348,11 +348,13 @@ export class TodaysOrder {
 }
 ```
 
-Each of the five is built from the packed tarball, opened in Chromium and
-WebKit and checked against the order the seed must give, by
-`scripts/check-frameworks.mjs`, before a release names it.
+The React, Vue, Svelte and Angular examples here, and the plain HTML page in
+[the project guide](docs/guides/project-details.md#plain-html--html-だけで使う),
+are built from the packed tarball, opened in Chromium and WebKit and checked
+against the order the seed must give, by `scripts/check-frameworks.mjs`, before
+a release names them.
 
-リリースに載せる前に、`scripts/check-frameworks.mjs` が5つの例をそれぞれ配布用の tarball からビルドし、Chromium と WebKit で開いて、シードで決まる順番どおりかを確かめます。
+ここに載せた React、Vue、Svelte、Angular の例と、[プロジェクトガイド](docs/guides/project-details.md#plain-html--html-だけで使う)の HTML だけのページは、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。配布用の tarball からビルドし、Chromium と WebKit で開いて、シードで決まる順番どおりかを調べます。
 
 ### Embed builder / 埋め込みビルダー
 
@@ -367,13 +369,13 @@ WebKit and checked against the order the seed must give, by
 
 Attributes reflect to properties. `items` accepts one item per line or a JSON string array; `mode` is pick/shuffle/groups, `count` sets the sample size and `group-count` sets balanced groups. A UTC `daily` date takes priority over the seed. The first draw appears on mounting; the button advances the native stream. `result` contains only item indices, while `selection` gives item text locally. Native events and frame messages carry indices, with no item names. `pick()` advances and `reset()` restarts the seed. See [the embed guide](docs/embeds.md) for host options and display settings.
 
-属性の値はプロパティに反映されます。`items` には1行に1項目を並べたテキストか、JSON の文字列配列を指定できます。`mode` は `pick`、`shuffle`、`groups` のいずれかで、`count` は選ぶ件数、`group-count` は人数をそろえたグループの数です。`daily` に UTC の日付を指定するとシードより優先されます。最初の抽選結果は要素が組み込まれたときに表示され、ボタンを押すと要素の乱数列が進みます。`result` には項目のインデックスだけが入り、`selection` ではその場で項目の文字列を取得できます。要素のイベントとフレームのメッセージにはインデックスだけが入り、項目名は含まれません。`pick()` は乱数列を進め、`reset()` はシードの最初に戻します。埋め込み先で使えるオプションや表示の設定は[埋め込みガイド](docs/embeds.md)を参照してください。
+属性の値はプロパティに反映されます。`items` には1行に1項目を並べたテキストか、JSON の文字列配列を指定できます。`mode` は `pick`、`shuffle`、`groups` のいずれかで、`count` は選ぶ件数、`group-count` は人数をそろえたグループの数です。`daily` に UTC の日付を指定するとシードより優先されます。最初の抽選結果は要素がページに追加されたときに表示され、ボタンを押すと要素の乱数列が進みます。`result` には項目のインデックスだけが入り、`selection` を使うと、手元で項目の文字列を取得できます。要素のイベントとフレームのメッセージにはインデックスだけが入り、項目名は含まれません。`pick()` は乱数列を進め、`reset()` はシードの最初に戻します。埋め込み先で使えるオプションや表示の設定は[埋め込みガイド](docs/embeds.md)を参照してください。
 
 ## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. Tane is plain functions over plain numbers: nothing here needs a browser or a network.
 
-実行できる TypeScript と JavaScript のコードはすべて、`pnpm test:readme` でビルド済みのパッケージに対して型を確認し、実行しています。`// →` のあとは実際の出力です。Tane は数値を扱う関数の集まりで、ここではブラウザーもネットワークも必要ありません。
+実行できる TypeScript と JavaScript のコードはすべて、`pnpm test:readme` でビルド済みのパッケージに対して型を検査し、実行しています。`// →` のあとは実際の出力です。Tane は数値を扱う関数の集まりで、ここではブラウザーもネットワークも必要ありません。
 
 ### The same seed, the same numbers / 同じシードなら同じ数
 
@@ -490,7 +492,7 @@ order of a 52-card deck: a seeded shuffle reaches at most 2³² of them.
 
 The [documentation](https://johnmorrisdotca.github.io/tane/docs/) includes bilingual guides, local search and public signatures, parameters, return values and checked examples, built from the source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tane/api.html) keeps the existing export anchors.
 
-[ドキュメント](https://johnmorrisdotca.github.io/tane/docs/)には、英語と日本語のガイド、サイト内検索、公開 API のシグネチャ、引数、戻り値、検証済みの使用例があります。`pnpm docs:site` でソースから生成します。[API 一覧](https://johnmorrisdotca.github.io/tane/api.html)では、エクスポートへの既存のアンカーが使えます。
+[ドキュメント](https://johnmorrisdotca.github.io/tane/docs/)には、英語と日本語のガイド、サイト内検索、公開 API のシグネチャ、引数、戻り値、検証済みの使用例があります。`pnpm docs:site` でソースから生成します。[API 一覧](https://johnmorrisdotca.github.io/tane/api.html)では、エクスポートごとの以前からのアンカー（ページ内のリンク先）もそのまま使えます。
 
 See the [API summary](docs/guides/api-summary.md) for the exports by module.
 
@@ -507,7 +509,7 @@ See [Theming in the project guide](docs/guides/project-details.md#theming--見�
 All of these are exported constants or stated in the doc comments, and each
 is refused by name.
 
-これらの制限はすべて、エクスポートされた定数か、ドキュメントコメントに明記されています。制限に外れる場合は、どの制限に当たったかを示します。
+これらの制限はすべて、エクスポートされた定数か、ドキュメントコメントに明記されています。制限を超えると、どの制限かを示して拒否します。
 
 | Limit / 制限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
@@ -524,9 +526,9 @@ is refused by name.
 
 Tane draws nothing and plays no sound, so the package has nothing to see, hear
 or focus: what you build with its numbers is as accessible as you make it.
-Its command line prints plain text, in English or Japanese.
+Its command line prints plain text, in English, Japanese or French.
 
-Tane 自体は何も表示せず、音も鳴らさないので、見たり聞いたりフォーカスを当てたりする対象はありません。アクセシビリティは、Tane の数値を使って作る側で決まります。コマンドラインは英語または日本語でプレーンテキストを出力します。
+Tane 自体は何も表示せず、音も鳴らさないので、見たり聞いたりフォーカスを当てたりする対象はありません。アクセシビリティは、Tane の数値を使って作る側で決まります。コマンドラインは英語、日本語、フランス語のいずれかでプレーンテキストを出力します。
 
 The demo page, the explorer, is the worked example. Each of its sections is a
 labelled region, the seed and the numbers it comes to are in a polite live
@@ -583,14 +585,14 @@ See [Architecture in the project guide](docs/guides/project-details.md#architect
 *Tane* (種, たね) is the Japanese word for a seed, the kind you plant. Say it
 in two even beats: ta-ne, "tah-neh".
 
-*Tane*（種、たね）は、植物を植えるときの「種」を表す日本語です。「た・ね」と、同じ長さの2拍で発音します。
+*Tane*（種、たね）は、植物の「種」を表す日本語です。「た・ね」と、同じ長さの2拍で発音します。
 
 The same word is used for the secret behind a conjuring trick: *tane-akashi*
 (種明かし) is showing how the trick was done. That suits a package whose
 randomness has nothing up its sleeve: give it the seed and anybody can see
 exactly how the cards came to fall as they did.
 
-手品の仕掛けにも同じ「種」という言葉を使います。*tane-akashi*（種明かし）は、どうやったかを見せることです。シードがあれば、どうしてカードがその順番になったかを誰でも確かめられる、このパッケージの乱数に合った名前です。
+手品の仕掛けにも同じ「種」という言葉を使います。種明かし（*tane-akashi*）は、どうやったかを見せることです。シードがあれば、どうしてカードがその順番になったかを誰でも確かめられる、このパッケージの乱数に合った名前です。
 
 ## Where it comes from, and where it is used / 開発のきっかけと利用先
 
@@ -692,7 +694,7 @@ TANE_TEST_PORT=8876 pnpm test:demo  # Playwright interactions, screenshots and a
 pnpm test:cli            # the command line, as a child process
 pnpm test:package        # pack it, install the tarball, and use it as published
 TANE_TEST_PORT=8876 pnpm test:frameworks  # framework examples built from the packed tarball
-pnpm test:readme         # type-check and run the examples in this README
+pnpm test:readme         # type-check and run the examples in the README and guides
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
 
@@ -703,13 +705,6 @@ in that image with `--update-snapshots` and review the resulting images.
 The README pictures live separately in `docs/images`.
 
 `pnpm` 10.34.10 を使います。`vitest.config.ts` のしきい値は引き上げのみ可能です。`e2e/screenshots/` の基準画像は、CI で使う Linux x64 のブラウザーテスト用イメージで撮っています。レイアウトを変えたら、そのイメージでスクリーンショットのテストに `--update-snapshots` を付けて実行し、できた画像を確認してください。README 用の画像は別に `docs/images` にあります。
-
-The main check runs lint and formatting checks, strict TypeScript checks, the build, coverage and the package check. Coverage thresholds may only rise. The browser checks exercise interactions and screenshots and scan for accessibility issues.
-
-`pnpm check` で Biome による静的検査と整形の確認、TypeScript の厳密な型検査、
-ビルド、Vitest のカバレッジ、配布パッケージの検査を実行します。カバレッジの下限は
-引き上げのみ可能です。`pnpm test:demo` では、Playwright で画面操作とスクリーンショットを
-検証し、axe でアクセシビリティを検査します。
 
 ## Contributing / 開発への参加
 
@@ -730,7 +725,7 @@ the generator or a parser run for very long, or text that gets out of the
 explorer into the page, is for the [security policy](./SECURITY.md), not a
 public issue.
 
-[行動規範](./CODE_OF_CONDUCT.md)に従ってください。生成器やパーサーが長時間動き続ける入力や、エクスプローラーからページに漏れるテキストについては、公開の課題ではなく[セキュリティポリシー](./SECURITY.md)に従って報告してください。
+[行動規範](./CODE_OF_CONDUCT.md)に従ってください。生成器やパーサーが長時間動き続ける入力や、エクスプローラーの表示欄を抜け出してページに入り込むテキストについては、公開の課題ではなく[セキュリティポリシー](./SECURITY.md)に従って報告してください。
 
 ## Changes / 変更履歴
 
@@ -747,5 +742,4 @@ The latest release, 1.4.0, adds French to the command line, the words and the pi
 [MIT](./LICENSE) © John Morris. mulberry32 is by Tommy Ettinger and in the
 public domain.
 
-
-ライセンスは [MIT](./LICENSE) です。著作権者と、パブリックドメインの mulberry32 の作者は上記のとおりです。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。mulberry32 は Tommy Ettinger が作ったもので、パブリックドメインです。

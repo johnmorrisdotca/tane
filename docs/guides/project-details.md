@@ -4,7 +4,7 @@ section: explanation
 description: Use the package from plain HTML and look up its developer features, demo styles and source layout. / HTML だけで使う方法と、開発に役立つ点、デモの見た目、ソースの構成を確認できます。
 ---
 
-## 2. Plain HTML / HTML だけで使う
+## Plain HTML / HTML だけで使う
 
 ```html
 <ol id="order"></ol>
@@ -26,18 +26,18 @@ wherever you serve it.
 
 - **Typed results.** TypeScript types for everything, with a doc comment on
   every export.
-  <br>**型付きの結果。** すべてに TypeScript の型があり、各エクスポートにドキュメントコメントが付いています。
+  <br>**型が付いています。** すべてに TypeScript の型があり、各エクスポートにドキュメントコメントが付いています。
 - **A drop-in for `Math.random`.** A stream is `() => number` in [0, 1), so
   anything written against `Math.random` takes a seeded stream unchanged, and
   every draw here takes `Math.random` too.
   <br>**`Math.random` の代わりに使えます。** 乱数列は0以上1未満の数を返す `() => number` です。`Math.random` を受け取るコードにはシード付きの乱数列をそのまま渡せます。ここの抽選関数にも `Math.random` を渡せます。
 - **Draw counts you can rely on.** Every function says how many numbers it
   takes from the stream, because a caller's next number depends on it.
-  <br>**抽選回数が決まっています。** 次に出る数は関数が何回乱数を引くかで変わるので、それぞれの関数が乱数列から引く回数を明記しています。
+  <br>**抽選回数が決まっています。** 次に出る数はそれまでに何回引いたかで決まるので、それぞれの関数が乱数列から何回引くかを明記しています。
 - **No dependencies**, ES modules, a `default` export condition for tools that
   resolve from CommonJS, and `sideEffects: false`, so a bundler drops what you
   do not import.
-  <br>**依存パッケージはありません。** ES モジュールで、CommonJS から解決する環境向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
+  <br>**依存パッケージはありません。** ES モジュールで、CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
 - **Sizes.** A stream, a shuffle, a whole number and today's seed are about
   1.3 kB minified (0.7 kB gzipped) once a bundler has shaken the rest out.
   Everything, with the command line's words in two languages, is about 28 kB
