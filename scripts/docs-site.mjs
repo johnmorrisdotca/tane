@@ -493,7 +493,7 @@ export function renderMarkdown(markdown, { resolve: resolveHref = (href) => href
         return `<div class="docs-code"><pre data-lang="${escapeHtml(language)}"><code>${highlight(text, language)}</code></pre>${output ? `<pre class="docs-output" aria-label="output"><code>${escapeHtml(output)}</code></pre>` : ""}</div>\n`;
       },
       html({ text }) {
-        return escapeHtml(text);
+        return /^<br\s*\/?>$/i.test(text) ? "<br>" : escapeHtml(text);
       },
       table(token) {
         return `<div class="fam-table-box">${defaultTable.call(this, token)}</div>\n`;
