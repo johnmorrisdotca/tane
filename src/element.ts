@@ -17,6 +17,7 @@ const PICKER_STYLE = [
   "[data-tane-embed] .tn-picker ol{padding-left:1.5em}",
   "[data-tane-embed] .tn-picker h3{font-size:1em;margin:12px 0}",
   "[data-tane-embed] .tn-picker [hidden]{display:none}",
+  ":where([data-tane-embed]) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
 ].join("\n");
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
