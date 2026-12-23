@@ -3,19 +3,19 @@
   "entries": {
     ".": {
       "minified": 34781,
-      "gzip": 11626
+      "gzip": 11741
     },
     "./react": {
       "minified": 31698,
-      "gzip": 10533
+      "gzip": 10541
     },
     "./element": {
-      "minified": 11800,
-      "gzip": 4546
+      "minified": 12016,
+      "gzip": 4641
     },
     "./element/define": {
-      "minified": 11805,
-      "gzip": 4551
+      "minified": 12021,
+      "gzip": 4644
     }
   }
 }
