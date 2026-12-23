@@ -733,9 +733,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) を参照してください。
 
-The latest release, 1.4.0, adds French to the command line, the words and the picker element.
+The latest release, 1.4.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged, and lets an explicit seed of `1` take over from a host's picker stream.
 
-最新リリースの 1.4.0 では、コマンドライン、表示文、ピッカー要素にフランス語が加わりました。
+最新リリースの 1.4.1 では、埋め込み先が乱数列を渡していても、シードに `1` を指定すればそのシードが使われるようにし、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 

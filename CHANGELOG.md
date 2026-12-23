@@ -7,6 +7,8 @@ produces is a breaking change, and has never been made.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-23
+
 ### Changed
 
 - The README is in English and Japanese, with the longer reference and examples moved into guides under `docs/guides/`, and the package keywords are trimmed.
@@ -16,6 +18,7 @@ produces is a breaking change, and has never been made.
 - An explicit seed of `1` now takes over from a host-supplied picker stream, and clearing the seed returns control to the host stream.
 - Improve muted text contrast across the demo and docs and keep the picker's dark button readable in WebKit.
 - Keep the seed explorer in place when switching between English and Japanese on a phone.
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
 
 ## [1.4.0] - 2026-12-06
 
@@ -175,7 +178,8 @@ always gave.
 - React hooks `useDailySeed` and `useSeeded`, from `@johnmorrisdotca/tane/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/johnmorrisdotca/tane/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/tane/compare/v1.2.2...v1.3.0
 [1.2.1]: https://github.com/johnmorrisdotca/tane/compare/v1.2.0...v1.2.1
