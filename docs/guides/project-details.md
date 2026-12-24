@@ -44,10 +44,10 @@ wherever you serve it.
   **依存パッケージはありません。** ES モジュールで、CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
 - **Sizes.** A stream, a shuffle, a whole number and today's seed are about
   1.3 kB minified (0.7 kB gzipped) once a bundler has shaken the rest out.
-  Everything, with the command line's words in two languages, is about 28 kB
+  Everything, with the command line's words in English, Japanese and French, is about 28 kB
   (10 kB gzipped).
 
-  **サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの2言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
+  **サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの3言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
 - **Where it runs.** Every current browser, Node 22 or later, Deno and Bun.
 
   **動作環境。** 現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。
@@ -58,11 +58,11 @@ The cookbook, with the output of each example, is under [Examples](../../README.
 
 ## Theming / 見た目の設定
 
-Tane draws nothing: it has no component and no stylesheet, so there is nothing
-of its own to theme, and what you build with its numbers looks however your
-page looks.
+Tane's functions draw nothing, so what you build with their numbers looks
+however your page looks. The optional picker element, `<tane-picker>`, is the
+one part with a look of its own: its `size` and `theme` options set it.
 
-Tane 自体は何も描画しません。コンポーネントやスタイルシートがないため、Tane 独自の外観設定はありません。その乱数で作るものの見た目は、ページ側で決まります。
+Tane の関数は画面に何も表示しません。その乱数で作るものの見た目は、ページ側で決まります。見た目があるのは、任意で使う `<tane-picker>` 要素だけです。`size` と `theme` で変えられます。
 
 The demo page uses the shared source stylesheet, [`family.css` from kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui),
 and [`demo/tane.css`](../../demo/tane.css). The site build adds
