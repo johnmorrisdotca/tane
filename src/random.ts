@@ -38,6 +38,8 @@ export type Random = () => number;
  */
 export type Step = { readonly value: number; readonly state: number };
 
+// The arithmetic of a draw is written out in both `step` and `mulberry32`, and `save.ts` repeats this constant: sharing
+// them across functions or files made shuffles 5 to 10% slower, and building `step` on `mulberry32` doubled its time.
 const GOLDEN = 0x6d2b79f5;
 const TWO_32 = 4_294_967_296;
 
