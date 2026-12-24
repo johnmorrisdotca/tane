@@ -7,6 +7,15 @@ produces is a breaking change, and has never been made.
 
 ## [Unreleased]
 
+### Added
+
+- The demo has "Put it in your page": the code for the picker as HTML, ES module, React, Vue, Angular, Svelte or an iframe, using the seed and items on the page. / デモに「自分のページに入れる」を追加しました。ページのシードと項目を使って、HTML、ES モジュール、React、Vue、Angular、Svelte、iframe のコードをコピーできます。
+- Guides for a CDN script tag, an iframe, Vite and webpack, frameworks, and TypeScript and Node, each with examples that are run against the packed package (`pnpm test:usage`). Five more guides are now in Japanese. / CDN のスクリプトタグ、iframe、Vite と webpack、フレームワーク、TypeScript と Node のガイドを追加しました。例は、配布する形のパッケージで実行して確かめています。ほかに、5つのガイドの日本語版も追加しました。
+
+### Changed
+
+- The demo's pages have the family's header line and credits, a shorter description under the title, and the same header height in English and Japanese. / デモの各ページに共通の見出し行とクレジットを追加し、タイトル下の説明を短くしました。見出しの高さは英語と日本語で同じです。
+
 ## [1.4.1] - 2026-12-23
 
 ### Changed

@@ -1,3 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="tane.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header-->
+      <!--frame:header-->
       <div class="fam-felt seed-box" data-help-en="The seed is any whole number or any words: the same seed always gives the same numbers. Today&#x27;s uses today&#x27;s date, New seed picks one at random, and Copy link shares this seed." data-help-ja="シードは、整数でも好きな言葉でもかまいません。同じシードなら、いつも同じ数が出ます。「今日のシード」は今日の日付、「新しいシード」はランダム、「リンクをコピー」はこのシードを共有します。" data-help-after>
         <label for="seed" data-say="pageSeed"></label>
         <input id="seed" class="fam-field" data-mono="true" data-testid="seed" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" data-say-placeholder="pageSeedHint" />
@@ -12,7 +23,7 @@
           <button type="button" class="fam-button" data-primary="true" id="share" data-testid="share" data-say="pageCopyLink"></button>
         </div>
       </div>
-      __UNREVIEWED__
+      <!--family:unreviewed-->
       <div class="explorer">
         <section aria-labelledby="numbers-title">
           <h2 id="numbers-title" data-say="pageNumbers"></h2>
@@ -75,10 +86,22 @@
             <button type="button" class="fam-button" id="copy" data-testid="copy" data-say="pageCopy"></button>
           </div>
           <label class="fam-label" for="paste" data-say="pagePaste"></label>
-          <div class="paste" data-help-en="Paste a kept seed (text, JSON or CSV), then press Read to bring it back." data-help-ja="保存したシード（テキスト・JSON・CSV）を貼りつけ、読み込みボタンを押すと元に戻します。">
+          <div class="paste" data-help-en="Paste a kept seed (text, JSON or CSV), then press Read to bring it back." data-help-ja="保存したシード（テキスト・JSON・CSV）を貼りつけ、「読み込む」ボタンを押すと元に戻します。">
             <input id="paste" class="fam-field" data-mono="true" data-testid="paste" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" data-say-placeholder="pagePasteHint" />
             <button type="button" class="fam-button" id="read" data-testid="read" data-say="pageRead"></button>
           </div>
           <span class="fam-error" id="read-error" data-testid="read-error" role="status"></span>
         </section>
       </div>
+      <section class="fam-panel card" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose a picker, then copy the code for your page. It uses the seed and the items above.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/"></kazoku-embed-panel>
+      </section>
+      <script type="module" src="embed-panel.js"></script>
+      <!--frame:credits-->
+      <!--family:footer-->
+    </main>
+    <!--family:scripts-->
+  </body>
+</html>

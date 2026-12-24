@@ -56,6 +56,13 @@ export async function tap(page, selector) {
   else await target.click();
 }
 
+/** Choose a language from the header's language button. */
+export async function setLanguage(page, lang) {
+  await tap(page, "header kazoku-language-picker button.opener");
+  await tap(page, `header button[data-v="${lang}"]`);
+  await expect(page.locator("html")).toHaveAttribute("lang", lang);
+}
+
 /** Type into a field as a person does: tap it, clear it, type. */
 export async function type(page, selector, text) {
   await tap(page, selector);
@@ -68,6 +75,8 @@ export function state(page) {
     const q = (s) => document.querySelector(s);
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();
+    // The family's controls are 44px under a finger and 36px under a mouse.
+    const finger = window.matchMedia("(pointer: coarse)").matches ? 43.5 : 35.5;
     const text = (id) => q(`[data-testid="${id}"]`).textContent;
     return {
       lang: document.documentElement.lang,
@@ -91,7 +100,7 @@ export function state(page) {
       windowWidth: window.innerWidth,
       // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets.
       small: all("main button, main input, main summary, nav a, footer .family a")
-        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < 43.5 || box(e).width < 43.5))
+        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < finger || box(e).width < finger))
         .map((e) => `${e.dataset.testid ?? e.textContent}: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`),
       // Anything that pokes out of the page sideways.
       wide: all("main *")

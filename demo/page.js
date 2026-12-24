@@ -29,7 +29,7 @@ const ITEMS = "Ada Grace Alan Edsger Barbara Donald";
 const words = (lang) => ({
   ...STRINGS[lang],
   pageDocs: lang === "ja" ? "ドキュメント" : "Docs",
-  pageApi: lang === "en" ? "API" : "API（英語）",
+  pageApi: "API",
   pitch: STRINGS[lang].pagePitch,
   name: STRINGS[lang].pageName,
   nameLink: STRINGS[lang].pageNameLink,
@@ -124,6 +124,7 @@ function draw() {
   $("zone-note").textContent = fillIn(t().pageTodayHereNote, { zone: zone.replaceAll("_", " ") });
   $("zone-code").textContent = `dailySeed(new Date(), "${zone}")`;
   tick();
+  document.dispatchEvent(new Event("tane-page"));
 
   // The address is the link: the seed, and whatever differs from a first visit.
   const query = new URLSearchParams();

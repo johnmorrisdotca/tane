@@ -44,10 +44,10 @@ wherever you serve it.
   **依存パッケージはありません。** ES モジュールで、CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` なので、バンドラーはインポートしない部分を除きます。
 - **Sizes.** A stream, a shuffle, a whole number and today's seed are about
   1.3 kB minified (0.7 kB gzipped) once a bundler has shaken the rest out.
-  Everything, with the command line's words in two languages, is about 28 kB
+  Everything, with the command line's words in English, Japanese and French, is about 28 kB
   (10 kB gzipped).
 
-  **サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの2言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
+  **サイズ。** 乱数列、シャッフル、整数、今日のシードだけなら、バンドラーが残りを取り除いたあとで約1.3 kB（gzip で0.7 kB）です。コマンドラインの3言語分の表示文を含めた全体は約28 kB（gzip で10 kB）です。
 - **Where it runs.** Every current browser, Node 22 or later, Deno and Bun.
 
   **動作環境。** 現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。
@@ -58,18 +58,18 @@ The cookbook, with the output of each example, is under [Examples](../../README.
 
 ## Theming / 見た目の設定
 
-Tane draws nothing: it has no component and no stylesheet, so there is nothing
-of its own to theme, and what you build with its numbers looks however your
-page looks.
+Tane's functions draw nothing, so what you build with their numbers looks
+however your page looks. The optional picker element, `<tane-picker>`, is the
+one part with a look of its own: its `size` and `theme` options set it.
 
-Tane 自体は何も描画しません。コンポーネントやスタイルシートがないため、Tane 独自の外観設定はありません。その乱数で作るものの見た目は、ページ側で決まります。
+Tane の関数は画面に何も表示しません。その乱数で作るものの見た目は、ページ側で決まります。見た目があるのは、任意で使う `<tane-picker>` 要素だけです。`size` と `theme` で変えられます。
 
-The demo page uses the shared source stylesheet, [`demo/family.css`](../../demo/family.css),
+The demo page uses the shared source stylesheet, [`family.css` from kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui),
 and [`demo/tane.css`](../../demo/tane.css). The site build adds
 [`demo/contrast.css`](../../demo/contrast.css) to the shared stylesheet for better
 contrast in the light theme. These custom properties control light and dark styles.
 
-デモページは共通のスタイルシート [`demo/family.css`](../../demo/family.css) と、[`demo/tane.css`](../../demo/tane.css) を使います。サイトのビルドでは、ライトテーマのコントラストを高めるために [`demo/contrast.css`](../../demo/contrast.css) を共通のスタイルシートに加えます。次のカスタムプロパティで、ライトとダークの見た目を調整できます。
+デモページは共通のスタイルシート [kazoku-ui の `family.css`](https://github.com/johnmorrisdotca/kazoku-ui) と、[`demo/tane.css`](../../demo/tane.css) を使います。サイトのビルドでは、ライトテーマのコントラストを高めるために [`demo/contrast.css`](../../demo/contrast.css) を共通のスタイルシートに加えます。次のカスタムプロパティで、ライトとダークの見た目を調整できます。
 
 | Property / プロパティ | What it colours or sizes / 色や大きさを変える箇所 | Light / ライト | Dark / ダーク |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ The page follows the device's light or dark setting; `data-theme="light"` or
 `"dark"` on `<html>` forces one. To give a copy of the explorer another look,
 set the properties after the two stylesheets:
 
-ページは端末のライト・ダーク設定に従います。`<html>` に `data-theme="light"` または `data-theme="dark"` を指定すると固定できます。エクスプローラーのコピーの見た目を変えるには、2つのスタイルシートのあとでプロパティを指定してください。
+ページは端末のライト・ダーク設定に従います。`<html>` に `data-theme="light"` または `data-theme="dark"` を指定すると固定できます。エクスプローラーを複製して見た目を変えるには、2つのスタイルシートのあとでプロパティを指定してください。
 
 ```css
 :root { --felt: #23405a; --felt-deep: #162a3c; --accent: #d4a017; --radius: 8px; }
@@ -103,7 +103,7 @@ set the properties after the two stylesheets:
   type, for simulations that draw billions of numbers. They would be new
   functions; `mulberry32` stays as it is.
 
-  数十億個の数を引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
+  乱数を数十億回引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
 - Weighted sampling from a table built once (the alias method), for heavy use.
 
   頻繁に使う場合に備え、1回だけ作ったテーブルから重み付きでサンプリングします（エイリアス法）。

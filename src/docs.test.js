@@ -1,10 +1,10 @@
 // The documents that are made from the source, or that quote it, checked against it.
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
-import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
+import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 
 import * as tane from "./index.ts";
 import * as hooks from "./react.ts";
@@ -489,21 +489,7 @@ describe("the framework examples", () => {
 });
 
 describe("the family's look", () => {
-  const css = readFileSync("demo/family.css", "utf8");
-  const FAMILY_CSS = "c1e392564a7fd94d0bb5cfaefb6d4fedfd147fc3e27f3a7afd8d8dac8c94a227";
-
-  it("demo/family.css is the family's file, byte for byte: never edit it here", () => {
-    const [first, ...rest] = css.split("\n");
-    const hash = createHash("sha256").update(rest.join("\n")).digest("hex");
-    expect(first).toBe(`/* sha256 of every line after this one: ${hash} */`);
-    expect(hash).toBe(FAMILY_CSS);
-  });
-
-  it("scripts/family-template.mjs is the family's file too", () => {
-    expect(createHash("sha256").update(readFileSync("scripts/family-template.mjs")).digest("hex")).toBe(
-      "fcc192026cf284303344e108b20e6181126607c670a881a6b3bf8479da26ab03",
-    );
-  });
+  const css = readFileSync(familyCssPath(), "utf8");
 
   it("the project guide's theming table gives the stylesheets' own values", () => {
     const own = readFileSync("demo/tane.css", "utf8");
@@ -533,7 +519,7 @@ describe("the family's look", () => {
   });
 
   it("the site script uses the family's header and footer", () => {
-    const site = readFileSync("scripts/site.mjs", "utf8");
+    const site = readFileSync("scripts/site.mjs", "utf8") + readFileSync("demo/index.html", "utf8");
     for (const part of [
       "familyHead(",
       "familyHeader(",
@@ -554,44 +540,8 @@ describe("the family list", () => {
     const from = readme.indexOf("### The family");
     const block = readme.slice(from, readme.indexOf("\n## ", from));
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
-    for (const one of family) expect(block).toContain(`- [${one.name}](${familyRepo(one.id)}) (${one.kana}):`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-    ];
-    expect(block).toContain(`Tane is one of ${words[family.length]} packages`);
-    expect(block).toContain("**This package is Tane.**");
+    for (const one of family) expect(block).toContain(`- [${one.name}](${familyRepo(one.id)}) (${one.kana}),`);
+    expect(block).toContain("all made for the same site");
     expect(family.length).toBeGreaterThanOrEqual(19);
   });
 });
@@ -648,7 +598,7 @@ describe("the README's accessibility", () => {
   it("says what the explorer's source does: labelled regions, a live seed, a tab list that says which is selected, an invalid paste, a status", () => {
     const section = readme.slice(readme.indexOf("## Accessibility"), readme.indexOf("## Browser and runtime support"));
     expect(section.length).toBeGreaterThan(400);
-    const body = readFileSync("demo/body.html", "utf8");
+    const body = readFileSync("demo/index.html", "utf8");
     expect(body).toContain('aria-live="polite"');
     expect(body).toContain('aria-labelledby="numbers-title"');
     expect(body).toContain('role="tablist"');
