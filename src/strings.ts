@@ -337,7 +337,9 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
  * ```
  */
 export function fillIn(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    Object.hasOwn(values, name) ? String(values[name]) : whole,
+  );
 }
 
 /** The language a tag such as `ja-JP`, `fr-CA` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.

@@ -4,7 +4,7 @@ import { CLI_MAX_COUNT, cliLanguage, runCli } from "./cli.ts";
 import { int, pick, sample, shuffled } from "./draws.ts";
 import { deriveSeed, hashSeed, mulberry32 } from "./random.ts";
 import { randomAt, toCSV } from "./save.ts";
-import { STRINGS } from "./strings.ts";
+import { fillIn, STRINGS } from "./strings.ts";
 import { VERSION } from "./version.ts";
 
 const NOW = Date.parse("2026-10-01T03:30:00Z");
@@ -116,6 +116,13 @@ describe("items", () => {
     expect(run("--seed 42 --pick")).toEqual({ code: 1, out: "", err: "tane: there are no items to draw from\n" });
     expect(run("--seed 42 --shuffle --stdin", { stdin: "" }).code).toBe(1);
     expect(run("--seed 42 --pick --lang ja").err).toBe("tane: 選ぶ項目がありません\n");
+  });
+
+  it("takes any word as an item, also a name every object has", () => {
+    const words = ["constructor", "toString", "valueOf", "__proto__", "hasOwnProperty"];
+    const ran = runCli(["--seed", "42", "--shuffle", ...words]);
+    expect(lines(ran.out).sort()).toEqual([...words].sort());
+    expect(fillIn("{toString} and {constructor}", {})).toBe("{toString} and {constructor}");
   });
 
   it("an item may begin with a dash after --", () => {
