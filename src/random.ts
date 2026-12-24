@@ -50,7 +50,7 @@ const TWO_32 = 4_294_967_296;
  * integer and picked up exactly where it stopped.
  *
  * @param state - The unsigned 32-bit generator state before this step.
- * @returns One step of mulberry32 as a pure function: the number drawn and the state to keep for the next one. `step(seed)` gives the same first number as `mulberry32(seed)()`, so a stream can be stored between requests as one integer and picked up exactly where it stopped.
+ * @returns The number drawn, and the state to keep for the next step.
  * @example
  * ```ts
  * import { step } from "@johnmorrisdotca/tane";
@@ -71,7 +71,7 @@ export function step(state: number): Step {
  * and 2^32 + 1 is the same seed as 1.
  *
  * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
- * @returns A seeded stream: `mulberry32(42)` returns the same numbers every time it is made. The seed is read as an unsigned 32-bit integer, so any integer works and 2^32 + 1 is the same seed as 1.
+ * @returns The stream; each call gives its next number.
  * @example
  * ```ts
  * import { mulberry32 } from "@johnmorrisdotca/tane";
@@ -92,7 +92,7 @@ export function mulberry32(seed: number): Random {
 /** A seeded stream. The name to reach for; `mulberry32` is the same function, for anyone who wants to say which.
  *
  * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
- * @returns A seeded stream. The name to reach for; `mulberry32` is the same function, for anyone who wants to say which.
+ * @returns The stream; each call gives its next number.
  * @example
  * ```ts
  * import { seededRandom } from "@johnmorrisdotca/tane";
@@ -119,8 +119,8 @@ function mix32(value: number): number {
  * finaliser, so "a" and "b" land far apart. Use it to seed from a name, a
  * room code or a date string.
  *
- * @param text - Text to hash, validate or decode.
- * @returns A seed from any text: `hashSeed("room-7")` is the same unsigned 32-bit integer everywhere. FNV-1a over the UTF-16 code units, then MurmurHash3's finaliser, so "a" and "b" land far apart. Use it to seed from a name, a room code or a date string.
+ * @param text - Any text, such as a room code.
+ * @returns An unsigned 32-bit integer.
  * @example
  * ```ts
  * import { hashSeed } from "@johnmorrisdotca/tane";
@@ -144,9 +144,9 @@ export function hashSeed(text: string): number {
  * integers and are read in order, so `deriveSeed(s, "round", 3)` is round 3's.
  * Returns an unsigned 32-bit integer.
  *
- * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
+ * @param seed - The seed of the whole.
  * @param labels - Ordered text or numeric labels that identify the sub-stream.
- * @returns A seed of its own for one part of something seeded: `deriveSeed(game, "deck")` and `deriveSeed(game, "dice")` are two unrelated streams from one game's seed, and adding a third part later moves neither. Labels may be text or integers and are read in order, so `deriveSeed(s, "round", 3)` is round 3's. Returns an unsigned 32-bit integer.
+ * @returns The part's seed, an unsigned 32-bit integer.
  * @example
  * ```ts
  * import { deriveSeed } from "@johnmorrisdotca/tane";
@@ -169,7 +169,7 @@ export function deriveSeed(seed: number, ...labels: readonly (string | number)[]
  * For a sub-stream named by a label rather than by order, use `deriveSeed`.
  *
  * @param random - A random source returning values in [0, 1).
- * @returns A new, independent stream split off another: it takes one draw from `random` and seeds a fresh generator from it. Use it to hand a part of the work its own stream, so drawing more there never shifts what comes after. For a sub-stream named by a label rather than by order, use `deriveSeed`.
+ * @returns A new stream, seeded by one draw from `random`.
  * @example
  * ```ts
  * import { fork, mulberry32 } from "@johnmorrisdotca/tane";

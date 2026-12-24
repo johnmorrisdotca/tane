@@ -52,7 +52,7 @@ function pad(value: number, width: number): string {
  *
  * @param at - The moment to read as a calendar day.
  * @param timeZone - The IANA time-zone name; UTC when omitted.
- * @returns The day a moment falls on, in UTC or in the named IANA time zone.
+ * @returns The day, `YYYY-MM-DD`.
  * @example
  * ```ts
  * import { dayKey } from "@johnmorrisdotca/tane";
@@ -74,7 +74,7 @@ export function dayKey(at: Date, timeZone = "UTC"): DayKey {
  *
  * @param at - The moment to read as a calendar day.
  * @param timeZone - The IANA time-zone name; UTC when omitted.
- * @returns Today's seed, the date as a number: 2026-09-30 is 20260930. UTC unless a zone is named.
+ * @returns The date as a number, such as 20260930.
  * @example
  * ```ts
  * import { dailySeed } from "@johnmorrisdotca/tane";
@@ -89,8 +89,8 @@ export function dailySeed(at: Date, timeZone = "UTC"): number {
 
 /** Whether a text is a real date written `YYYY-MM-DD`: 2026-02-30 is not.
  *
- * @param text - Text to hash, validate or decode.
- * @returns Whether a text is a real date written `YYYY-MM-DD`: 2026-02-30 is not.
+ * @param text - The text to check.
+ * @returns Whether `text` is such a date.
  * @example
  * ```ts
  * import { isDayKey } from "@johnmorrisdotca/tane";
@@ -113,7 +113,7 @@ function dayNumber(day: DayKey): number {
  *
  * @param day - A real calendar day in YYYY-MM-DD form.
  * @param by - The signed number of calendar days to add.
- * @returns The day `by` days after (or, negative, before) a day.
+ * @returns The day reached.
  * @example
  * ```ts
  * import { addDays } from "@johnmorrisdotca/tane";
@@ -129,7 +129,7 @@ export function addDays(day: DayKey, by: number): DayKey {
  *
  * @param from - The starting calendar day.
  * @param to - The ending calendar day.
- * @returns How many days `to` is after `from`: negative when it is before.
+ * @returns The number of days, negative when `to` is earlier.
  * @example
  * ```ts
  * import { daysBetween } from "@johnmorrisdotca/tane";
@@ -149,7 +149,7 @@ export function daysBetween(from: DayKey, to: DayKey): number {
  *
  * @param at - The moment to read as a calendar day.
  * @param timeZone - The IANA time-zone name; UTC when omitted.
- * @returns The first moment of the day after the one `at` falls on, in that zone: when a daily seed next changes. Found by searching the next 27 hours for the millisecond the date turns, so daylight saving and half-hour zones need no special case.
+ * @returns The moment the next day starts.
  * @example
  * ```ts
  * import { nextDayStart } from "@johnmorrisdotca/tane";
@@ -176,8 +176,8 @@ export function nextDayStart(at: Date, timeZone = "UTC"): Date {
  * is reserved when drawing (`drawSeed`).
  *
  * @param day - A real calendar day in YYYY-MM-DD form.
- * @param block - The reserved seed block: its starting seed and length.
- * @returns A day's seed inside a block kept for it: the block's first seed plus the date as a number. With a block from 1,000,000,000, 2026-10-03 is 1,020,261,003: still readable, and never a seed drawn at random if the block is reserved when drawing (`drawSeed`).
+ * @param block - The block kept for daily seeds.
+ * @returns The block's first seed plus the date as a number.
  * @example
  * ```ts
  * import { daySeed } from "@johnmorrisdotca/tane";
@@ -195,9 +195,9 @@ export function daySeed(day: DayKey, block: SeedBlock): number {
 
 /** The day a seed names inside a block, or null for a seed that names none. The inverse of `daySeed`.
  *
- * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
- * @param block - The reserved seed block: its starting seed and length.
- * @returns The day a seed names inside a block, or null for a seed that names none. The inverse of `daySeed`.
+ * @param seed - The seed to read.
+ * @param block - The block kept for daily seeds.
+ * @returns The day, or null.
  * @example
  * ```ts
  * import { dayOfSeed, daySeed } from "@johnmorrisdotca/tane";

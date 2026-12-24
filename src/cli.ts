@@ -21,7 +21,6 @@ import { VERSION } from "./version.ts";
  * import { mulberry32 } from "@johnmorrisdotca/tane";
  * import type { CliSurroundings } from "@johnmorrisdotca/tane";
  *
- * const random = mulberry32(42);
  * const value: CliSurroundings = { env: {}, locale: "en", colour: false, now: 1791720000000, random: mulberry32(42) };
  * console.log(value.locale);
  * ```
@@ -66,7 +65,7 @@ export type CliResult = {
  * @param flag - An explicit CLI language flag, when supplied.
  * @param env - Environment variables used to choose the CLI language.
  * @param locale - The host locale used when no explicit language is supplied.
- * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
+ * @returns `ja`, `fr` or `en`.
  * @example
  * ```ts
  * import { cliLanguage } from "@johnmorrisdotca/tane";

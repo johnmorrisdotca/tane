@@ -71,7 +71,6 @@ export type SavedStream = {
  * import type { CountedRandom } from "@johnmorrisdotca/tane";
  * import { counted } from "@johnmorrisdotca/tane";
  *
- * const position = { seed: 42, draws: 3 };
  * const value: CountedRandom = counted(42, 3);
  * console.log(value.position());
  * ```
@@ -111,7 +110,7 @@ function checkPosition(seed: number, draws: number): void {
  *
  * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
  * @param draws - The nonnegative number of draws already consumed.
- * @returns The generator's state after `draws` numbers have been taken from `seed`: an unsigned 32-bit integer. It is what `step` hands back as `state` after that many steps, worked out in one go. `mulberry32(stateAt(seed, n))` carries on from the n-th draw.
+ * @returns The state, an unsigned 32-bit integer.
  * @example
  * ```ts
  * import { stateAt } from "@johnmorrisdotca/tane";
@@ -133,7 +132,7 @@ export function stateAt(seed: number, draws = 0): number {
  *
  * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
  * @param draws - The nonnegative number of draws already consumed.
- * @returns A stream that starts `draws` numbers into `seed`'s: `randomAt(42, 7)()` is the eighth number of `mulberry32(42)`, reached without drawing the first seven. Use it to pick a stream up from a stored position.
+ * @returns The stream from that point on.
  * @example
  * ```ts
  * import { randomAt } from "@johnmorrisdotca/tane";
@@ -153,12 +152,11 @@ export function randomAt(seed: number, draws = 0): Random {
  *
  * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
  * @param draws - The nonnegative number of draws already consumed.
- * @returns A seeded stream that counts its own draws, so that it can be written down at any moment and picked up later: `const random = counted(42)`, draw from it as from any stream, then keep `random.position()`. The numbers are those of `mulberry32(seed)`, draw for draw.
+ * @returns The counting stream.
  * @example
  * ```ts
  * import { counted } from "@johnmorrisdotca/tane";
  *
- * const position = { seed: 42, draws: 3 };
  * console.log(counted(42, 3).position());
  * ```
  */
@@ -181,7 +179,7 @@ export function counted(seed: number, draws = 0): CountedRandom {
 /** A position as the object `toJSON` writes: the format, the seed, the draws and the state they come to.
  *
  * @param position - The stream’s seed and nonnegative count of consumed draws.
- * @returns A position as the object `toJSON` writes: the format, the seed, the draws and the state they come to.
+ * @returns The object to keep, or to write as JSON.
  * @example
  * ```ts
  * import { savedStream } from "@johnmorrisdotca/tane";
@@ -205,7 +203,7 @@ export function savedStream(position: StreamPosition): SavedStream {
 /** A position as JSON, two spaces deep, with the format's number first. `fromJSON` reads it back.
  *
  * @param position - The stream’s seed and nonnegative count of consumed draws.
- * @returns A position as JSON, two spaces deep, with the format's number first. `fromJSON` reads it back.
+ * @returns The JSON, ending with a new line.
  * @example
  * ```ts
  * import { toJSON } from "@johnmorrisdotca/tane";
@@ -225,8 +223,8 @@ export function toJSON(position: StreamPosition): string {
  * seed and those draws come to. Null when the text is not JSON, is not a
  * position, does not add up, or is of a later format than this version reads.
  *
- * @param text - Text to hash, validate or decode.
- * @returns A position from JSON that `toJSON` wrote. Nothing in it is trusted: the seed and the draws must be whole numbers in range, the algorithm (when named) must be mulberry32, and the state (when given) must be the one that seed and those draws come to. null when the text is not JSON, is not a position, does not add up, or is of a later format than this version reads.
+ * @param text - The JSON to read.
+ * @returns The position, or null.
  * @example
  * ```ts
  * import { fromJSON, toJSON } from "@johnmorrisdotca/tane";
@@ -259,7 +257,7 @@ export function fromJSON(text: string): StreamPosition | null {
 /** A position as one line to paste into a chat or a bug report: `tane:1:42:7` is format 1, seed 42, 7 draws in.
  *
  * @param position - The stream’s seed and nonnegative count of consumed draws.
- * @returns A position as one line to paste into a chat or a bug report: `tane:1:42:7` is format 1, seed 42, 7 draws in.
+ * @returns The line.
  * @example
  * ```ts
  * import { toText } from "@johnmorrisdotca/tane";
@@ -275,8 +273,8 @@ export function toText(position: StreamPosition): string {
 
 /** A position from a line `toText` wrote, with any space around it. Null for anything else, or for a later format.
  *
- * @param text - Text to hash, validate or decode.
- * @returns A position from a line `toText` wrote, with any space around it. null for anything else, or for a later format.
+ * @param text - The line to read.
+ * @returns The position, or null.
  * @example
  * ```ts
  * import { fromText, toText } from "@johnmorrisdotca/tane";
@@ -319,8 +317,8 @@ export const MAX_CSV_ROWS = 100_000;
  * the generator's state after it. Lines end CRLF, as RFC 4180 has it.
  *
  * @param position - The stream’s seed and nonnegative count of consumed draws.
- * @param count - The number of items or draws requested.
- * @returns The next `count` numbers from a position as CSV for a spreadsheet: a header, then one row a draw, with the draw's number counted from 1, its value, and the generator's state after it. Lines end CRLF, as RFC 4180 has it.
+ * @param count - How many rows to write.
+ * @returns The CSV, header first.
  * @example
  * ```ts
  * import { toCSV } from "@johnmorrisdotca/tane";

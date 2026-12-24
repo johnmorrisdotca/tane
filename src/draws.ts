@@ -15,7 +15,7 @@ function checkInteger(name: string, value: number): void {
  *
  * @param random - A random source returning values in [0, 1).
  * @param n - The exclusive upper bound for an integer draw.
- * @returns An integer in [0, n): one draw.
+ * @returns The integer drawn.
  * @example
  * ```ts
  * import { below, mulberry32 } from "@johnmorrisdotca/tane";
@@ -34,8 +34,8 @@ export function below(random: Random, n: number): number {
  *
  * @param random - A random source returning values in [0, 1).
  * @param min - The included lower bound.
- * @param max - The upper bound; included for int and excluded for float.
- * @returns An integer from `min` to `max`, both included: one draw.
+ * @param max - The included upper bound.
+ * @returns The integer drawn.
  * @example
  * ```ts
  * import { int, mulberry32 } from "@johnmorrisdotca/tane";
@@ -56,8 +56,8 @@ export function int(random: Random, min: number, max: number): number {
  *
  * @param random - A random source returning values in [0, 1).
  * @param min - The included lower bound.
- * @param max - The upper bound; included for int and excluded for float.
- * @returns A number in [min, max): one draw.
+ * @param max - The excluded upper bound.
+ * @returns The number drawn.
  * @example
  * ```ts
  * import { float, mulberry32 } from "@johnmorrisdotca/tane";
@@ -74,7 +74,7 @@ export function float(random: Random, min: number, max: number): number {
  *
  * @param random - A random source returning values in [0, 1).
  * @param p - The probability, from 0 to 1.
- * @returns True with probability `p`, from 0 (never) to 1 (always): one draw.
+ * @returns Whether it came up.
  * @example
  * ```ts
  * import { chance, mulberry32 } from "@johnmorrisdotca/tane";
@@ -90,8 +90,8 @@ export function chance(random: Random, p: number): boolean {
 /** One item of a list, each as likely as the next: one draw. Throws on an empty list.
  *
  * @param random - A random source returning values in [0, 1).
- * @param items - The items to choose or shuffle; shuffle mutates this array, while shuffled copies it.
- * @returns One item of a list, each as likely as the next: one draw. Throws on an empty list.
+ * @param items - The list to pick from.
+ * @returns The item drawn.
  * @example
  * ```ts
  * import { mulberry32, pick } from "@johnmorrisdotca/tane";
@@ -110,8 +110,8 @@ export function pick<T>(random: Random, items: readonly T[]): T {
  * for each item but the first. Returns the same array.
  *
  * @param random - A random source returning values in [0, 1).
- * @param items - The items to choose or shuffle; shuffle mutates this array, while shuffled copies it.
- * @returns The list in place, in a random order (Fisher–Yates, from the end): one draw for each item but the first. Returns the same array.
+ * @param items - The array to reorder.
+ * @returns `items` itself, reordered.
  * @example
  * ```ts
  * import { mulberry32, shuffle } from "@johnmorrisdotca/tane";
@@ -133,8 +133,8 @@ export function shuffle<T>(random: Random, items: T[]): T[] {
 /** A shuffled copy; the list given is left alone. The same order `shuffle` would make.
  *
  * @param random - A random source returning values in [0, 1).
- * @param items - The items to choose or shuffle; shuffle mutates this array, while shuffled copies it.
- * @returns A shuffled copy; the list given is left alone. The same order `shuffle` would make.
+ * @param items - The list to copy and reorder.
+ * @returns A new array in the drawn order.
  * @example
  * ```ts
  * import { mulberry32, shuffled } from "@johnmorrisdotca/tane";
@@ -153,9 +153,9 @@ export function shuffled<T>(random: Random, items: readonly T[]): T[] {
  * whole list, shuffled.
  *
  * @param random - A random source returning values in [0, 1).
- * @param items - The items to choose or shuffle; shuffle mutates this array, while shuffled copies it.
- * @param count - The number of items or draws requested.
- * @returns `count` items of a list, no item twice, in the order drawn: a partial Fisher–Yates, one draw each. Asking for more than the list holds gives the whole list, shuffled.
+ * @param items - The list to draw from.
+ * @param count - How many items to draw.
+ * @returns The items drawn, in order.
  * @example
  * ```ts
  * import { mulberry32, sample } from "@johnmorrisdotca/tane";
@@ -184,9 +184,9 @@ export function sample<T>(random: Random, items: readonly T[], count: number): T
  * stored seed already depends on it.
  *
  * @param random - A random source returning values in [0, 1).
- * @param count - The number of items or draws requested.
- * @param limit - The exclusive upper bound for distinct integer draws.
- * @returns `count` different integers below `limit`, in the order drawn, by drawing again whenever a number comes up twice. The draw count therefore depends on the luck of the stream; prefer `sample` for new code, and keep this where a stored seed already depends on it.
+ * @param count - How many integers to draw.
+ * @param limit - The exclusive upper bound.
+ * @returns The integers drawn, in order.
  * @example
  * ```ts
  * import { distinctBelow, mulberry32 } from "@johnmorrisdotca/tane";
@@ -211,8 +211,8 @@ export function distinctBelow(random: Random, count: number, limit: number): num
  * Throws when the sum is not a finite number.
  *
  * @param random - A random source returning values in [0, 1).
- * @param weights - Nonnegative weights in the same order as the corresponding items.
- * @returns An index into `weights`, each chosen in proportion to its weight: one draw. Weights must not be negative; a list whose weights sum to nothing gives 0.
+ * @param weights - One weight for each choice, 0 or more.
+ * @returns The index drawn.
  * @example
  * ```ts
  * import { mulberry32, weightedIndex } from "@johnmorrisdotca/tane";
@@ -237,9 +237,9 @@ export function weightedIndex(random: Random, weights: readonly number[]): numbe
 /** One item, chosen by the matching weight: one draw.
  *
  * @param random - A random source returning values in [0, 1).
- * @param items - The items to choose or shuffle; shuffle mutates this array, while shuffled copies it.
- * @param weights - Nonnegative weights in the same order as the corresponding items.
- * @returns One item, chosen by the matching weight: one draw.
+ * @param items - The list to pick from.
+ * @param weights - One weight for each item, in the same order.
+ * @returns The item drawn.
  * @example
  * ```ts
  * import { mulberry32, weightedPick } from "@johnmorrisdotca/tane";
@@ -262,7 +262,7 @@ export function weightedPick<T>(random: Random, items: readonly T[], weights: re
  * @param random - A random source returning values in [0, 1).
  * @param mean - The normal distribution’s mean.
  * @param spread - The normal distribution’s standard deviation.
- * @returns A number from a normal distribution (Box–Muller): two draws.
+ * @returns The number drawn.
  * @example
  * ```ts
  * import { mulberry32, normal } from "@johnmorrisdotca/tane";

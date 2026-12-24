@@ -51,8 +51,8 @@ export type DrawSeedOptions = {
 /** Whether a value read from outside (an address, a request body) is a seed: an integer from 1 to `most`.
  *
  * @param value - The unknown seed value to check.
- * @param most - The largest seed admitted by the host.
- * @returns Whether a value read from outside (an address, a request body) is a seed: an integer from 1 to `most`.
+ * @param most - The largest seed allowed.
+ * @returns Whether `value` is a seed.
  * @example
  * ```ts
  * import { isSeed } from "@johnmorrisdotca/tane";
@@ -66,9 +66,9 @@ export function isSeed(value: unknown, most: number = SEED_MOST): value is numbe
 
 /** Whether a seed falls inside a block.
  *
- * @param seed - The numeric seed, read as an unsigned 32-bit integer by the stream.
- * @param block - The reserved seed block: its starting seed and length.
- * @returns Whether a seed falls inside a block.
+ * @param seed - The seed to look for.
+ * @param block - The block to look in.
+ * @returns Whether the block holds the seed.
  * @example
  * ```ts
  * import { inBlock } from "@johnmorrisdotca/tane";
@@ -85,8 +85,8 @@ export function inBlock(seed: number, block: SeedBlock): boolean {
  * none overlapping another. Throws a `RangeError` naming the first fault.
  *
  * @param blocks - The reserved blocks to validate and sort.
- * @param most - The largest seed admitted by the host.
- * @returns The blocks in ascending order, checked: whole numbers, inside 1 to `most`, none overlapping another. Throws a `RangeError` naming the first fault.
+ * @param most - The largest seed allowed.
+ * @returns A sorted copy of the blocks.
  * @example
  * ```ts
  * import { checkBlocks } from "@johnmorrisdotca/tane";
@@ -118,7 +118,7 @@ export function checkBlocks(blocks: readonly SeedBlock[], most: number = SEED_MO
  *
  * @param random - A random source returning values in [0, 1).
  * @param options - Seed-range options, including the upper bound and reserved blocks.
- * @returns A seed from 1 to `most` outside the reserved blocks.
+ * @returns The seed drawn.
  * @example
  * ```ts
  * import { drawSeed, mulberry32 } from "@johnmorrisdotca/tane";
@@ -142,7 +142,7 @@ export function drawSeed(random: Random, options: DrawSeedOptions = {}): number 
 /** A new seed for something nobody asked for by number, drawn from `Math.random`.
  *
  * @param options - Seed-range options, including the upper bound and reserved blocks.
- * @returns A new seed for something nobody asked for by number, drawn from `Math.random`.
+ * @returns The seed drawn.
  * @example
  * ```ts
  * import { freshSeed, isSeed } from "@johnmorrisdotca/tane";
@@ -161,8 +161,8 @@ export function freshSeed(options: DrawSeedOptions = {}): number {
  * around text is dropped first. Note that the text "42" and the number 42 are
  * the same seed, and that `hashSeed("42")` is a different one.
  *
- * @param input - A numeric seed or text to normalize as a seed.
- * @returns A seed from whatever a person typed or a link carried. A whole number from 0 to 2^32 − 1, as a number or as its digits, is that seed; any other text is hashed with `hashSeed`, so "table-7" is a seed as good as 42. Space around text is dropped first. Note that the text "42" and the number 42 are the same seed, and that `hashSeed("42")` is a different one.
+ * @param input - A whole number, or any text.
+ * @returns The seed, an unsigned 32-bit integer.
  * @example
  * ```ts
  * import { seedFrom } from "@johnmorrisdotca/tane";

@@ -328,7 +328,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
  *
  * @param template - Text containing named braces to fill.
  * @param values - Replacement values keyed by the braces in the template.
- * @returns Put values into a string's braces: `fillIn("Seed {seed}", { seed: 42 })` is "Seed 42". A brace with no value is left as it is.
+ * @returns The filled-in text.
  * @example
  * ```ts
  * import { fillIn } from "@johnmorrisdotca/tane";
@@ -345,7 +345,7 @@ export function fillIn(template: string, values: Record<string, string | number>
 /** The language a tag such as `ja-JP`, `fr-CA` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
  *
  * @param tag - The language tag to interpret.
- * @returns The language a tag such as `ja-JP`, `fr-CA` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
+ * @returns `ja`, `fr` or `en`.
  * @example
  * ```ts
  * import { languageOf } from "@johnmorrisdotca/tane";
