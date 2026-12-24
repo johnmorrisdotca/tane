@@ -1,4 +1,4 @@
-import { sortArguments, wholeNumber } from "./cli-arguments.ts";
+import { readRequest, sortArguments } from "./cli-arguments.ts";
 import { dailySeed, dayKey, nextDayStart } from "./daily.ts";
 import { int, pick, sample, shuffled } from "./draws.ts";
 import { deriveSeed } from "./random.ts";
@@ -60,16 +60,6 @@ export type CliResult = {
   /** For standard error. */
   err: string;
 };
-
-/** The most numbers one run prints.
- *
- * @example
- * ```ts
- * import { CLI_MAX_COUNT } from "@johnmorrisdotca/tane";
- * console.log(CLI_MAX_COUNT);
- * ```
- */
-export const CLI_MAX_COUNT = 10_000;
 
 /** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
@@ -133,60 +123,20 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     around.colour === true && !asked.flags.has("noColour") && (env.NO_COLOR === undefined || env.NO_COLOR === "");
   const bold = (text: string) => (colour ? `\u001b[1m${text}\u001b[0m` : text);
 
-  // The one thing asked for.
-  const jobs = [
-    asked.values.int !== undefined ? "--int" : null,
-    asked.flags.has("shuffle") ? "--shuffle" : null,
-    asked.flags.has("pick") ? "--pick" : null,
-    asked.values.sample !== undefined ? "--sample" : null,
-  ].filter((job) => job !== null);
-  if (jobs.length > 1) return wrong(fillIn(t.cliOneJob, { a: jobs[0] as string, b: jobs[1] as string }));
-  const job = jobs[0] ?? null;
-  const sources = [
-    asked.values.seed !== undefined ? "--seed" : null,
-    asked.flags.has("today") ? "--today" : null,
-    asked.values.at !== undefined ? "--at" : null,
-  ].filter((source) => source !== null);
-  if (sources.length > 1) return wrong(fillIn(t.cliOneJob, { a: sources[0] as string, b: sources[1] as string }));
-  if (asked.values.at !== undefined && asked.values.skip !== undefined)
-    return wrong(fillIn(t.cliOneJob, { a: "--at", b: "--skip" }));
-  if (asked.values.zone !== undefined && sources.length > 0 && !asked.flags.has("today"))
-    return wrong(fillIn(t.cliOneJob, { a: sources[0] as string, b: "--zone" }));
-
-  let count: number | null = null;
-  if (asked.values.count !== undefined) {
-    count = wholeNumber(asked.values.count, 1, CLI_MAX_COUNT);
-    if (count === null) return wrong(fillIn(t.cliCountBad, { most: CLI_MAX_COUNT }));
-  }
-  let skip = 0;
-  if (asked.values.skip !== undefined) {
-    const read = wholeNumber(asked.values.skip, 0, Number.MAX_SAFE_INTEGER);
-    if (read === null) return wrong(t.cliSkipBad);
-    skip = read;
-  }
-  let range: [number, number] | null = null;
-  if (asked.values.int !== undefined) {
-    const read = /^(-?\d{1,15})\.\.(-?\d{1,15})$/.exec(asked.values.int);
-    if (read === null || Number(read[1]) > Number(read[2])) return wrong(t.cliIntBad);
-    range = [Number(read[1]), Number(read[2])];
-  }
-  let take = 0;
-  if (asked.values.sample !== undefined) {
-    const read = wholeNumber(asked.values.sample, 1, CLI_MAX_COUNT);
-    if (read === null) return wrong(t.cliSampleBad);
-    take = read;
-  }
+  const request = readRequest(asked, t);
+  if (typeof request === "string") return wrong(request);
+  const { job, sources, count, range, take } = request;
+  let { skip } = request;
 
   // Today, when it is asked for or when nothing is.
   const nothing =
-    args.every((arg) => arg === "--no-color" || arg === "--no-colour") ||
-    (sources.length === 0 &&
-      job === null &&
-      count === null &&
-      asked.labels.length === 0 &&
-      asked.values.skip === undefined &&
-      asked.items.length === 0 &&
-      !asked.flags.has("stdin"));
+    sources === 0 &&
+    job === null &&
+    count === null &&
+    asked.labels.length === 0 &&
+    asked.values.skip === undefined &&
+    asked.items.length === 0 &&
+    !asked.flags.has("stdin");
   const zone = asked.values.zone ?? "UTC";
   let today: { day: string; seed: number; zone: string; next: string } | null = null;
   if (asked.flags.has("today") || nothing) {
@@ -287,20 +237,20 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
           .filter((line) => line !== "")
       : []),
   ];
-  if (items.length === 0) return { ...failed(t.cliNothing), err: `${err}tane: ${t.cliNothing}\n` };
-  const [name, drawn] =
+  if (items.length === 0) return { code: 1, out: "", err: `${err}tane: ${t.cliNothing}\n` };
+  const name = job === "--shuffle" ? "shuffled" : job === "--sample" ? "sampled" : "picked";
+  const drawn =
     job === "--shuffle"
-      ? ["shuffled", shuffled(random, items)]
+      ? shuffled(random, items)
       : job === "--sample"
-        ? ["sampled", sample(random, items, take)]
-        : ["picked", Array.from({ length: count ?? 1 }, () => pick(random, items))];
-  if (json)
-    return { code: 0, out: print({ skipped: skip, items, [name as string]: drawn, position: position() }), err };
+        ? sample(random, items, take)
+        : Array.from({ length: count ?? 1 }, () => pick(random, items));
+  if (json) return { code: 0, out: print({ skipped: skip, items, [name]: drawn, position: position() }), err };
   return {
     code: 0,
     out: csv
-      ? `place,item\r\n${(drawn as string[]).map((item, i) => `${i + 1},${field(item)}\r\n`).join("")}`
-      : (drawn as string[]).map((item) => `${item}\n`).join(""),
+      ? `place,item\r\n${drawn.map((item, i) => `${i + 1},${field(item)}\r\n`).join("")}`
+      : drawn.map((item) => `${item}\n`).join(""),
     err,
   };
 }

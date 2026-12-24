@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-
-import { CLI_MAX_COUNT, cliLanguage, runCli } from "./cli.ts";
+import { cliLanguage, runCli } from "./cli.ts";
+import { CLI_MAX_COUNT } from "./cli-arguments.ts";
 import { int, pick, sample, shuffled } from "./draws.ts";
 import { deriveSeed, hashSeed, mulberry32 } from "./random.ts";
 import { randomAt, toCSV } from "./save.ts";

@@ -8,7 +8,8 @@
  * `tane` is the same thing from a terminal.
  */
 
-export { CLI_MAX_COUNT, type CliResult, type CliSurroundings, cliLanguage, runCli } from "./cli.ts";
+export { type CliResult, type CliSurroundings, cliLanguage, runCli } from "./cli.ts";
+export { CLI_MAX_COUNT } from "./cli-arguments.ts";
 export * from "./daily.ts";
 export * from "./draws.ts";
 export * from "./random.ts";
