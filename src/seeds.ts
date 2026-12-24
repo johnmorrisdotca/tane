@@ -101,6 +101,7 @@ export function checkBlocks(blocks: readonly SeedBlock[], most: number = SEED_MO
     if (!Number.isSafeInteger(block.from) || !Number.isSafeInteger(block.size) || block.size < 1) {
       throw new RangeError(`tane: seed block ${block.from}+${block.size} is not a range of whole numbers`);
     }
+    if (block.from < 1) throw new RangeError(`tane: seed block from ${block.from} starts below 1`);
     if (block.from < end) throw new RangeError(`tane: seed block from ${block.from} overlaps the one before it`);
     if (block.from + block.size - 1 > most)
       throw new RangeError(`tane: seed block from ${block.from} runs past ${most}`);
@@ -110,14 +111,14 @@ export function checkBlocks(blocks: readonly SeedBlock[], most: number = SEED_MO
 }
 
 /**
- * A seed from 1 to `most`, any of them as likely as another, skipping every
- * reserved block: one draw. The draw is spread over the seeds that are left
- * and then stepped over each block below it, so no seed is ever likelier than
- * another and no draw is wasted.
+ * A seed from 1 to `most`, skipping every reserved block: one draw. The draw
+ * is spread over the seeds that are left and then stepped over each block
+ * below it, so no draw is wasted. A draw from a tane stream has 2^32 results, so seeds are not
+ * exactly as likely as each other when that does not divide by their number.
  *
  * @param random - A random source returning values in [0, 1).
  * @param options - Seed-range options, including the upper bound and reserved blocks.
- * @returns A seed from 1 to `most`, any of them as likely as another, skipping every reserved block: one draw. The draw is spread over the seeds that are left and then stepped over each block below it, so no seed is ever likelier than another and no draw is wasted.
+ * @returns A seed from 1 to `most` outside the reserved blocks.
  * @example
  * ```ts
  * import { drawSeed, mulberry32 } from "@johnmorrisdotca/tane";

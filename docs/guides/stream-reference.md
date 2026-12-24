@@ -97,10 +97,12 @@ checkBlocks([DAILY]);               // the blocks sorted; throws if two overlap
 ```
 
 `drawSeed` spreads one draw over the seeds that are left and steps it over
-each reserved block, so every free seed is equally likely and no draw is
-wasted.
+each reserved block, so no draw is wasted. A draw from a tane stream has 2³² results, so where
+that does not divide evenly by the number of free seeds, some seeds are a
+little likelier than others: with 100,000,000 reserved from the default range,
+about one seed in ten is chosen 1.5 times as often as the rest.
 
-`drawSeed` は1回の抽選を使って、取り置きしたブロックを飛ばし、残りのシードから選びます。残りのどのシードも同じ確率で選ばれ、抽選をやり直す必要はありません。
+`drawSeed` は1回の抽選を使って、取り置きしたブロックを飛ばし、残りのシードから選びます。抽選をやり直す必要はありません。Tane の乱数列では、1回の抽選の結果は2³²通りです。これが残りのシードの数で割り切れないときは、一部のシードがほかより少し選ばれやすくなります。たとえば、既定の範囲から100,000,000個を除外すると、約10個に1個のシードが、ほかのシードの1.5倍の確率で選ばれます。
 
 | Option of `drawSeed` and `freshSeed` / オプション | Means / 意味 | Unless said / 既定値 |
 | --- | --- | --- |

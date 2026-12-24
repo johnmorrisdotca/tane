@@ -50,7 +50,7 @@ describe("checkBlocks", () => {
       ]),
     ).toThrow(/overlaps/);
     expect(() => checkBlocks([{ from: 10, size: 0 }])).toThrow(RangeError);
-    expect(() => checkBlocks([{ from: 0, size: 3 }])).toThrow(/overlaps/);
+    expect(() => checkBlocks([{ from: 0, size: 3 }])).toThrow(/starts below 1/);
     expect(() => checkBlocks([{ from: 8, size: 5 }], 10)).toThrow(/runs past/);
   });
 
