@@ -546,12 +546,11 @@ when what was pasted cannot be read, and a refusal is a status message.
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
-Every current browser, Node 22 or later, Deno and Bun. It needs ES2020 and
-`Math.imul`. Time zones other than UTC use `Intl.DateTimeFormat`, which every
+Every current browser, Node 22 or later, Deno and Bun. It needs ES2022. Time zones other than UTC use `Intl.DateTimeFormat`, which every
 one of those has. The demo is tested in Chromium and in WebKit, Safari's
 engine, at phone size with touch.
 
-現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。ES2020 と `Math.imul` が必要です。UTC 以外のタイムゾーンには、これらの環境がすべて備えている `Intl.DateTimeFormat` を使います。デモは Chromium と、Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使ってテストしています。
+現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。ES2022 が必要です。UTC 以外のタイムゾーンには、これらの環境がすべて備えている `Intl.DateTimeFormat` を使います。デモは Chromium と、Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使ってテストしています。
 
 ## Languages / 対応言語
 

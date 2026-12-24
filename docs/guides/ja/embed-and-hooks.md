@@ -19,7 +19,7 @@ Cy
 Dev`);
 picker.setAttribute("seed", "42");
 picker.setAttribute("mode", "groups");
-picker.setAttribute("groups", "2");
+picker.setAttribute("group-count", "2");
 document.body.append(picker);
 console.log(picker.getAttribute("seed"));
 ```
