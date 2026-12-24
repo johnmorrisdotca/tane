@@ -29,7 +29,7 @@ const headerOf = (en, ja) =>
 const CREDITS = pageCreditsHtml(
   {
     en: ["The numbers, draws and code are the Tane package's own (MIT)."],
-    ja: ["数、抽選の結果、コードは、Tane パッケージ（MIT）のものです。"],
+    ja: ["乱数、抽選の結果、コードは、Tane パッケージ（MIT）独自のものです。"],
   },
   { href: "https://github.com/johnmorrisdotca/tane/blob/main/LICENSE" },
 );

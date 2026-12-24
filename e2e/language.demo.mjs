@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 import { STRINGS } from "../dist/index.js";
-import { at, open, sound, state, tap, type } from "./demo.mjs";
+import { at, open, setLanguage, sound, state, tap, type } from "./demo.mjs";
 
 test("the chooser switches every word, and the device remembers", async ({ page }) => {
   const errors = await open(page, "?seed=table");
@@ -11,7 +11,7 @@ test("the chooser switches every word, and the device remembers", async ({ page 
   expect(s.pitch).toBe(STRINGS.en.pagePitch);
   expect(s.unreviewed).toBe(false);
 
-  await tap(page, '[data-lang="ja"]');
+  await setLanguage(page, "ja");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
   expect(s.pitch).toBe(STRINGS.ja.pagePitch);
@@ -20,13 +20,13 @@ test("the chooser switches every word, and the device remembers", async ({ page 
   expect(s.unreviewed).toBe(true);
   await expect(page.locator(at("seed"))).toHaveAttribute("placeholder", STRINGS.ja.pageSeedHint);
   await expect(page.locator(at("today"))).toHaveText(STRINGS.ja.pageUseToday);
-  await expect(page.locator('[data-lang="ja"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("header kazoku-language-picker button.opener")).toContainText("JA");
 
   await page.reload();
   await expect(page.locator(at("seed-number"))).not.toBeEmpty();
   expect((await sound(page, errors)).lang).toBe("ja");
 
-  await tap(page, '[data-lang="en"]');
+  await setLanguage(page, "en");
   s = await sound(page, errors);
   expect(s.lang).toBe("en");
   expect(s.says).toBe("“table” is seed 115308040");
@@ -66,7 +66,7 @@ test("changing language moves nothing below the header", async ({ page }) => {
   const top = () =>
     page.evaluate(() => Math.round(document.querySelector(".seed-box").getBoundingClientRect().top + window.scrollY));
   const english = await top();
-  await tap(page, '[data-lang="ja"]');
+  await setLanguage(page, "ja");
   expect(await top()).toBe(english);
   await sound(page, errors);
 });
@@ -74,7 +74,7 @@ test("changing language moves nothing below the header", async ({ page }) => {
 test("every word on the page comes from the table: nothing is left empty in either language", async ({ page }) => {
   const errors = await open(page, "?seed=42");
   for (const lang of ["en", "ja"]) {
-    await tap(page, `[data-lang="${lang}"]`);
+    await setLanguage(page, lang);
     const empty = await page.evaluate(() =>
       [...document.querySelectorAll("[data-say]")]
         .filter((el) => el.textContent.trim() === "")
