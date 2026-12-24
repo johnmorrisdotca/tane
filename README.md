@@ -14,7 +14,7 @@ A seedable random number generator with the draws a game needs: shuffle, pick, s
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tane/docs/api/main/index.html"><img alt="11.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tane/docs/api/main/index.html"><img alt="11.8 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-11.8%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tane#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -546,11 +546,11 @@ when what was pasted cannot be read, and a refusal is a status message.
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
-Every current browser, Node 22 or later, Deno and Bun. It needs ES2022. Time zones other than UTC use `Intl.DateTimeFormat`, which every
+Every current browser, Node 22 or later, Deno and Bun. It needs ES2021, and ES2022 for the picker element. Time zones other than UTC use `Intl.DateTimeFormat`, which every
 one of those has. The demo is tested in Chromium and in WebKit, Safari's
 engine, at phone size with touch.
 
-現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。ES2022 が必要です。UTC 以外のタイムゾーンには、これらの環境がすべて備えている `Intl.DateTimeFormat` を使います。デモは Chromium と、Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使ってテストしています。
+現在のブラウザーすべてと、Node 22 以降、Deno、Bun で動きます。ES2021 が必要です。選択ツールの要素には ES2022 が必要です。UTC 以外のタイムゾーンには、これらの環境がすべて備えている `Intl.DateTimeFormat` を使います。デモは Chromium と、Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使ってテストしています。
 
 ## Languages / 対応言語
 

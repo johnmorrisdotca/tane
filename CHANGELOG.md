@@ -3,7 +3,8 @@
 All notable changes to this project are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/). A change to the numbers any seed
-produces is a breaking change, and has never been made.
+produces is a breaking change. The one exception is a correction: an `int`
+result above `max` is now `max`.
 
 ## [Unreleased]
 
@@ -15,6 +16,17 @@ produces is a breaking change, and has never been made.
 ### Changed
 
 - The demo's pages have the family's header line and credits, a shorter description under the title, and the same header height in English and Japanese. / デモの各ページに共通の見出し行とクレジットを追加し、タイトル下の説明を短くしました。見出しの高さは英語と日本語で同じです。
+
+### Fixed
+
+- A seed gives the same numbers as before. The one difference: `int` results that were above `max`, which can only happen with very large bounds, are now `max`. / 同じシードからは、これまでと同じ数が出ます。違うのは1点だけです。下限や上限がとても大きいときに `int` が `max` を超えて返していた値は、`max` になります。
+- The command line no longer drops items named like a property of every object, such as `constructor` or `toString`. / コマンドラインで、`constructor` や `toString` など、どのオブジェクトにもあるプロパティと同じ名前の項目が消えてしまう不具合を直しました。
+- `int` no longer returns one more than `max` when the bounds are very large, such as timestamps. / タイムスタンプのように下限や上限がとても大きい値のとき、`int` が `max` より1大きい数を返すことがあった不具合を直しました。
+- `useSeeded` no longer loops on a `NaN` seed, and `useDailySeed` finds the new day within a minute after a computer wakes. / `useSeeded` でシードが `NaN` のとき、再描画が止まらなくなる不具合を直しました。`useDailySeed` は、コンピューターがスリープから戻ったあと、1分以内に新しい日付に切り替わるようになりました。
+- These are now refused with a `RangeError` instead of giving a wrong answer or never returning: an infinite `limit` (`distinctBelow`), weights whose sum is not a finite number, and a weight above 0 with no item (`weightedPick`). / 次の値を指定すると、誤った結果を返したり処理が終わらなくなったりせず、`RangeError` を投げるようになりました。無限大の `limit`（`distinctBelow`）、合計が有限の数にならない重み、対応する項目がない0より大きい重み（`weightedPick`）。
+- `tane` ends quietly when the program reading it closes the pipe, as `head` does. / `head` のように出力先が途中でパイプを閉じても、`tane` がエラーを出さずに終了するようになりました。
+- `fillIn` leaves a brace such as `{toString}` as it is. / `fillIn` は、`{toString}` のような波括弧で囲まれた部分を置き換えず、そのまま残します。
+- Documentation: the picker example uses `group-count`; the demo no longer says a CSV can be pasted back; `drawSeed` no longer says every seed is equally likely; the README now says ES2021 is needed, and ES2022 for the picker element. / ドキュメントを直しました。選択ツールの例では `group-count` を使うようにしました。デモから、CSV を貼り付けて戻せるという説明を削除しました。`drawSeed` の「どのシードも同じ確率」という説明を改めました。必要な言語仕様は ES2021 で、選択ツールの要素には ES2022 が必要です。
 
 ## [1.4.1] - 2026-12-23
 
