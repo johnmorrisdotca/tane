@@ -3,7 +3,7 @@
 // command line are tested as plain data in src/cli.test.ts; this is the part
 // only a real process can show: the exit code, the two streams, standard
 // input, the environment.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import process from "node:process";
@@ -131,6 +131,17 @@ check(
 const plain = (text) => !text.includes(String.fromCharCode(27));
 check("no colour when piped", ["--today"], { code: 0, out: plain });
 check("NO_COLOR is honoured", ["--today"], { code: 0, out: plain }, { env: { NO_COLOR: "1" } });
+
+// A reader that has had enough closes the pipe while there is still much to write, as `head -1` does.
+const cut = await new Promise((done) => {
+  const child = spawn(process.execPath, [bin, "--seed", "1", "-n", "10000"], { env: bare });
+  let err = "";
+  child.stderr.on("data", (chunk) => (err += chunk));
+  child.stdout.once("data", () => child.stdout.destroy());
+  child.on("close", (code) => done({ code, err }));
+});
+if (cut.code !== 0 || cut.err !== "") failed += 1;
+console.log(`${cut.code === 0 && cut.err === "" ? "ok  " : "FAIL"} a closed pipe ends the run quietly`);
 
 if (failed > 0) {
   console.log(`${failed} failed`);

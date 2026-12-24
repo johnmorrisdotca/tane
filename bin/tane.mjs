@@ -22,6 +22,10 @@ const result = runCli(args, {
   colour: process.stdout.isTTY === true,
   locale: Intl.DateTimeFormat().resolvedOptions().locale,
 });
+// A reader that has had enough (`tane -n 10000 | head -1`) closes the pipe: that is not a fault.
+process.stdout.on("error", (error) => {
+  if (error.code !== "EPIPE") throw error;
+});
 if (result.out !== "") process.stdout.write(result.out);
 if (result.err !== "") process.stderr.write(result.err);
 process.exitCode = result.code;
