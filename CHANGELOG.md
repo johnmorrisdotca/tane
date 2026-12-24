@@ -8,6 +8,8 @@ result above `max` is now `max`.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-24
+
 ### Added
 
 - The demo has "Put it in your page": the code for the picker as HTML, ES module, React, Vue, Angular, Svelte or an iframe, using the seed and items on the page. / デモに「自分のページに入れる」を追加しました。ページのシードと項目を使って、HTML、ES モジュール、React、Vue、Angular、Svelte、iframe のコードをコピーできます。
@@ -199,7 +201,8 @@ always gave.
 - React hooks `useDailySeed` and `useSeeded`, from `@johnmorrisdotca/tane/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/johnmorrisdotca/tane/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/johnmorrisdotca/tane/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/tane/compare/v1.2.2...v1.3.0

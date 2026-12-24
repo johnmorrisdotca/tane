@@ -164,7 +164,7 @@ toCSV({ seed: 42, draws: 0 }, 2);            // the CSV below
 ```json
 {
   "format": 1,
-  "generator": "tane 1.4.1",
+  "generator": "tane 1.4.2",
   "algorithm": "mulberry32",
   "seed": 42,
   "draws": 4,

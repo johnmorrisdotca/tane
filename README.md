@@ -816,9 +816,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) を参照してください。
 
-The latest release, 1.4.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged, and lets an explicit seed of `1` take over from a host's picker stream.
+The latest release, 1.4.2, corrects small faults found in a review of all the code: the command line no longer drops items such as `constructor`, `int` never returns more than `max`, and `tane … | head -1` ends quietly. A seed gives the same numbers as before.
 
-最新リリースの 1.4.1 では、埋め込み先が乱数列を渡していても、シードに `1` を指定すればそのシードが使われるようにし、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+最新リリースの 1.4.2 では、コード全体を見直して見つかった小さな不具合を直しました。コマンドラインで `constructor` のような項目が消えなくなり、`int` が `max` より大きい数を返さなくなり、`tane … | head -1` がエラーを出さずに終わるようになりました。同じシードからは、これまでと同じ数が出ます。
 
 ## Licence / ライセンス
 
