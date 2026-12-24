@@ -29,6 +29,22 @@ it("keeps a generated value across renders and starts a fresh stream for a new s
   expect(result.current).toEqual(value);
 });
 
+it("renders once for a seed that is NaN", () => {
+  const { result, rerender } = renderHook(() => useSeeded(Number.NaN, (draw) => draw()));
+  rerender();
+  expect(result.current).toBe(0.26642920868471265);
+});
+
+it("finds the new day within a minute after the clock has jumped, as after a sleep", () => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.setSystemTime(new Date("2026-10-01T15:00:00Z"));
+  const { result } = renderHook(() => useDailySeed());
+  // The time of day moves on and the timers do not, which is what a sleeping machine does.
+  vi.setSystemTime(new Date("2026-10-02T07:00:00Z"));
+  act(() => vi.advanceTimersByTime(60_000));
+  expect(result.current.day).toBe("2026-10-02");
+});
+
 it("updates at midnight in the chosen zone and cancels the next timer on unmount", () => {
   vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
   vi.setSystemTime(new Date("2026-10-01T03:59:59.950Z"));

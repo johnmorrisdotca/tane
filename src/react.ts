@@ -54,7 +54,8 @@ export function useDailySeed(timeZone = "UTC"): DailySeed {
         return next.day === previous.day ? previous : next;
       });
       const wait = nextDayStart(new Date(), timeZone).getTime() - Date.now();
-      timer = setTimeout(schedule, Math.min(Math.max(wait, 0) + 50, 2 ** 31 - 1));
+      // Timers stand still while a machine sleeps, so the date is looked at again at least once a minute.
+      timer = setTimeout(schedule, Math.min(Math.max(wait, 0) + 50, 60_000));
     };
     schedule();
     return () => clearTimeout(timer);
@@ -87,7 +88,8 @@ export function useDailySeed(timeZone = "UTC"): DailySeed {
  */
 export function useSeeded<T>(seed: number, make: (random: Random) => T): T {
   const [held, setHeld] = useState(() => ({ seed, value: make(mulberry32(seed)) }));
-  if (held.seed !== seed) {
+  // Object.is, because NaN is not equal to itself and would be made again on every render.
+  if (!Object.is(held.seed, seed)) {
     const next = { seed, value: make(mulberry32(seed)) };
     setHeld(next);
     return next.value;
