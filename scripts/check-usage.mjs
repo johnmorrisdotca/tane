@@ -201,7 +201,8 @@ await step("cdn-unpkg", () =>
 );
 
 const embedPage = async (page) => {
-  if (!existsSync(at("site", "embed", "index.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
+  if (!existsSync(at("site", "embed", "index.html")))
+    throw new Error("site/ is not built: `pnpm test:usage` builds it");
   await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/tane");
 };
 await step("iframe", () =>
