@@ -26,7 +26,7 @@ Names that begin `cli` are the command line's; names that begin `page` are the s
 | `cliPositionBad` | “{part}” is not a position. One looks like tane:1:42:7 | 「{part}」は位置ではありません。例: tane:1:42:7 |
 | `pagePitch` | One seed, the same numbers everywhere. Type a seed and everything below follows it: on this device, on any other, and on a server. | 同じシードなら、どこでも同じ数になります。シードを入力すると、下のすべてがそれに従います。この端末でも、ほかの端末でも、サーバーでも同じです。 |
 | `pageName` | Tane is Japanese for a seed, the kind you plant. | 「種（たね）」は、植物の種を表す日本語です。 |
-| `pageNameLink` | About the name | 名前について（英語） |
+| `pageNameLink` | About the name | 名前について |
 | `pageSeed` | Seed | シード |
 | `pageSeedHint` | A whole number, or any words | 整数、または好きな言葉 |
 | `pageSeedNumber` | Seed {seed} | シード {seed} |

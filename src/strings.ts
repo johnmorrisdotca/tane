@@ -274,7 +274,7 @@ be predicted. Exit codes: 0 done, 1 what was asked for could not be done,
     pagePitch:
       "同じシードなら、どこでも同じ数になります。シードを入力すると、下のすべてがそれに従います。この端末でも、ほかの端末でも、サーバーでも同じです。",
     pageName: "「種（たね）」は、植物の種を表す日本語です。",
-    pageNameLink: "名前について（英語）",
+    pageNameLink: "名前について",
     pageSeed: "シード",
     pageSeedHint: "整数、または好きな言葉",
     pageSeedNumber: "シード {seed}",
