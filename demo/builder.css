@@ -80,28 +80,3 @@ kazoku-page-header {
   width: 104px;
   flex: none;
 }
-header .intro {
-  flex: 1 1 0;
-  min-height: 5.25rem;
-}
-header .name a {
-  white-space: nowrap;
-}
-@media (max-width: 1079px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 799px) {
-  header .intro {
-    min-height: 6.75rem;
-  }
-}
-@media (max-width: 480px) {
-  header .intro {
-    min-height: 8.25rem;
-  }
-  header nav a {
-    padding: 0 2px;
-  }
-}

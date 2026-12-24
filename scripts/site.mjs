@@ -62,7 +62,7 @@ const page = readFileSync("demo/index.html", "utf8")
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["tane.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["tane.css", "header.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
 const familyStyle = readFileSync(familyCssPath(), "utf8").trimEnd();
 const contrast = readFileSync("demo/contrast.css", "utf8");
 writeFileSync("site/family.css", `${familyStyle}\n\n${contrast}`);
