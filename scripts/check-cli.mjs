@@ -133,15 +133,21 @@ check("no colour when piped", ["--today"], { code: 0, out: plain });
 check("NO_COLOR is honoured", ["--today"], { code: 0, out: plain }, { env: { NO_COLOR: "1" } });
 
 // A reader that has had enough closes the pipe while there is still much to write, as `head -1` does.
-const cut = await new Promise((done) => {
-  const child = spawn(process.execPath, [bin, "--seed", "1", "-n", "10000"], { env: bare });
-  let err = "";
-  child.stderr.on("data", (chunk) => (err += chunk));
-  child.stdout.once("data", () => child.stdout.destroy());
-  child.on("close", (code) => done({ code, err }));
-});
-if (cut.code !== 0 || cut.err !== "") failed += 1;
-console.log(`${cut.code === 0 && cut.err === "" ? "ok  " : "FAIL"} a closed pipe ends the run quietly`);
+// Which error that gives is a matter of timing, so one run would not show them all.
+const cut = () =>
+  new Promise((done) => {
+    const child = spawn(process.execPath, [bin, "--seed", "1", "-n", "10000"], { env: bare });
+    let err = "";
+    child.stderr.on("data", (chunk) => (err += chunk));
+    child.stdout.once("data", () => child.stdout.destroy());
+    child.on("close", (code) => done(code === 0 && err === ""));
+  });
+let quiet = true;
+for (let round = 0; round < 10; round += 1) {
+  quiet = (await Promise.all([cut(), cut(), cut(), cut()])).every(Boolean) && quiet;
+}
+if (!quiet) failed += 1;
+console.log(`${quiet ? "ok  " : "FAIL"} a closed pipe ends the run quietly, 40 times`);
 
 if (failed > 0) {
   console.log(`${failed} failed`);
