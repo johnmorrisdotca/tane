@@ -12,34 +12,39 @@ import { fillIn, type TaneStrings } from "./strings.ts";
  */
 export const CLI_MAX_COUNT = 10_000;
 
-const FLAGS_WITH_VALUES: Record<string, string> = {
-  "-s": "seed",
-  "--seed": "seed",
-  "-n": "count",
-  "--count": "count",
-  "--skip": "skip",
-  "--int": "int",
-  "--sample": "sample",
-  "--derive": "derive",
-  "--zone": "zone",
-  "--at": "at",
-  "--lang": "lang",
-};
-const FLAGS: Record<string, string> = {
-  "--shuffle": "shuffle",
-  "--pick": "pick",
-  "--today": "today",
-  "-j": "json",
-  "--json": "json",
-  "--csv": "csv",
-  "--stdin": "stdin",
-  "--no-color": "noColour",
-  "--no-colour": "noColour",
-  "-h": "help",
-  "--help": "help",
-  "-v": "version",
-  "--version": "version",
-};
+// Maps, so that a word such as `constructor` is an item and not a name the table happens to have.
+const FLAGS_WITH_VALUES = new Map<string, string>(
+  Object.entries({
+    "-s": "seed",
+    "--seed": "seed",
+    "-n": "count",
+    "--count": "count",
+    "--skip": "skip",
+    "--int": "int",
+    "--sample": "sample",
+    "--derive": "derive",
+    "--zone": "zone",
+    "--at": "at",
+    "--lang": "lang",
+  }),
+);
+const FLAGS = new Map<string, string>(
+  Object.entries({
+    "--shuffle": "shuffle",
+    "--pick": "pick",
+    "--today": "today",
+    "-j": "json",
+    "--json": "json",
+    "--csv": "csv",
+    "--stdin": "stdin",
+    "--no-color": "noColour",
+    "--no-colour": "noColour",
+    "-h": "help",
+    "--help": "help",
+    "-v": "version",
+    "--version": "version",
+  }),
+);
 
 type Asked = {
   values: Record<string, string>;
@@ -62,16 +67,17 @@ export function sortArguments(args: readonly string[]): Asked {
       asked.items.push(...args.slice(i + 1));
       break;
     }
-    if (Object.hasOwn(FLAGS_WITH_VALUES, name)) {
+    const key = FLAGS_WITH_VALUES.get(name);
+    const flag = inline === undefined ? FLAGS.get(name) : undefined;
+    if (key !== undefined) {
       const value = inline ?? args[++i];
       if (value === undefined) {
         asked.wrong ??= { message: "cliNeeds", part: name };
         break;
       }
-      const key = FLAGS_WITH_VALUES[name] as string;
       if (key === "derive") asked.labels.push(value);
       else asked.values[key] = value;
-    } else if (Object.hasOwn(FLAGS, name) && inline === undefined) asked.flags.add(FLAGS[name] as string);
+    } else if (flag !== undefined) asked.flags.add(flag);
     // The first wrong option is the one reported; the rest are still read, so that the report comes in the language asked for.
     else if (arg.startsWith("-") && arg !== "-" && !/^-\d/.test(arg))
       asked.wrong ??= { message: "cliUnknown", part: arg };
