@@ -16,7 +16,6 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
-  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -28,9 +27,10 @@ import { chromium, webkit } from "@playwright/test";
 
 import { dailySeed, mulberry32, shuffled } from "../dist/index.js";
 
-const root = resolve(process.argv[2] ?? mkdtempSync(join(tmpdir(), "tane-frameworks-")));
-rmSync(root, { recursive: true, force: true });
-mkdirSync(root, { recursive: true });
+// A folder that is named is worked in, never emptied: the projects go into a new folder of their own inside it.
+const parent = resolve(process.argv[2] ?? tmpdir());
+mkdirSync(parent, { recursive: true });
+const root = mkdtempSync(join(parent, "tane-frameworks-"));
 const run = (cwd, command, args) =>
   execFileSync(command, args, {
     cwd,
