@@ -2,12 +2,55 @@
 import "../dist/element-define.js";
 import { parsePickerItems } from "../dist/element.js";
 import { embedDay } from "../dist/embed-day.js";
-const query=new URLSearchParams(location.search),picker=document.createElement("tane-picker");picker.setAttribute("size","medium");
-for(const[name,choices]of[["size",["small","medium","large"]],["theme",["auto","light","dark"]],["lang",["en","ja","fr"]],["mode",["pick","shuffle","groups"]]])if(choices.includes(query.get(name)))picker.setAttribute(name,query.get(name));
-const items=query.get("items");if(items!==null&&parsePickerItems(items)!==null)picker.setAttribute("items",items);
-for(const[name,min,max]of[["width",100,2000],["count",1,200],["group-count",1,20]]){const value=query.get(name);if(value!==null&&/^\d+$/.test(value)&&Number(value)>=min&&Number(value)<=max)picker.setAttribute(name,value);}
-const seed=query.get("seed");if(seed!==null&&seed.length<=200&&!/[\u0000-\u001f]/u.test(seed))picker.setAttribute("seed",seed);
-if(query.has("daily"))try{embedDay(query.get("daily"));picker.setAttribute("daily",query.get("daily"));}catch{/* Ignore an invalid day. */}
-if(query.has("controls")&&["","true","on","1","false","off","no","0"].includes(query.get("controls").toLowerCase()))picker.setAttribute("controls",query.get("controls"));const label=query.get("label");if(label!==null&&label.length<=200)picker.setAttribute("label",label);if(query.get("lang")==="ja")document.documentElement.lang="ja";
-for(const type of["tane-load","tane-pick","tane-error"])picker.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.prepend(picker);
+
+// An address is text from outside: only values the picker understands are passed on to it.
+const query = new URLSearchParams(location.search);
+const picker = document.createElement("tane-picker");
+picker.setAttribute("size", "medium");
+
+const choices = {
+  size: ["small", "medium", "large"],
+  theme: ["auto", "light", "dark"],
+  lang: ["en", "ja", "fr"],
+  mode: ["pick", "shuffle", "groups"],
+};
+for (const [name, allowed] of Object.entries(choices)) {
+  if (allowed.includes(query.get(name))) picker.setAttribute(name, query.get(name));
+}
+
+const items = query.get("items");
+if (items !== null && parsePickerItems(items) !== null) picker.setAttribute("items", items);
+
+const ranges = { width: [100, 2000], count: [1, 200], "group-count": [1, 20] };
+for (const [name, [min, max]] of Object.entries(ranges)) {
+  const value = query.get(name);
+  if (value !== null && /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max) picker.setAttribute(name, value);
+}
+
+const seed = query.get("seed");
+if (seed !== null && seed.length <= 200 && !/[\u0000-\u001f]/u.test(seed)) picker.setAttribute("seed", seed);
+
+if (query.has("daily")) {
+  try {
+    embedDay(query.get("daily"));
+    picker.setAttribute("daily", query.get("daily"));
+  } catch {
+    // A day that does not exist is left out, and the seed is used.
+  }
+}
+
+const switches = ["", "true", "on", "1", "false", "off", "no", "0"];
+if (query.has("controls") && switches.includes(query.get("controls").toLowerCase())) {
+  picker.setAttribute("controls", query.get("controls"));
+}
+const label = query.get("label");
+if (label !== null && label.length <= 200) picker.setAttribute("label", label);
+if (query.get("lang") === "ja") document.documentElement.lang = "ja";
+
+for (const type of ["tane-load", "tane-pick", "tane-error"]) {
+  picker.addEventListener(type, (event) => {
+    if (parent !== window) parent.postMessage({ type: event.type, detail: JSON.parse(JSON.stringify(event.detail)) }, "*");
+  });
+}
+document.body.prepend(picker);
 </script></body></html>
