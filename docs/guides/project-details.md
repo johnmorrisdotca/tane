@@ -64,12 +64,12 @@ page looks.
 
 Tane 自体は何も描画しません。コンポーネントやスタイルシートがないため、Tane 独自の外観設定はありません。その乱数で作るものの見た目は、ページ側で決まります。
 
-The demo page uses the shared source stylesheet, [`demo/family.css`](../../demo/family.css),
+The demo page uses the shared source stylesheet, [`family.css` from kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui),
 and [`demo/tane.css`](../../demo/tane.css). The site build adds
 [`demo/contrast.css`](../../demo/contrast.css) to the shared stylesheet for better
 contrast in the light theme. These custom properties control light and dark styles.
 
-デモページは共通のスタイルシート [`demo/family.css`](../../demo/family.css) と、[`demo/tane.css`](../../demo/tane.css) を使います。サイトのビルドでは、ライトテーマのコントラストを高めるために [`demo/contrast.css`](../../demo/contrast.css) を共通のスタイルシートに加えます。次のカスタムプロパティで、ライトとダークの見た目を調整できます。
+デモページは共通のスタイルシート [kazoku-ui の `family.css`](https://github.com/johnmorrisdotca/kazoku-ui) と、[`demo/tane.css`](../../demo/tane.css) を使います。サイトのビルドでは、ライトテーマのコントラストを高めるために [`demo/contrast.css`](../../demo/contrast.css) を共通のスタイルシートに加えます。次のカスタムプロパティで、ライトとダークの見た目を調整できます。
 
 | Property / プロパティ | What it colours or sizes / 色や大きさを変える箇所 | Light / ライト | Dark / ダーク |
 | --- | --- | --- | --- |

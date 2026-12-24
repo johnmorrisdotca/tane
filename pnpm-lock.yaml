@@ -15,8 +15,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: 1.10.2
-        version: 1.10.2(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^1.14.3
+        version: 1.17.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -383,8 +383,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.10.2':
-    resolution: {integrity: sha512-7WbttAl9iqmTKCgjIjlK+Jun4xY61FFuVphleFZuwhP3tKqUKWqbvx4OMWIZa9j+PPkShPl0GG81+8XXCMEg8A==}
+  '@johnmorrisdotca/kazoku-ui@1.17.0':
+    resolution: {integrity: sha512-kuUL66quxoOmR6iHonfx+NSuuPIk2yjZj81k5uJ7S3WN3uen8hg6XNy5DKWROJyJG7uKSlpvm7xiirXrA8uaVw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1274,7 +1274,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.10.2(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.17.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.0

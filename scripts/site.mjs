@@ -2,7 +2,7 @@
 // shared header and footer and this package's own body, its two stylesheets, and the compiled library.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-import { API_CSS, apiPage } from "./api.mjs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -11,7 +11,8 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tane";
@@ -39,6 +40,7 @@ const page = `<!doctype html>
 ${body}      ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page.js"></script>
   </body>
 </html>
@@ -47,9 +49,9 @@ ${body}      ${familyFooter({ id })}
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of ["tane.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
-const familyStyle = readFileSync("demo/family.css", "utf8");
+const familyStyle = readFileSync(familyCssPath(), "utf8").trimEnd();
 const contrast = readFileSync("demo/contrast.css", "utf8");
-writeFileSync("site/family.css", `${familyStyle.slice(familyStyle.indexOf("\n") + 1)}\n${contrast}`);
+writeFileSync("site/family.css", `${familyStyle}\n\n${contrast}`);
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("docs/spec-vectors.json", "site/spec-vectors.json");
 writeFileSync("site/index.html", page);
