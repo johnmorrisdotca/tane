@@ -91,7 +91,7 @@ The page follows the device's light or dark setting; `data-theme="light"` or
 `"dark"` on `<html>` forces one. To give a copy of the explorer another look,
 set the properties after the two stylesheets:
 
-ページは端末のライト・ダーク設定に従います。`<html>` に `data-theme="light"` または `data-theme="dark"` を指定すると固定できます。エクスプローラーのコピーの見た目を変えるには、2つのスタイルシートのあとでプロパティを指定してください。
+ページは端末のライト・ダーク設定に従います。`<html>` に `data-theme="light"` または `data-theme="dark"` を指定すると固定できます。エクスプローラーを複製して見た目を変えるには、2つのスタイルシートのあとでプロパティを指定してください。
 
 ```css
 :root { --felt: #23405a; --felt-deep: #162a3c; --accent: #d4a017; --radius: 8px; }
@@ -103,7 +103,7 @@ set the properties after the two stylesheets:
   type, for simulations that draw billions of numbers. They would be new
   functions; `mulberry32` stays as it is.
 
-  数十億個の数を引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
+  乱数を数十億回引くシミュレーション向けに、より多くの状態を持つ生成器（sfc32、xoshiro128**）を同じ `Random` 型で使えるようにします。新しい関数として加え、`mulberry32` はそのままです。
 - Weighted sampling from a table built once (the alias method), for heavy use.
 
   頻繁に使う場合に備え、1回だけ作ったテーブルから重み付きでサンプリングします（エイリアス法）。

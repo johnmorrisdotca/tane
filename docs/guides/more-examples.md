@@ -72,7 +72,7 @@ console.log(inBlock(freshSeed({ reserved: [DAILY] }), DAILY));   // → false
 
 `normal` draws from a bell curve (Box–Muller, two draws a number), for a height, a score or a wobble:
 
-`normal` は、釣り鐘形の分布から乱数を引きます（Box–Muller 法で、値1つにつき2回抽選します）。高さや点数、値を少し揺らすときに使えます。
+`normal` は、釣り鐘形の分布から乱数を引きます（Box–Muller 法で、値1つにつき2回抽選します）。身長や点数を作るときや、値に少しばらつきを付けるときに使えます。
 
 ```ts
 import { mulberry32, normal } from "@johnmorrisdotca/tane";

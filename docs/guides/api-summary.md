@@ -40,7 +40,7 @@ the two hooks.
 
 | Export / エクスポート | What it is / 内容 |
 | --- | --- |
-| `SEED_MOST` | 2147483647, the largest seed that travels / 持ち運べる最大のシードは 2147483647 |
+| `SEED_MOST` | 2147483647, the largest seed that travels / やり取りできるシードの最大値は 2147483647 |
 | `type SeedBlock` | `{ from, size }`: seeds from `from` up to, not including, `from + size` / `{ from, size }` は `from` 以上 `from + size` 未満のシードの範囲 |
 | `type DrawSeedOptions` | `{ most?, reserved? }` |
 | `isSeed(value, most?)` | whether a value read from outside is a whole number from 1 to `most` / 外部から読み取った値が1以上 `most` 以下の整数かどうか |
@@ -57,7 +57,7 @@ the two hooks.
 | `type DayKey` | a date written `YYYY-MM-DD` / `YYYY-MM-DD` で表した日付 |
 | `dayKey(at, timeZone?)` | the day a moment falls on / 指定した時刻が属する日付 |
 | `dailySeed(at, timeZone?)` | that day as a number / その日付を表す数 |
-| `isDayKey(text)` | whether a text is a real date written that way / 指定した形式で書かれた実在の日付かどうか |
+| `isDayKey(text)` | whether a text is a real date written that way / `YYYY-MM-DD` の形式で書かれた実在の日付かどうか |
 | `addDays(day, by)` | the day so many days on, or back / 指定した日数だけ先、または前の日付 |
 | `daysBetween(from, to)` | how many days `to` is after `from` / `to` が `from` の何日後か |
 | `nextDayStart(at, timeZone?)` | the moment the day next turns / 次に日付が変わる時刻 |
@@ -72,7 +72,7 @@ the two hooks.
 | `type StreamPosition` | `{ seed, draws }` |
 | `type SavedStream` | the object `toJSON` writes / `toJSON` が書き出すオブジェクト |
 | `type CountedRandom` | a `Random` with `seed`, `draws` and `position()` / `seed`、`draws`、`position()` を持つ `Random` |
-| `counted(seed, draws?)` | a stream that counts its draws / 数を引いた回数を数える乱数列 |
+| `counted(seed, draws?)` | a stream that counts its draws / 乱数を引いた回数を数える乱数列 |
 | `randomAt(seed, draws?)` | a stream that starts so many draws in / 指定した回数だけ引いた位置から始まる乱数列 |
 | `stateAt(seed, draws?)` | the generator's state at that position / 指定した位置での生成器の状態 |
 | `savedStream(position)` | the position as the object `toJSON` writes / 位置を `toJSON` が書き出す形のオブジェクトにしたもの |

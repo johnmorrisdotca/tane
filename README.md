@@ -134,11 +134,11 @@ Or with nothing to install, [try a seed in the explorer](https://johnmorrisdotca
 - **A position you can keep.** A stream's whole state is its seed and how many
   numbers have been drawn. `counted` keeps the count, `randomAt` picks a stream
   up at any draw in one step, and the position is written as text, JSON or CSV.
-  <br>**位置を保存できる。** 乱数列の状態は、シードと、これまでに数を引いた回数で決まります。`counted` は回数を数え、`randomAt` なら任意の位置からすぐに再開できます。位置はテキスト、JSON、CSV で書き出せます。
+  <br>**位置を保存できる。** 乱数列の状態は、シードと、これまでに乱数を引いた回数で決まります。`counted` は回数を数え、`randomAt` なら任意の位置からすぐに再開できます。位置はテキスト、JSON、CSV で書き出せます。
 - **Seeds that travel.** Seeds are whole numbers from 1 to 2³¹ − 1, safe in an
   address or JSON. Keep ranges aside as *seed blocks* (the daily puzzles, a
   weekly event) and draw fresh seeds that never land in one.
-  <br>**持ち運べるシード。** シードは1から2³¹ − 1までの整数で、アドレスや JSON に入れられます。日替わりパズルや毎週のイベント用に範囲を *シードブロック* として取り置きし、新しいシードをそこに含まれない範囲から引くことができます。
+  <br>**やり取りできるシード。** シードは1から2³¹ − 1までの整数で、アドレスや JSON に入れられます。日替わりパズルや毎週のイベント用に範囲を *シードブロック* として取り置きし、新しいシードをそこに含まれない範囲から引くことができます。
 - **One seed a day.** `dailySeed(date)` is the date as a number: 2026-09-30 is
   20260930. UTC by default, or the midnight of any IANA time zone, with
   calendar arithmetic that daylight saving cannot fool.
@@ -426,7 +426,7 @@ console.log(dailySeed(new Date("2026-10-06T03:30:00Z"), "America/Toronto"));    
 
 A stream's whole state is its seed and how many numbers have been drawn, so a saved game is one line of text, and a stream can be picked up at any draw in one step:
 
-乱数列の状態はシードと、数を引いた回数で決まります。そのためゲームをテキスト1行で保存し、乱数列の任意の位置から1ステップで再開できます。
+乱数列の状態はシードと、乱数を引いた回数で決まります。そのためゲームをテキスト1行で保存し、乱数列の任意の位置から1ステップで再開できます。
 
 ```ts
 import { counted, fromText, randomAt, toText } from "@johnmorrisdotca/tane";
@@ -468,6 +468,11 @@ The second prints today's order by Tokyo's midnight, so its output is not fixed 
 | [Command-line reference / コマンドラインのリファレンス](docs/guides/command-line.md) | Find options and examples for the command line.<br>コマンドラインのオプションと使用例を確認できます。 |
 | [API summary / API の概要](docs/guides/api-summary.md) | See the exports by module.<br>モジュールごとのエクスポートを確認できます。 |
 | [Project details / プロジェクトで使うときの詳細](docs/guides/project-details.md) | Read about plain HTML, developer features, theming, the roadmap and the source tree.<br>HTML だけで使う例、開発に役立つ点、見た目の設定、今後の予定、ソースの構成を確認できます。 |
+| [A script tag from a CDN / CDN のスクリプトタグ](docs/guides/html-and-cdn.md) | A seeded shuffle in one HTML file.<br>HTML ファイル1つで、シード付きのシャッフルを表示します。 |
+| [Embed in an iframe / iframe で埋め込む](docs/guides/embed-in-an-iframe.md) | Put the picker in any page.<br>選択ツールを好きなページに置きます。 |
+| [Vite and webpack / Vite と webpack](docs/guides/bundlers.md) | Use the package with a bundler.<br>バンドラーを使うプロジェクトで使います。 |
+| [In a framework / フレームワークで使う](docs/guides/frameworks.md) | React, Vue, Svelte and Angular.<br>React、Vue、Svelte、Angular の例です。 |
+| [TypeScript and Node / TypeScript と Node](docs/guides/typescript-and-node.md) | Types, and draws on a server.<br>型と、サーバーでの抽選を確認できます。 |
 
 Find the other guides, including Japanese editions, on the [documentation site](https://johnmorrisdotca.github.io/tane/docs/).
 
@@ -514,7 +519,7 @@ is refused by name.
 | Limit / 制限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
 | A generator's seed<br>生成器のシード | any whole number, read modulo 2³²<br>任意の整数を2³²で割った余りとして読み取ります | |
-| A seed that travels<br>持ち運べるシード | 1 to 2,147,483,647 | `SEED_MOST` |
+| A seed that travels<br>やり取りできるシード | 1 to 2,147,483,647 | `SEED_MOST` |
 | The stream's period<br>乱数列の周期 | 4,294,967,296 draws, then it repeats<br>4,294,967,296回引くと繰り返します | |
 | Text `seedFrom` reads as a number<br>`seedFrom` が数として読む文字列 | 1 to 10 digits, up to 4,294,967,295<br>1〜10桁で、最大4,294,967,295です | |
 | Rows of CSV at once<br>一度に出力する CSV の行数 | 100,000 | `MAX_CSV_ROWS` |

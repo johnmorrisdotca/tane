@@ -80,7 +80,7 @@ the text "3" are different parts.
 
 ゲームの部分ごとに乱数列を分ければ、ダイスを何回振ってもカードの並びは変わりません。ラベルには文字列か整数を使えます。数値の 3 と文字列の "3" は別の部分になります。
 
-## Seeds that travel / 持ち運べるシード
+## Seeds that travel / やり取りできるシード
 
 ```ts
 import { checkBlocks, drawSeed, freshSeed, inBlock, isSeed, mulberry32, SEED_MOST } from "@johnmorrisdotca/tane";
@@ -140,7 +140,7 @@ daylight saving is still one day.
 A stream's position is its seed and how many numbers have been drawn from it.
 That is all there is to keep, and it is written three ways.
 
-乱数列の位置は、シードと、そこから数を引いた回数です。保存に必要なのはこの2つだけで、3つの形式で書き出せます。
+乱数列の位置は、シードと、そこから乱数を引いた回数です。保存に必要なのはこの2つだけで、3つの形式で書き出せます。
 
 ```ts
 import { counted, fromJSON, fromText, randomAt, shuffled, toCSV, toJSON, toText } from "@johnmorrisdotca/tane";
@@ -182,7 +182,7 @@ draw,value,state
 | `generator` | what wrote it, for people / 何が書き出したかを人が確認するための情報 |
 | `algorithm` | `"mulberry32"` |
 | `seed` | the seed, as an unsigned 32-bit integer / 符号なし32ビット整数のシード |
-| `draws` | how many numbers have been drawn / 数を引いた回数 |
+| `draws` | how many numbers have been drawn / 乱数を引いた回数 |
 | `state` | the generator's state at that position, as a check / 検証に使う、その位置での生成器の状態 |
 
 **Nothing read is trusted.** `fromJSON` and `fromText` give back a position or
