@@ -148,6 +148,7 @@ src/
 ├── save.ts     a stream's position written down and read back, as text, JSON or CSV
 ├── strings.ts  every word Tane says to a person, in English and Japanese
 ├── strings-fr.data.ts  the same words in French
+├── cli-arguments.ts  the command line's words sorted into options and items
 ├── cli.ts      the command line as a pure function: arguments in, text and an exit code out
 ├── react.ts    the "/react" entry: hooks for today's seed and for a seeded stream
 └── version.ts  the version of this package, as package.json has it
