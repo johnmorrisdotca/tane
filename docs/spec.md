@@ -77,14 +77,16 @@ others. `r` is one number from the stream.
 | Function | What it computes | Draws |
 | --- | --- | --- |
 | `below(n)` | `floor(r × n)` | 1 |
-| `int(min, max)` | `floor(min + r × (max − min + 1))` | 1 |
+| `int(min, max)` | `min(max, floor(min + r × (max − min + 1)))` | 1 |
 | `float(min, max)` | `min + r × (max − min)` | 1 |
 | `chance(p)` | `r < p` | 1 |
 | `pick(items)` | `items[floor(r × length)]` | 1 |
 | `weightedIndex(weights)` | see below | 1 |
 | `normal(mean, spread)` | see below | 2 |
 
-All of it is double-precision arithmetic, done in the order written.
+All of it is double-precision arithmetic, done in the order written. The `min`
+in `int` matters only for large bounds, where the sum can round up to
+`max + 1`.
 
 **Shuffle** (Fisher–Yates, from the end). For `i` from `length − 1` down to 1:
 draw `r`, let `j = floor(r × (i + 1))`, and swap the items at `i` and `j`. A
@@ -102,7 +104,8 @@ have been kept (or `limit`, if that is fewer): draw `r`, let
 answer is in the order kept. The number of draws depends on the stream.
 
 **weightedIndex**. Let `total` be the sum of the weights, added in order. If
-`total ≤ 0` the answer is 0 and **nothing is drawn**. Otherwise draw `r`, let
+`total ≤ 0` the answer is 0 and **nothing is drawn**. A total that is not a
+finite number is refused. Otherwise draw `r`, let
 `roll = r × total`, and for each index in order subtract its weight from
 `roll`; the answer is the first index at which `roll ≤ 0`, or the last index
 if none is.

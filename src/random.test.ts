@@ -84,8 +84,7 @@ describe("step", () => {
 
 describe("hashSeed", () => {
   it("is fixed for a text, and unsigned 32-bit", () => {
-    expect(hashSeed("")).toBe(hashSeed(""));
-    expect(hashSeed("room-7")).toBe(hashSeed("room-7"));
+    expect(hashSeed("room-7")).toBe(948657874);
     for (const text of ["", "a", "room-7", "種", "2026-09-30"]) {
       const value = hashSeed(text);
       expect(Number.isInteger(value) && value >= 0 && value < 2 ** 32).toBe(true);

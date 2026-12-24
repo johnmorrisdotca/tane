@@ -49,6 +49,11 @@ describe("below and int", () => {
     for (const count of counts.values()) expect(Math.abs(count - 10_000)).toBeLessThan(500);
   });
 
+  it("stay inside bounds so large that adding the draw rounds up", () => {
+    const highest = scripted([1 - 2 ** -32]);
+    for (const min of [1_700_000_000_000, 2 ** 52, -(2 ** 52)]) expect(int(highest, min, min + 5)).toBe(min + 5);
+  });
+
   it("refuse a range with nothing in it", () => {
     expect(() => below(mulberry32(1), 0)).toThrow(RangeError);
     expect(() => below(mulberry32(1), 1.5)).toThrow(RangeError);
@@ -143,6 +148,18 @@ describe("distinctBelow", () => {
     expect(distinctBelow(mulberry32(99), 5, 10)).toEqual([2, 8, 5, 6, 0]);
   });
 
+  it("refuses a limit that is infinite, rather than drawing for ever", () => {
+    let drawn = 0;
+    const random = () => {
+      drawn += 1;
+      if (drawn > 1000) throw new Error("still drawing");
+      return 0.5;
+    };
+    expect(() => distinctBelow(random, 3, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+    expect(distinctBelow(random, 0, Number.POSITIVE_INFINITY)).toEqual([]);
+    expect(distinctBelow(random, 3, Number.NaN)).toEqual([]);
+  });
+
   it("stops at the limit", () => {
     expect(distinctBelow(mulberry32(1), 20, 4).sort()).toEqual([0, 1, 2, 3]);
   });
@@ -162,6 +179,21 @@ describe("weighted draws", () => {
     const random = mulberry32(12);
     for (let i = 0; i < 1000; i += 1) expect(weightedIndex(random, [0, 1, 0])).toBe(1);
     expect(weightedIndex(random, [0, 0])).toBe(0);
+  });
+
+  it("refuse weights whose sum is not a finite number", () => {
+    for (const weights of [
+      [Number.NaN, 1],
+      [Number.POSITIVE_INFINITY, 1],
+      [1e308, 1e308],
+    ]) {
+      expect(() => weightedIndex(mulberry32(1), weights), String(weights)).toThrow(RangeError);
+    }
+  });
+
+  it("weightedPick refuses a weight above 0 with no item, so it never hands back nothing", () => {
+    expect(() => weightedPick(scripted([0.99]), ["x"], [1, 1])).toThrow(RangeError);
+    expect(weightedPick(scripted([0.99]), ["x", "y"], [1, 1, 0])).toBe("y");
   });
 
   it("weightedPick returns the item", () => {

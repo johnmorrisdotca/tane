@@ -48,7 +48,8 @@ export function int(random: Random, min: number, max: number): number {
   checkInteger("min", min);
   checkInteger("max", max);
   if (max < min) throw new RangeError(`tane: int(${min}, ${max}) has no integers`);
-  return Math.floor(min + random() * (max - min + 1));
+  // With large bounds the sum can round up to max + 1.
+  return Math.min(max, Math.floor(min + random() * (max - min + 1)));
 }
 
 /** A number in [min, max): one draw.
@@ -195,6 +196,7 @@ export function sample<T>(random: Random, items: readonly T[], count: number): T
  * ```
  */
 export function distinctBelow(random: Random, count: number, limit: number): number[] {
+  if (limit === Number.POSITIVE_INFINITY && count > 0) throw new RangeError("tane: the limit must not be infinite");
   const drawn: number[] = [];
   while (drawn.length < Math.min(count, limit)) {
     const candidate = Math.floor(random() * limit);
@@ -206,6 +208,7 @@ export function distinctBelow(random: Random, count: number, limit: number): num
 /**
  * An index into `weights`, each chosen in proportion to its weight: one draw.
  * Weights must not be negative; a list whose weights sum to nothing gives 0.
+ * Throws when the sum is not a finite number.
  *
  * @param random - A random source returning values in [0, 1).
  * @param weights - Nonnegative weights in the same order as the corresponding items.
@@ -221,6 +224,8 @@ export function distinctBelow(random: Random, count: number, limit: number): num
 export function weightedIndex(random: Random, weights: readonly number[]): number {
   const total = weights.reduce((sum, weight) => sum + weight, 0);
   if (total <= 0) return 0;
+  if (!(total < Number.POSITIVE_INFINITY))
+    throw new RangeError(`tane: the weights must have a finite sum, not ${total}`);
   let roll = random() * total;
   for (let i = 0; i < weights.length; i += 1) {
     roll -= weights[i] as number;
@@ -245,6 +250,10 @@ export function weightedIndex(random: Random, weights: readonly number[]): numbe
  */
 export function weightedPick<T>(random: Random, items: readonly T[], weights: readonly number[]): T {
   if (items.length === 0) throw new RangeError("tane: cannot pick from an empty list");
+  for (let i = items.length; i < weights.length; i += 1) {
+    if ((weights[i] as number) > 0)
+      throw new RangeError(`tane: weight ${i + 1} has no item; there are ${items.length}`);
+  }
   return items[weightedIndex(random, weights)] as T;
 }
 
