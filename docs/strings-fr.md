@@ -24,7 +24,7 @@ Names that begin `cli` are the command line's; names that begin `page` are the s
 | `cliToday` | {seed}  {day} ({zone}) | {seed}  {day} ({zone}) |
 | `cliNext` | next at {time} | prochain changement à {time} |
 | `cliPositionBad` | “{part}” is not a position. One looks like tane:1:42:7 | « {part} » n'est pas une position. Une position ressemble à tane:1:42:7 |
-| `pagePitch` | One seed, the same numbers everywhere. Type a seed and everything below follows it: on this device, on any other, and on a server. | Une graine, les mêmes nombres partout. Saisissez une graine et tout ce qui suit en découle : sur cet appareil, sur n'importe quel autre et sur un serveur. |
+| `pagePitch` | One seed gives the same numbers on every device and every server. | Une graine, les mêmes nombres partout. Saisissez une graine et tout ce qui suit en découle : sur cet appareil, sur n'importe quel autre et sur un serveur. |
 | `pageName` | Tane is Japanese for a seed, the kind you plant. | Tane veut dire « graine » en japonais, celle qu'on sème. |
 | `pageNameLink` | About the name | À propos du nom (en anglais) |
 | `pageSeed` | Seed | Graine |

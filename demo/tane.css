@@ -171,15 +171,50 @@
   min-height: 1.2em;
 }
 
-/* Reserve the same navigation space in English and Japanese. */
-header nav a[data-say="pageDocs"],
-header nav a[data-say="pageApi"] {
-  justify-content: center;
-  flex: none;
+kazoku-page-header {
+  margin-bottom: 12px;
 }
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
+.card {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
-header nav a[data-say="pageApi"] {
-  inline-size: 7rem;
+.card h2 {
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.card ~ kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
+}
+
+/* The header is the same height in English and in Japanese. */
+header .intro {
+  flex: 1 1 0;
+  min-height: 5.25rem;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1079px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 799px) {
+  header .intro {
+    min-height: 6.75rem;
+  }
+}
+@media (max-width: 480px) {
+  header .intro {
+    min-height: 8.25rem;
+  }
+  header nav a {
+    padding: 0 2px;
+  }
 }

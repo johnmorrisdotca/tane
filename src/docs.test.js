@@ -519,7 +519,7 @@ describe("the family's look", () => {
   });
 
   it("the site script uses the family's header and footer", () => {
-    const site = readFileSync("scripts/site.mjs", "utf8");
+    const site = readFileSync("scripts/site.mjs", "utf8") + readFileSync("demo/index.html", "utf8");
     for (const part of [
       "familyHead(",
       "familyHeader(",
@@ -598,7 +598,7 @@ describe("the README's accessibility", () => {
   it("says what the explorer's source does: labelled regions, a live seed, a tab list that says which is selected, an invalid paste, a status", () => {
     const section = readme.slice(readme.indexOf("## Accessibility"), readme.indexOf("## Browser and runtime support"));
     expect(section.length).toBeGreaterThan(400);
-    const body = readFileSync("demo/body.html", "utf8");
+    const body = readFileSync("demo/index.html", "utf8");
     expect(body).toContain('aria-live="polite"');
     expect(body).toContain('aria-labelledby="numbers-title"');
     expect(body).toContain('role="tablist"');

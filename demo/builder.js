@@ -9,7 +9,7 @@ const words = {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
     pageApi: "API",
-    pitch: "Choose a list and seed, preview a pick or groups and copy the embed code.",
+    pitch: "Choose a list and a seed, then copy the embed code.",
     name: "Tane means seed in Japanese.",
     nameLink: "About the name",
     foot: "The setup link includes the list. The embed saves nothing.",
@@ -25,8 +25,8 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch: "一覧とシードを選び、選択やグループのプレビューを確認して、ページに埋め込むコードをコピーできます。",
+    pageApi: "API",
+    pitch: "一覧とシードを選んで、埋め込みコードをコピーできます。",
     name: "「種」は英語の seed に当たる日本語です。",
     nameLink: "名前について",
     foot: "設定のリンクには一覧が入ります。埋め込みは何も保存しません。",
@@ -170,7 +170,7 @@ function estimatedHeight(settings) {
   const lines = items.map((item) => Math.max(1, Math.ceil([...item].length / 14))).sort((a, b) => b - a);
   const used = mode === "pick" ? lines.slice(0, Number(settings.count ?? 1)) : lines;
   return (
-    212 +
+    240 +
     used.reduce((sum, n) => sum + n, 0) * 29 +
     (mode === "groups" ? Math.min(Number(settings["group-count"] ?? 2), items.length) * 80 : 0)
   );
