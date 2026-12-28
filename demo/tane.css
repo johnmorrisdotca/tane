@@ -1,7 +1,6 @@
 /* Tane's own: the seed explorer. Everything shared is in family.css, loaded before this. */
 :root {
-  --intro-room: 11rem;
-  --intro-room-wide: 7.25rem;
+  --intro-room: 12.5rem;
 }
 
 /* The seed, on the felt. */

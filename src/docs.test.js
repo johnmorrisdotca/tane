@@ -515,7 +515,7 @@ describe("the family's look", () => {
         if (darkCell === "the same") expect(value(dark, property), `${property} in the dark`).toBeUndefined();
       });
     }
-    expect(seen).toBe(19);
+    expect(seen).toBe(18);
   });
 
   it("the site script uses the family's header and footer", () => {

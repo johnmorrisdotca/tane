@@ -1,5 +1,6 @@
 // What every demo test starts from: the built demo in `site/`, served to the
 // page without a port, with the clock set, and the explorer's state read off the page.
+import { Buffer } from "node:buffer";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,8 @@ const TYPES = {
   ".png": "image/png",
   ".webp": "image/webp",
 };
+
+const PICTURE = Buffer.from("UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAgA0JaQAA3AA/vuUAAA=", "base64");
 
 /** The moment every test runs at: 1 October 2026 in UTC, still 30 September in Toronto. */
 export const NOW = new Date("2026-10-01T03:30:00Z");
@@ -32,6 +35,8 @@ export async function serve(page) {
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
+  // The pictures of the other packages come from kazoku-ui's site; a test draws nothing there.
+  await page.route(/\/cards\/.+\.webp$/, (route) => route.fulfill({ body: PICTURE, contentType: "image/webp" }));
 }
 
 /** Open the demo with a query, and collect anything the page complains of. */
@@ -47,6 +52,12 @@ export async function open(page, query = "") {
 }
 
 export const at = (id) => `[data-testid="${id}"]`;
+
+/** Open one of the page's tabs. */
+export async function openTab(page, id) {
+  await tap(page, `#tab-${id}`);
+  await expect(page.locator(`#${id}`)).toBeVisible();
+}
 
 /** Tap, as a finger would where the page is touched and as a mouse where it is not. */
 export async function tap(page, selector) {
@@ -99,7 +110,7 @@ export function state(page) {
       pageWidth: document.documentElement.scrollWidth,
       windowWidth: window.innerWidth,
       // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets.
-      small: all("main button, main input, main summary, nav a, footer .family a")
+      small: all("main button, main input, main summary, header nav a")
         .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < finger || box(e).width < finger))
         .map((e) => `${e.dataset.testid ?? e.textContent}: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`),
       // Anything that pokes out of the page sideways.

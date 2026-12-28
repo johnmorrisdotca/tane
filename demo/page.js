@@ -98,7 +98,7 @@ function draw() {
     }),
   );
   $("position").textContent = fillIn(t().pagePosition, { draws: position.draws });
-  $("more").disabled = state.shown >= MOST_ROWS;
+  $("more-draws").disabled = state.shown >= MOST_ROWS;
 
   // A shuffle and a pick, each from the seed's own start.
   const items = state.items.split(/[\s,]+/).filter((item) => item !== "");
@@ -132,7 +132,7 @@ function draw() {
   query.set("seed", state.typed.trim());
   if (state.items !== ITEMS) query.set("items", state.items);
   if (position.draws !== 5) query.set("draws", position.draws);
-  history.replaceState(null, "", `?${query}`);
+  history.replaceState(null, "", `?${query}${location.hash}`);
 }
 
 function tick() {
@@ -174,7 +174,7 @@ $("items").addEventListener("input", () => {
 $("today").addEventListener("click", () => setSeed(dailySeed(new Date())));
 $("fresh").addEventListener("click", () => setSeed(freshSeed()));
 $("share").addEventListener("click", () => copy($("share"), location.href, "pageCopyLink"));
-$("more").addEventListener("click", () => {
+$("more-draws").addEventListener("click", () => {
   state.shown = Math.min(MOST_ROWS, state.shown + 10);
   draw();
 });

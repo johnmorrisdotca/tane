@@ -8,6 +8,10 @@ result above `max` is now `max`.
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [1.4.2] - 2026-12-24
 
 ### Added
@@ -201,7 +205,8 @@ always gave.
 - React hooks `useDailySeed` and `useSeeded`, from `@johnmorrisdotca/tane/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.3...HEAD
+[1.4.3]: https://github.com/johnmorrisdotca/tane/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/johnmorrisdotca/tane/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/johnmorrisdotca/tane/compare/v1.3.1...v1.4.0
