@@ -85,7 +85,7 @@ contrast in the light theme. These custom properties control light and dark styl
 | `--gold`, `--gold-ink` | a badge / バッジ | `#e0b43b`, `#1f2320` | the same / 同じ |
 | `--radius` | the corners of panels / パネルの角 | `16px` | |
 | `--font`, `--mono` | the type: the system's own, and its monospace / 書体。システムの標準書体と等幅書体 | | |
-| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing / 言語を切り替えても配置がずれないように、ヘッダーの文章のために確保するスペース | `11rem`, `7.25rem` | |
+| `--intro-room` | room kept for the header's words, so that changing language moves nothing / 言語を切り替えても配置がずれないように、ヘッダーの文章のために確保するスペース | `12.5rem` | |
 
 The page follows the device's light or dark setting; `data-theme="light"` or
 `"dark"` on `<html>` forces one. To give a copy of the explorer another look,

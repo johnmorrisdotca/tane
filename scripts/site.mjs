@@ -1,6 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the page, put together from the family's
 // shared header and footer and this package's own body, its two stylesheets, and the compiled library.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import process from "node:process";
 
 import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
@@ -11,6 +12,7 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
@@ -37,6 +39,12 @@ const EMBED_CREDITS = pageCreditsHtml(
   { en: ["Made with the Tane package (MIT)."], ja: ["Tane パッケージ（MIT）で作っています。"] },
   { href: "https://johnmorrisdotca.github.io/tane/", embed: true },
 );
+const footer = familyFooter({
+  id,
+  credits: "The numbers, draws and code are the Tane package's own, under the MIT licence.",
+  creditsJa: "乱数、抽選の結果、コードは、Tane パッケージ独自のものです（MITライセンス）。",
+  cards: process.env.FAMILY_CARDS,
+});
 const parts = {
   head: `${familyHead({ id, title: "Tane 種 — Seeded random numbers for JavaScript", description: "Type a seed and see its first numbers, a shuffle and today's seed: the same on every device and every server. A seeded random number generator for games, daily puzzles and tests. Free and open source.", ogTitle: "Tane 種 — Seeded random numbers for JavaScript", ogDescription: "One seed, the same numbers everywhere." })}
     ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}
@@ -49,20 +57,20 @@ const parts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   scripts: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page.js"></script>
     <script type="module" src="page-frame.js"></script>`,
 };
-const page = readFileSync("demo/index.html", "utf8")
-  .replace("<!--frame:header-->", () => headerOf("Seeded random numbers", "シード付きの乱数"))
-  .replace("<!--frame:credits-->", () => CREDITS)
-  .replace(/<!--family:([a-z]+)-->/g, (_match, key) => parts[key]);
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8").replace(/<!--family:([a-z]+)-->/g, (match, key) => parts[key] ?? match),
+  { id, api: "api.html", cards: process.env.FAMILY_CARDS },
+);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["tane.css", "header.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["tane.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
 const familyStyle = readFileSync(familyCssPath(), "utf8").trimEnd();
 const contrast = readFileSync("demo/contrast.css", "utf8");
 writeFileSync("site/family.css", `${familyStyle}\n\n${contrast}`);
@@ -73,7 +81,7 @@ writeFileSync("site/index.html", page);
 publishThumbnails(".", "site");
 // The API reference, made from the source: every export of every entry point.
 writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Tane", icon }));
+writeFileSync("site/api.html", apiPage({ id, name: "Tane", icon, footer }));
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
@@ -95,7 +103,7 @@ const builderParts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`,
