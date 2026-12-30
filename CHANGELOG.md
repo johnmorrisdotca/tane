@@ -8,6 +8,8 @@ result above `max` is now `max`.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
 - The embed builder puts all nine code tabs, Copy code, Copy a link and Start again together. It also links to the picker and the docs and shows the licence. / 埋め込みビルダーで、9つのコードのタブと「コードをコピー」「この選択ツールへのリンクをコピー」「最初からやり直す」をまとめました。選択ツールとドキュメントへのリンク、ライセンスも表示します。
 
 ## [1.4.3] - 2026-12-28
@@ -207,7 +209,8 @@ always gave.
 - React hooks `useDailySeed` and `useSeeded`, from `@johnmorrisdotca/tane/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tane/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/johnmorrisdotca/tane/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/johnmorrisdotca/tane/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/johnmorrisdotca/tane/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/johnmorrisdotca/tane/compare/v1.4.0...v1.4.1
