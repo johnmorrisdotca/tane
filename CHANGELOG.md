@@ -8,7 +8,7 @@ result above `max` is now `max`.
 
 ## [Unreleased]
 
-- The embed builder puts all nine code tabs, Copy code, Copy a link and Start again together. It also links to the picker and the docs and shows the licence. / 埋め込みビルダーで、9つのコードタブと「コードをコピー」「この選択ツールへのリンクをコピー」「最初からやり直す」をまとめました。選択ツールとドキュメントへのリンク、ライセンスも表示します。
+- The embed builder puts all nine code tabs, Copy code, Copy a link and Start again together. It also links to the picker and the docs and shows the licence. / 埋め込みビルダーで、9つのコードのタブと「コードをコピー」「この選択ツールへのリンクをコピー」「最初からやり直す」をまとめました。選択ツールとドキュメントへのリンク、ライセンスも表示します。
 
 ## [1.4.3] - 2026-12-28
 
