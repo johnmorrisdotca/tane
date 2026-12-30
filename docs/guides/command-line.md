@@ -60,7 +60,7 @@ b
 $ tane --seed 42 --int 1..6 -n 5 --json
 {
   "format": 1,
-  "generator": "tane 1.4.3",
+  "generator": "tane 1.5.0",
   "seed": 42,
   "skipped": 0,
   "min": 1,
