@@ -183,6 +183,14 @@ function estimatedHeight(settings) {
 }
 const panel = document.getElementById("bld-embed");
 const copy = panel.shadowRoot.querySelector("[part=copy]");
+// The panel can disable Copy during this click when it finishes a pending edit.
+copy.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled) event.stopImmediatePropagation();
+  },
+  true,
+);
 const builder = familyEmbedBuilder({
   id: "tane",
   packageName: "@johnmorrisdotca/tane",
@@ -209,9 +217,14 @@ const builder = familyEmbedBuilder({
   },
   code: ({ maker, format, settings }) => {
     copy.disabled = problem(settings) !== null;
-    if (copy.disabled) return null;
+    if (copy.disabled) {
+      panel.openHref = "";
+      return null;
+    }
+    const frame = { ...settings, lang: settings.lang ?? page.lang };
+    panel.openHref = builder.embedAddress(options, frame, maker);
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, frame);
     return undefined;
   },
 });

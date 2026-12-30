@@ -3,18 +3,20 @@ import { serve, tap } from "./demo.mjs";
 
 const codeSelector = "#bld-embed [part=code]";
 
+function mockClipboard() {
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: {
+      writeText: async (text) => {
+        globalThis.copied = text;
+      },
+    },
+  });
+}
+
 test("the builder keeps its preview, twelve settings, nine tabs and three actions", async ({ page }) => {
   await serve(page);
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: async (text) => {
-          globalThis.copied = text;
-        },
-      },
-    });
-  });
+  await page.addInitScript(mockClipboard);
   await page.goto("/builder.html?lang=en");
   const panel = page.locator("#bld-embed");
   await expect(page.locator("#bld-stage tane-picker")).toHaveCount(1);
@@ -85,6 +87,9 @@ test("the shared builder covers every picker option and writes all host formats"
   await expect(panel.locator("[part=credits]")).toContainText("Tane は MIT ライセンスのオープンソースです。");
   await expect(panel.getByRole("tab")).toHaveCount(9);
   await page.locator('#bld-makers [data-maker="picker"]').click();
+  await page.locator('#opt-lang [data-value=""]').click();
+  await expect(page.locator("#bld-stage tane-picker button")).toHaveText("選ぶ");
+  await expect(panel.locator("[part=open]")).toHaveAttribute("href", /[?&]lang=ja$/);
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
     const tab = panel.locator(`[data-kind="${format}"]`);
     await tab.click();
@@ -94,6 +99,9 @@ test("the shared builder covers every picker option and writes all host formats"
   }
   await page.locator("#opt-items").fill("A\nB\nC\nD");
   await expect(page.locator(codeSelector)).toContainText("A%0AB%0AC%0AD");
+  await expect(page.locator(codeSelector)).toContainText("lang=ja");
+  await page.locator('#opt-lang [data-value="fr"]').click();
+  await expect(panel.locator("[part=open]")).toHaveAttribute("href", /[?&]lang=fr$/);
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
 });
@@ -224,15 +232,32 @@ test("hostile item text stays text and malformed frame fields are ignored", asyn
   await expect(page.locator("tane-picker")).toHaveAttribute("aria-label", "<script>");
 });
 
-test("oversized seeds stop preview and copied code", async ({ page }) => {
+test("oversized seeds stop the preview, open link and even an immediate copy", async ({ page }) => {
   await serve(page);
+  await page.addInitScript(mockClipboard);
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage li")).toHaveCount(1);
-  await page.locator("#opt-seed").fill("x".repeat(201));
+  const panel = page.locator("#bld-embed");
+  const open = panel.locator("[part=open]");
+  await expect(open).toBeVisible();
+  await panel.evaluate((element) => {
+    globalThis.copied = "keep this";
+    const seed = document.getElementById("opt-seed");
+    seed.value = "x".repeat(201);
+    seed.dispatchEvent(new Event("input", { bubbles: true }));
+    element.shadowRoot.querySelector("[part=copy]").click();
+  });
+  expect(await page.evaluate(() => globalThis.copied)).toBe("keep this");
+  await expect(panel.getByRole("status")).toBeEmpty();
+  await expect(page.locator("#bld-stage tane-picker")).toHaveCount(0);
+  await expect(open).toBeHidden();
+  await expect(open).not.toHaveAttribute("href", /.*/);
   await expect(page.locator(codeSelector)).toHaveText("");
-  await expect(page.locator("#bld-embed [part=copy]")).toBeDisabled();
+  await expect(panel.locator("[part=copy]")).toBeDisabled();
   await expect(page.locator("#bld-note")).toContainText("200 characters");
   await page.locator("#opt-seed").fill("42");
   await expect(page.locator(codeSelector)).toContainText('seed="42"');
-  await expect(page.locator("#bld-embed [part=copy]")).toBeEnabled();
+  await expect(panel.locator("[part=copy]")).toBeEnabled();
+  await expect(open).toBeVisible();
+  await expect(open).toHaveAttribute("href", /[?&]seed=42&/);
 });
