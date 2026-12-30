@@ -8,6 +8,8 @@ result above `max` is now `max`.
 
 ## [Unreleased]
 
+- The embed builder puts all nine code tabs, Copy code, Copy a link and Start again together. It also links to the picker and the docs and shows the licence. / 埋め込みビルダーで、9つのコードタブと「コードをコピー」「この選択ツールへのリンクをコピー」「最初からやり直す」をまとめました。選択ツールとドキュメントへのリンク、ライセンスも表示します。
+
 ## [1.4.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

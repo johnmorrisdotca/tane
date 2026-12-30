@@ -7,7 +7,11 @@ description: Put the picker element on a page, decide what a shared link reveals
 
 ## Mount the native picker
 
-Import the definition entry before using `tane-picker`. The builder previews the native picker, shuffle and balanced grouping modes and copies the corresponding module, element, frame, framework or plain-HTML code.
+In the [embed builder](https://johnmorrisdotca.github.io/tane/builder.html?lang=en), enter your items and seed. Choose Pick, Shuffle or Groups and check the preview. Set the display size with the other picker settings.
+
+Under “The code”, choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL. Use “Copy code” for that tab. “Open the embed page” opens the picker with your settings. “Copy a link to this picker” shares the list, settings and selected tab. “Start again” resets the settings.
+
+Import the definition entry before using `tane-picker`.
 
 ```ts no-run
 import "@johnmorrisdotca/tane/element/define";

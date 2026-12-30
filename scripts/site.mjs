@@ -121,7 +121,7 @@ writeFileSync(
   "site/embed/index.html",
   readFileSync("demo/embed/index.html", "utf8").replace("<!--frame:credits-->", () => EMBED_CREDITS),
 );
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo/builder.css", "site/builder.css");
 const bundle = (options) =>
   build({ bundle: true, format: "esm", target: "es2022", legalComments: "none", logLevel: "warning", ...options });
 await bundle({
@@ -129,3 +129,8 @@ await bundle({
   outfile: "site/page-frame.js",
 });
 await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  outfile: "site/builder.js",
+  external: ["./dist/*", "./family-embed-builder.js"],
+});
