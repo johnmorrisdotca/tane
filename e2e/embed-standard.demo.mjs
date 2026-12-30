@@ -1,5 +1,78 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { serve, tap } from "./demo.mjs";
+
+const codeSelector = "#bld-embed [part=code]";
+
+function mockClipboard() {
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: {
+      writeText: async (text) => {
+        globalThis.copied = text;
+      },
+    },
+  });
+}
+
+test("the builder keeps its preview, twelve settings, nine tabs and three actions", async ({ page }) => {
+  await serve(page);
+  await page.addInitScript(mockClipboard);
+  await page.goto("/builder.html?lang=en");
+  const panel = page.locator("#bld-embed");
+  await expect(page.locator("#bld-stage tane-picker")).toHaveCount(1);
+  await expect(page.locator("#bld-makers button")).toHaveCount(1);
+  const options = page.locator("#bld-groups [data-option]");
+  await expect(options).toHaveCount(12);
+  expect(await options.evaluateAll((rows) => rows.map((row) => row.dataset.option))).toEqual([
+    "items",
+    "seed",
+    "daily",
+    "mode",
+    "count",
+    "group-count",
+    "controls",
+    "size",
+    "width",
+    "theme",
+    "lang",
+    "label",
+  ]);
+  await expect(panel.getByRole("tab")).toHaveText([
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ]);
+  await expect(panel.locator("[part=copy]")).toHaveText("Copy code");
+  await expect(panel.locator('[slot="actions"]')).toHaveText(["Copy a link to this picker", "Start again"]);
+  await expect(panel.locator("[part=note]")).toContainText("items, seed and size");
+  await expect(panel.locator("[part=credits]")).toContainText("Tane is open source under the MIT licence.");
+  await expect(panel.locator("[part=docs]")).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator("[part=preview]")).toBeHidden();
+  await expect(panel.locator("[part=size]")).toBeHidden();
+  await tap(page, '#opt-size [data-value="large"]');
+  await expect(panel.locator("[part=open]")).toHaveAttribute("href", /^embed\/\?.*size=large/);
+  await tap(page, '#bld-embed [data-kind="react"]');
+  await expect(page.locator(codeSelector)).toContainText('size="large"');
+  await expect(page).toHaveURL(/&show=react$/);
+  await tap(page, "#bld-embed [part=copy]");
+  await expect.poll(() => page.evaluate(() => globalThis.copied)).toBe(await page.locator(codeSelector).textContent());
+  await tap(page, "#bld-link");
+  await expect(page.locator("#bld-copied")).toHaveText("The link is copied.");
+  const link = await page.evaluate(() => globalThis.copied);
+  expect(link).toBe(page.url());
+  await page.goto("about:blank");
+  await page.goto(link);
+  await expect(panel.locator('[data-kind="react"]')).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(codeSelector)).toContainText('size="large"');
+  await tap(page, "#bld-reset");
+  await expect(page.locator(codeSelector)).toContainText('size="medium"');
+});
 
 test("the shared builder covers every picker option and writes all host formats", async ({ page }) => {
   const errors = [];
@@ -8,14 +81,27 @@ test("the shared builder covers every picker option and writes all host formats"
   await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .tn-picker li")).toHaveCount(1);
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
-  await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
+  const panel = page.locator("#bld-embed");
+  await expect(panel.locator("[part=copy]")).toHaveText("コードをコピー");
+  await expect(panel.locator("[part=docs]")).toHaveAttribute("href", "docs/ja/index.html");
+  await expect(panel.locator("[part=credits]")).toContainText("Tane は MIT ライセンスのオープンソースです。");
+  await expect(panel.getByRole("tab")).toHaveCount(9);
   await page.locator('#bld-makers [data-maker="picker"]').click();
+  await page.locator('#opt-lang [data-value=""]').click();
+  await expect(page.locator("#bld-stage tane-picker button")).toHaveText("選ぶ");
+  await expect(panel.locator("[part=open]")).toHaveAttribute("href", /[?&]lang=ja$/);
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+    const tab = panel.locator(`[data-kind="${format}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    const expected = format === "iframe" || format === "url" ? "embed/?" : "tane-picker";
+    await expect(page.locator(codeSelector)).toContainText(expected);
   }
   await page.locator("#opt-items").fill("A\nB\nC\nD");
-  await expect(page.locator("#bld-code")).toContainText("A");
+  await expect(page.locator(codeSelector)).toContainText("A%0AB%0AC%0AD");
+  await expect(page.locator(codeSelector)).toContainText("lang=ja");
+  await page.locator('#opt-lang [data-value="fr"]').click();
+  await expect(panel.locator("[part=open]")).toHaveAttribute("href", /[?&]lang=fr$/);
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
 });
@@ -105,8 +191,9 @@ test("copied group iframe forwards indices, fits later draws, and never reads st
   await expect(page.locator("#bld-stage li")).toHaveCount(1);
   await page.locator("#opt-items").fill("Alice\nBob\nCara\nDrew");
   await page.locator('[data-option="mode"] [data-value="groups"]').click();
-  await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())
+  await page.locator('#bld-embed [data-kind="iframe"]').click();
+  await expect(page.locator(codeSelector)).toContainText("mode=groups");
+  const code = (await page.locator(codeSelector).textContent())
     .replaceAll("https://johnmorrisdotca.github.io/tane/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   const article = new URL("/", baseURL);
@@ -145,11 +232,32 @@ test("hostile item text stays text and malformed frame fields are ignored", asyn
   await expect(page.locator("tane-picker")).toHaveAttribute("aria-label", "<script>");
 });
 
-test("oversized seeds stop preview and copied code", async ({ page }) => {
+test("oversized seeds stop the preview, open link and even an immediate copy", async ({ page }) => {
   await serve(page);
+  await page.addInitScript(mockClipboard);
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage li")).toHaveCount(1);
-  await page.locator("#opt-seed").fill("x".repeat(201));
-  await expect(page.locator("#bld-code")).toHaveText("");
+  const panel = page.locator("#bld-embed");
+  const open = panel.locator("[part=open]");
+  await expect(open).toBeVisible();
+  await panel.evaluate((element) => {
+    globalThis.copied = "keep this";
+    const seed = document.getElementById("opt-seed");
+    seed.value = "x".repeat(201);
+    seed.dispatchEvent(new Event("input", { bubbles: true }));
+    element.shadowRoot.querySelector("[part=copy]").click();
+  });
+  expect(await page.evaluate(() => globalThis.copied)).toBe("keep this");
+  await expect(panel.getByRole("status")).toBeEmpty();
+  await expect(page.locator("#bld-stage tane-picker")).toHaveCount(0);
+  await expect(open).toBeHidden();
+  await expect(open).not.toHaveAttribute("href", /.*/);
+  await expect(page.locator(codeSelector)).toHaveText("");
+  await expect(panel.locator("[part=copy]")).toBeDisabled();
   await expect(page.locator("#bld-note")).toContainText("200 characters");
+  await page.locator("#opt-seed").fill("42");
+  await expect(page.locator(codeSelector)).toContainText('seed="42"');
+  await expect(panel.locator("[part=copy]")).toBeEnabled();
+  await expect(open).toBeVisible();
+  await expect(open).toHaveAttribute("href", /[?&]seed=42&/);
 });

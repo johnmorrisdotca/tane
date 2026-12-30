@@ -5,6 +5,21 @@ import { at, open, openTab, setLanguage, tap, type } from "./demo.mjs";
 
 const panel = "#embed-panel";
 
+test("the demo keeps all pickers, sizes, tabs, the preview, Copy, both links and the credit", async ({ page }) => {
+  const errors = await open(page, "?lang=en&seed=42");
+  await openTab(page, "use");
+  const embed = page.locator(panel);
+  await expect(embed.locator("[part=item]")).toHaveText(["Pick", "Shuffle", "Groups"]);
+  await expect(embed.locator("[part=size-button]")).toHaveText(["320", "480", "640"]);
+  await expect(embed.getByRole("tab")).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]);
+  await expect(embed.locator("[part=preview] tane-picker")).toHaveCount(1);
+  await expect(embed.locator("[part=copy]")).toHaveText("Copy code");
+  await expect(embed.locator("[part=open]")).toHaveAttribute("href", /^embed\/\?/);
+  await expect(embed.locator("[part=docs]")).toHaveAttribute("href", "docs/");
+  await expect(embed.locator("[part=credits]")).toContainText("Tane is open source under the MIT licence.");
+  expect(errors).toEqual([]);
+});
+
 test("the panel follows the picker chosen, the seed and the items", async ({ page }) => {
   const errors = await open(page, "?seed=42&items=Ada+Grace+Alan");
   const code = page.locator(`${panel} pre`);

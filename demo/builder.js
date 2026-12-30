@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { parsePickerItems, TANE_EMBED_OPTION_KEYS, TanePicker } from "./dist/element.js";
 import { embedDay } from "./dist/embed-day.js";
 import { VERSION } from "./dist/index.js";
@@ -17,6 +18,9 @@ const words = {
     makerPicker: "A picker or group maker",
     makerPickerSays: "Pick without replacement, shuffle a list or make balanced groups.",
     copyLink: "Copy a link to this picker",
+    onlyDifferent:
+      "The code always includes the items, seed and size. Other settings appear when they differ from the defaults.",
+    credit: "Tane is open source under the MIT licence.",
     badItems: "Use 1–200 nonempty items, one per line or in a JSON string array.",
     badDay: "Use a real UTC date written YYYY-MM-DD, today or off.",
     badCounts: "Choose a pick count from 1–200 and a group count from 1–20.",
@@ -34,6 +38,9 @@ const words = {
     makerPicker: "選択とグループ分け",
     makerPickerSays: "重複なく選び、一覧をシャッフルし、人数をそろえてグループに分けます。",
     copyLink: "この選択ツールへのリンクをコピー",
+    onlyDifferent:
+      "コードには、項目、シード、表示の大きさが必ず入ります。ほかの設定は、初期値と異なる場合だけ入ります。",
+    credit: "Tane は MIT ライセンスのオープンソースです。",
     badItems: "空でない項目を1〜200個指定してください。1行に1項目、またはJSONの文字列配列で指定します。",
     badDay: "実在する日付をYYYY-MM-DD形式で入力するか、today または off を指定してください。UTCの日付を使います。",
     badCounts: "選ぶ数は1〜200、グループ数は1〜20の整数で指定してください。",
@@ -175,6 +182,16 @@ function estimatedHeight(settings) {
     (mode === "groups" ? Math.min(Number(settings["group-count"] ?? 2), items.length) * 80 : 0)
   );
 }
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector("[part=copy]");
+// The panel can disable Copy during this click when it finishes a pending edit.
+copy.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled) event.stopImmediatePropagation();
+  },
+  true,
+);
 const builder = familyEmbedBuilder({
   id: "tane",
   packageName: "@johnmorrisdotca/tane",
@@ -182,6 +199,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/tane/",
   title: "Tane · seeded picker",
   titleJa: "選択ツールの埋め込み",
+  credits: ({ lang }) => words[lang].credit,
   options,
   leftOut,
   groups: { picker: { en: "The picker", ja: "選択の設定" } },
@@ -199,9 +217,15 @@ const builder = familyEmbedBuilder({
     },
   },
   code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
+    copy.disabled = problem(settings) !== null;
+    if (copy.disabled) {
+      panel.openHref = "";
+      return null;
+    }
+    const frame = { ...settings, lang: settings.lang ?? page.lang };
+    panel.openHref = builder.embedAddress(options, frame, maker);
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, frame);
     return undefined;
   },
 });
@@ -234,8 +258,8 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  document.querySelector('[data-say="pageDocs"]')?.setAttribute("href", href);
+  panel.docsHref = href;
 }
 docsLink();

@@ -5,7 +5,7 @@ import { at, NOW, serve } from "./demo.mjs";
 
 const views = [
   { name: "explorer", path: "/?lang=en&seed=table-7", ready: at("seed-number"), project: "chromium-desk" },
-  { name: "builder", path: "/builder.html?lang=en", ready: "#bld-code", project: "chromium-desk" },
+  { name: "builder", path: "/builder.html?lang=en", ready: "#bld-embed [part=code]", project: "chromium-desk" },
   {
     name: "picker",
     path: "/embed/?items=Apple%0ABanana%0ACherry&seed=42&count=2&theme=dark&label=Seeded%20picker",
